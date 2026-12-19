@@ -60,7 +60,7 @@
 ### Algoritmi
 | Algoritmo | Stato | Perché |
 |---|---|---|
-| **AES** (128/192/256 bit) | ✅ standard | velocissimo; 128 bit bastano per la maggior parte degli usi (ma vedi quantum, §9) |
+| **AES** (128/192/256 bit) | ✅ standard | velocissimo; 128 bit bastano per la maggior parte degli usi (ma vedi quantum, §8) |
 | **Twofish** | ✅ | finalista del concorso AES, nessuna vulnerabilità pratica nota |
 | **DES** | ❌ | chiave da 56 bit, troppo corta |
 | **RC4** | ❌ | molte vulnerabilità |
