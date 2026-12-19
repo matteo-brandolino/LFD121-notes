@@ -3,14 +3,14 @@
 
 > Fonte: [OpenSSF – LFD121, sezione "Other Topics"](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#other-topics) (CC-BY 4.0). Riassunto e traduzione miei.
 
-## 🎯 Obiettivi
+## Obiettivi
 1. Gestire correttamente le **segnalazioni di vulnerabilità** (vulnerability disclosure).
 2. Le basi degli **assurance case**.
 3. Cosa viene dopo lo sviluppo: **distribuzione, deployment, operations, dismissione**.
 4. Un'introduzione ai **metodi formali**.
 5. Le liste top: **OWASP Top 10** e **CWE Top 25**.
 
-## ⚡ In breve
+## In breve
 - **Ricevere segnalazioni**:
   - dichiara **pubblicamente** come inviarle (`SECURITY.md`, `security@`, `/.well-known/security.txt`, segnalazione privata su GitHub);
   - usa un canale cifrato (almeno STARTTLS);
@@ -20,15 +20,15 @@
   - triage, fix di qualità e **retrocompatibile**, test automatici;
   - **TLP** per limitare la divulgazione; **CVE + CVSS**;
   - advisory, aggiornamenti automatici, **ringrazia chi ha segnalato**.
-- **Segnalare ad altri**: test **legali e autorizzati**; ⭐ **coordinated disclosure** con un **limite di tempo** (embargo: linux-distros ≤14 giorni, CERT/CC 45, Project Zero 90).
+- **Segnalare ad altri**: test **legali e autorizzati**; **coordinated disclosure** con un **limite di tempo** (embargo: linux-distros ≤14 giorni, CERT/CC 45, Project Zero 90).
 - **Assurance case** = **claim** + **argomenti** + **evidenze e assunzioni**, scomposti finché gli stakeholder sono soddisfatti.
 - **Ambienti di sviluppo, build e CI/CD**:
   - least privilege, MFA, sandbox, branch protection;
   - build scriptate, effimere ed ermetiche, con provenance;
-  - scansione IaC, **SLSA**, **build riproducibili**. 😱 **SolarWinds**. 🔔 OWASP #8.
+  - scansione IaC, **SLSA**, **build riproducibili**. caso **SolarWinds**. OWASP #8.
 - **Distribuire e deployare**:
   - verifica **end-to-end** automatica; firma con una chiave **offline** (sigstore);
-  - aggiornamenti automatici e **graduali** (😱 **CrowdStrike** 2024);
+  - aggiornamenti automatici e **graduali** (caso **CrowdStrike**, 2024);
   - hardening e configurazione; log centralizzati; backup offline; **root cause analysis**; cancellazione sicura dei dati.
 - **AI/ML**:
   - **non fidarti ciecamente** del codice generato dall'AI; attenzione allo **slopsquatting**;
@@ -47,9 +47,9 @@
   - **OWASP Vulnerability Disclosure Cheat Sheet** (breve, sia per i ricercatori sia per le organizzazioni);
   - **CERT Guide to Coordinated Vulnerability Disclosure**;
   - FIRST, linee guida multi-party;
-  - ⭐ **OpenSSF Guide to coordinated vulnerability disclosure for OSS projects**: se mantieni un progetto OSS, **applicala prima** che arrivino le segnalazioni.
+  - **OpenSSF Guide to coordinated vulnerability disclosure for OSS projects**: se mantieni un progetto OSS, **applicala prima** che arrivino le segnalazioni.
 
-### Dichiarare pubblicamente come segnalare ⭐
+### Dichiarare pubblicamente come segnalare
 - Deve essere **facilissimo da trovare**. Nel **2019** era la **causa n.1** per cui i progetti OSS non ottenevano il badge OpenSSF *passing*.
 - **Convenzioni**:
   1. email `security@example.com` (o `abuse@`);
@@ -58,7 +58,7 @@
   4. **segnalazione privata delle vulnerabilità su GitHub** (o equivalenti), indicata nel `SECURITY.md`.
 - **Riservatezza**: anche gli attaccanti vogliono le segnalazioni.
   - L'email non è cifrata end-to-end (OpenPGP e S/MIME sono poco usati); gli altri canali sicuri presuppongono che ci si conosca già; i forum e gli issue tracker OSS sono **pubblici**.
-  - ✅ Soluzione imperfetta ma pratica: provider email con **STARTTLS** (cifratura tra i relay, non end-to-end, spesso *opportunistic*, quindi un attaccante attivo può disattivarla).
+  - Soluzione imperfetta ma pratica: provider email con **STARTTLS** (cifratura tra i relay, non end-to-end, spesso *opportunistic*, quindi un attaccante attivo può disattivarla).
   - Cifra anche le comunicazioni tra i maintainer.
 
 ### Monitorare
@@ -71,7 +71,7 @@
   - **scope** e importi minimi e massimi per categoria;
   - budget annuale e cosa succede quando finisce;
   - **chi è escluso** (es. gli sviluppatori).
-- ⚠️ **Prima correggi i bug facili**. Katie Moussouris: *"Not all bugs are created equal"*; un'azienda ha pagato **29.000 $ all'ora** per bug banali. Usare un bug bounty per trovare XSS facili *"is not appropriate risk management"*.
+- **Prima correggi i bug facili**. Katie Moussouris: *"Not all bugs are created equal"*; un'azienda ha pagato **29.000 $ all'ora** per bug banali. Usare un bug bounty per trovare XSS facili *"is not appropriate risk management"*.
 
 ---
 
@@ -82,7 +82,7 @@
   - prepara **in anticipo** un gruppo ristretto per le discussioni riservate;
   - devi poter **ricreare velocemente** l'ambiente di sviluppo e test per **ogni versione supportata** (version control buono);
   - cerca **la stessa vulnerabilità in altri punti** del codice, e valuta modifiche che **ne impediscano la ricomparsa**;
-  - ⚠️ **un fix che rompe qualcosa** insegna agli utenti a **rifiutare gli aggiornamenti futuri**. Serve un fix **di qualità e retrocompatibile**, e quindi una **suite di test automatici** forte; aggiungi test per la correzione.
+  - **un fix che rompe qualcosa** insegna agli utenti a **rifiutare gli aggiornamenti futuri**. Serve un fix **di qualità e retrocompatibile**, e quindi una **suite di test automatici** forte; aggiungi test per la correzione.
 
 ### TLP (Traffic Light Protocol, FIRST)
 - **Cos'è**: un'etichetta che indica **con chi si possono condividere** le informazioni.
@@ -106,13 +106,13 @@
   - il **60%** delle violazioni è avvenuto tramite una **vulnerabilità nota con patch non applicata**;
   - il CVSS è spesso **l'unica metrica** per decidere le priorità;
   - l'**automazione** riduce i tempi di risposta, ma dipende dall'esistenza di un CVE.
-- ⚠️ Il CVSS è **molto criticato**, ma è usato ovunque.
+- Il CVSS è **molto criticato**, ma è usato ovunque.
 
 ### Rilasciare e comunicare
 - **Advisory chiari** e changelog.
 - **Workaround** documentati, soprattutto se molti utenti non possono aggiornare o se la vulnerabilità è già pubblica e la patch tarderà.
 - **Aggiornamenti automatici** facili, attivi salvo opt-out.
-- ⭐ **Ringrazia e cita chi ha segnalato** (salvo diversa richiesta): molti segnalano proprio per il riconoscimento, e senza collaboreranno meno in futuro.
+- **Ringrazia e cita chi ha segnalato** (salvo diversa richiesta): molti segnalano proprio per il riconoscimento, e senza collaboreranno meno in futuro.
 
 ---
 
@@ -129,7 +129,7 @@
 |---|---|---|
 | **Private** | segnalazione privata; l'organizzazione decide se e quando pubblicare | se il vendor ignora il problema, **non verrà mai reso pubblico**. Richiesto dalla maggior parte dei bug bounty |
 | **Full** | tutto pubblico **subito** (a volte con l'exploit) | controverso; **ultima risorsa** (vendor che ignora, exploit già pubblico, vendor **malevolo**) |
-| ⭐ **Coordinated** (un tempo "responsible") | segnalazione privata, **pubblicazione dopo la patch** | ⚠️ serve un **limite di tempo**, altrimenti equivale alla private. "Responsible" è un termine di parte: chi l'ha coniato ora suggerisce "coordinated" |
+| **Coordinated** (un tempo "responsible") | segnalazione privata, **pubblicazione dopo la patch** | serve un **limite di tempo**, altrimenti equivale alla private. "Responsible" è un termine di parte: chi l'ha coniato ora suggerisce "coordinated" |
 | **Agli attaccanti** | vendere a broker, governi, eserciti… | **implicazioni etiche** (diritti umani, dissidenti, giornalisti, minoranze) |
 
 **Tempi di embargo (esempi)**
@@ -171,7 +171,7 @@
   - token di CI con **privilegi minimi**, forniti **solo quando servono** (es. solo sul branch `main`).
 - **MFA**: meglio **chiavi hardware**, almeno passkey o altri secondi fattori. Password lunghe e non condivise.
 - **Sviluppo in sandbox** (VM o container), soprattutto se usi **agenti AI/ML**.
-  - ❌ niente `--privileged`, ❌ niente accesso a `/var/run/docker.sock`.
+  - niente `--privileged`, niente accesso a `/var/run/docker.sock`.
   - Pochi dati in chiaro; **password manager** per i segreti (meglio in un altro ambiente); chiavi SSH protette da password.
 - **Macchine locali**: disco cifrato, firewall attivo, **non lavorare come amministratore** (usa `sudo` solo quando serve).
 - **Branch protection**: revisione umana + controlli automatici prima del merge; niente force push o riscrittura della storia.
@@ -186,7 +186,7 @@
 - **Scansione IaC**: Dockerfile, YAML delle GitHub Actions, Terraform e OpenTofu.
 - I tool della pipeline sono **dipendenze anche loro**: valutali e scaricali con le pratiche del cap. 05.
 - **SLSA** ("salsa", OpenSSF): checklist di controlli contro la manomissione della supply chain. Vedi anche **CNCF Software Supply Chain Best Practices v2**.
-- ⭐ **Build riproducibile verificata**:
+- **Build riproducibile verificata**:
   - **riproducibile** = *"stesso sorgente, ambiente e istruzioni → copie **bit per bit identiche**"* (detta anche build deterministica);
   - **verificata** = riprodotta in modo indipendente su altre macchine. L'attaccante dovrebbe compromettere **più build indipendenti**;
   - si parte dal verificare che sia **ripetibile** sulla stessa macchina;
@@ -194,15 +194,15 @@
 - **Aggiorna i tool**. Se serve una versione vecchia, mettila in **sandbox**. Preferisci standard e interfacce documentate.
 - **Tool nella CI**: linter, SAST, fuzzer, WAS, secret scanner. E **valutazioni periodiche delle vulnerabilità** degli ambienti stessi.
 
-> 😱 **STORY TIME – SolarWinds Orion (2020)**
+> **Caso reale – SolarWinds Orion (2020)**
 > - Un attaccante **modifica il sistema di build**: le versioni prodotte contengono codice malevolo, **firmato con il certificato legittimo** di SolarWinds. CISA emette la *Emergency Directive 21-01*.
 > - **Perché le difese non hanno funzionato**:
->   - la **code review** non serviva: il codice veniva inserito dalla build, gli sviluppatori non lo vedevano;
->   - la **verifica della firma** non serviva: la firma era legittima;
->   - il **monitoraggio** non serviva: in molte organizzazioni il sistema di monitoraggio *era* Orion.
+> - la **code review** non serviva: il codice veniva inserito dalla build, gli sviluppatori non lo vedevano;
+> - la **verifica della firma** non serviva: la firma era legittima;
+> - il **monitoraggio** non serviva: in molte organizzazioni il sistema di monitoraggio *era* Orion.
 > - → Servono **build riproducibili verificate**.
 
-🔔 Proteggere la CI/CD = **OWASP 2021 #8 Software and Data Integrity Failures**.
+Proteggere la CI/CD = **OWASP 2021 #8 Software and Data Integrity Failures**.
 
 ---
 
@@ -255,7 +255,7 @@
 **Operations**
 - **Patch and vulnerability management** tempestivo (tra sviluppatori e operations).
 - Esamina log e avvisi; **rispondi agli incidenti**.
-- ⭐ Dopo ogni incidente → **root cause analysis**: capire *perché* è successo, per evitare che si ripeta.
+- Dopo ogni incidente → **root cause analysis**: capire *perché* è successo, per evitare che si ripeta.
 - **Backup**:
   - **protetti**, perché gli attaccanti li adorano;
   - **testati** (verifica di poter ripristinare);
@@ -271,14 +271,14 @@
 - **Miglioramento continuo**: le lezioni da audit, bug e **"near miss"** tornano in requisiti, design, test, CI e **threat model**.
 - Tieniti aggiornato sulle **tendenze** (es. uso dell'AI da parte degli attaccanti, autorizzazione dinamica).
 
-> 😱 **STORY TIME – CrowdStrike (19/07/2024)**
+> **Caso reale – CrowdStrike (19/07/2024)**
 > - **Cosa è successo**: un aggiornamento difettoso di Falcon Sensor manda in crash **~8,5 milioni** di PC Windows: oltre 5.000 voli cancellati, servizi di emergenza fermi, danni stimati ≥ **10 miliardi di dollari**.
 > - **Cause**:
->   - il **validatore** dei "template instance" aveva un bug;
->   - **nessun test end-to-end** dell'aggiornamento completo, solo la validazione dei componenti isolati;
->   - **aggiornamento non graduale**: tutti i sistemi insieme, danno massimo.
+> - il **validatore** dei "template instance" aveva un bug;
+> - **nessun test end-to-end** dell'aggiornamento completo, solo la validazione dei componenti isolati;
+> - **aggiornamento non graduale**: tutti i sistemi insieme, danno massimo.
 
-🔔 **OWASP 2021**: **#5 Security Misconfiguration** · **#6 Vulnerable and Outdated Components** · **#8** (protezione degli aggiornamenti automatici) · **#9 Security Logging and Monitoring Failures**.
+**OWASP 2021**: **#5 Security Misconfiguration** · **#6 Vulnerable and Outdated Components** · **#8** (protezione degli aggiornamenti automatici) · **#9 Security Logging and Monitoring Failures**.
 
 ---
 
@@ -286,11 +286,11 @@
 - **Definizioni**: **AI** = intelligenza dimostrata dalle macchine; **ML** = metodi che "imparano" dai dati (Tom Mitchell). Il ML comprende gli **LLM**.
 
 ### Usare l'AI per scrivere codice
-- ⚠️ **Non fidarti ciecamente** del codice generato: interagisci, riformula le domande, **controlla i risultati**.
+- **Non fidarti ciecamente** del codice generato: interagisci, riformula le domande, **controlla i risultati**.
   - **Perché**: i modelli sono addestrati su codice vulnerabile e **non conoscono il contesto** d'uso.
   - **Perry 2022**: chi usava un assistente AI scriveva codice **meno sicuro**, ma era **più convinto** che fosse sicuro.
   - **Fu 2023**: il **35,8%** degli snippet conteneva vulnerabilità.
-- 🚩 **Slopsquatting**: gli LLM **inventano nomi di pacchetti** inesistenti; gli attaccanti registrano pacchetti malevoli con quei nomi (come il typosquatting, cap. 05).
+- **Slopsquatting**: gli LLM **inventano nomi di pacchetti** inesistenti; gli attaccanti registrano pacchetti malevoli con quei nomi (come il typosquatting, cap. 05).
 - Corso successivo consigliato: **LFEL1012 – Secure AI/ML-Driven Software Development**.
 
 ### Rendere sicuri i sistemi che *usano* il ML
@@ -306,7 +306,7 @@
 | ↳ **Membership inference** | | capire se certi dati **facevano parte del training set** | |
 | ↳ **Model inversion** | | **ricostruire i dati** di training (anche privati) | |
 
-- ⚠️ Molte difese contro l'evasion **funzionano solo contro attaccanti ingenui**:
+- Molte difese contro l'evasion **funzionano solo contro attaccanti ingenui**:
   - **adversarial training**: l'attaccante può semplicemente ripetere il processo più del difensore;
   - **null labeling**: debole (Carlini & Wagner 2017, *"Adversarial Examples Are Not Easily Detected"*).
 - **Tool**: **Adversarial Robustness Toolbox (ART)**. Verifica sempre che le contromisure siano adeguate al tuo caso (Carlini et al. 2019, *"On Evaluating Adversarial Robustness"*). A volte **non ne esiste nessuna** adeguata.
@@ -322,7 +322,7 @@
   - il kernel **seL4** è dimostrato corretto;
   - **s2n** (TLS di Amazon) ha parti verificate formalmente, compreso HMAC;
   - i protocolli crittografici vengono analizzati con **model checker**.
-- ⚠️ **I metodi formali richiedono sempre assunzioni**: se sono false, la dimostrazione non vale (es. "se la CPU funziona correttamente"). "Dimostrato" significa *dimostrato date certe assunzioni*: conoscile.
+- **I metodi formali richiedono sempre assunzioni**: se sono false, la dimostrazione non vale (es. "se la CPU funziona correttamente"). "Dimostrato" significa *dimostrato date certe assunzioni*: conoscile.
 
 **Livelli**
 | Livello | Cosa |
@@ -345,7 +345,7 @@
 | **∃X expr** | "**esiste** almeno un X" per cui expr è vera |
 - **Tabella di verità di →**: F→F = **T**, F→T = **T**, T→F = **F**, T→T = **T**.
 - **Esempio**: ∀X (valid(X) → well_formed(X)) = "se X è valido, allora è ben formato" (vero per l'XML).
-- ⚠️ **La matematica non è il mondo reale**: es. l'"or" del linguaggio naturale è spesso **esclusivo** ("andiamo al cinema o a teatro"). Fai **rivedere** le formule da altri.
+- **La matematica non è il mondo reale**: es. l'"or" del linguaggio naturale è spesso **esclusivo** ("andiamo al cinema o a teatro"). Fai **rivedere** le formule da altri.
 
 **Tool**
 | Tipo | Cosa fa | Esempi OSS |
@@ -381,7 +381,7 @@
 
 ### CWE Top 25 (2021)
 - **Come è costruita**: con **dati reali** (CVE nell'**NVD** + punteggi **CVSS**). Mescola **tutti i tipi di software**.
-- ⚠️ **Le voci si sovrappongono** (livelli gerarchici diversi): es. **CWE-119** comprende CWE-125 e CWE-787.
+- **Le voci si sovrappongono** (livelli gerarchici diversi): es. **CWE-119** comprende CWE-125 e CWE-787.
 
 | # | CWE | Nome | | # | CWE | Nome |
 |---|---|---|---|---|---|---|
@@ -414,22 +414,22 @@ Mentre sviluppi:
 
 ---
 
-## 📝 Quiz del corso (dal testo)
+## Quiz del corso (dal testo)
 | # | Domanda | Risposta | Perché |
 |---|---|---|---|
 | 4.1 | Cosa significa **TLP:RED**? | **Non divulgare, solo ai partecipanti** | AMBER = organizzazioni dei partecipanti; GREEN = comunità; WHITE = nessun limite |
-| 4.2 | Affermazioni vere sugli assurance case | ✅ la claim descrive una proprietà importante che vuoi sia vera · ✅ si scompone ripetutamente la claim fino a dimostrarla parte per parte · ✅ ci si ferma quando gli stakeholder sono d'accordo che basta | – |
-| 4.3 | Affermazioni vere su deployment e operations | ✅ niente accesso diretto al DB se non necessario *e* verificato · ✅ log centralizzati e protetti · ❌ "correggi in fretta e passa oltre" | serve la **root cause analysis** |
-| 4.4 | Affermazioni vere sui metodi formali | ✅ "∀X foo" è vero se foo è vero per ogni X · ❌ "eliminano le assunzioni" · ✅ un SAT solver cerca valori booleani che rendano vere tutte le espressioni · ✅ un model checker cerca di dimostrare esaustivamente il modello | – |
-| 4.5 | Affermazioni vere sulla OWASP Top 10 2021 | ✅ Injection · ✅ Security Misconfiguration · ❌ Buffer overflow | il buffer overflow è raro nelle web app (linguaggi memory safe) |
-| 4.6 | Affermazioni vere sulla CWE Top 25 2021 | ✅ basata su dati reali + gravità · ✅ mescola tutti i tipi di software · ❌ "le voci non si sovrappongono" | es. CWE-119 ⊃ 125, 787 |
+| 4.2 | Affermazioni vere sugli assurance case | **Vero:** la claim descrive una proprietà importante che vuoi sia vera · **Vero:** si scompone ripetutamente la claim fino a dimostrarla parte per parte · **Vero:** ci si ferma quando gli stakeholder sono d'accordo che basta | – |
+| 4.3 | Affermazioni vere su deployment e operations | **Vero:** niente accesso diretto al DB se non necessario *e* verificato · **Vero:** log centralizzati e protetti · **Falso:** "correggi in fretta e passa oltre" | serve la **root cause analysis** |
+| 4.4 | Affermazioni vere sui metodi formali | **Vero:** "∀X foo" è vero se foo è vero per ogni X · **Falso:** "eliminano le assunzioni" · **Vero:** un SAT solver cerca valori booleani che rendano vere tutte le espressioni · **Vero:** un model checker cerca di dimostrare esaustivamente il modello | – |
+| 4.5 | Affermazioni vere sulla OWASP Top 10 2021 | **Vero:** Injection · **Vero:** Security Misconfiguration · **Falso:** Buffer overflow | il buffer overflow è raro nelle web app (linguaggi memory safe) |
+| 4.6 | Affermazioni vere sulla CWE Top 25 2021 | **Vero:** basata su dati reali + gravità · **Vero:** mescola tutti i tipi di software · **Falso:** "le voci non si sovrappongono" | es. CWE-119 ⊃ 125, 787 |
 
-## ✅ Knowledge Check (piattaforma)
+## Knowledge Check (piattaforma)
 <!-- domande del quiz LF, risposta corretta e perché -->
 
 ---
 
-## 🔑 Da ricordare
+## Da ricordare
 1. **PSIRT** prima del rilascio. **Come segnalare** pubblico e facile da trovare: `SECURITY.md`, `security.txt`, segnalazione privata su GitHub (era la causa n.1 di badge mancati).
 2. **Bug bounty** solo dopo aver eliminato i bug facili (29.000 $/ora).
 3. **Rispondere**: tempi ragionevoli, niente minacce legali; fix **retrocompatibile** con test; cerca le varianti; **TLP**; **CVE + CVSS**; advisory, aggiornamenti automatici, **ringrazia chi ha segnalato**.
@@ -443,7 +443,7 @@ Mentre sviluppi:
 11. **Metodi formali**: dimostrano proprietà **date certe assunzioni**; livelli 0, 1, 2; theorem prover, SAT/SMT, model checker (TLA+ in AWS, seL4).
 12. **OWASP Top 10 2021** a memoria; **CWE Top 25**: #1 Out-of-bounds Write, #2 XSS, #3 Out-of-bounds Read.
 
-## 🧠 Domande di ripasso
+## Domande di ripasso
 <details><summary>Quali sono i modi convenzionali per dire come segnalare le vulnerabilità?</summary>
 L'email security@, il file SECURITY.md (con un link dal README), security.txt in /.well-known/ e la segnalazione privata delle vulnerabilità di GitHub.</details>
 
@@ -468,7 +468,7 @@ L'evasion agisce durante l'inferenza, con input leggermente modificati che vengo
 <details><summary>Quando è vera "x → y"?</summary>
 Quando x è falso oppure y è vero. È falsa solo nel caso T→F.</details>
 
-## 🔗 Collegamenti
+## Collegamenti
 - CVE, CWE, NIST CSF → [03](03-security-basics.md)
 - Saltzer & Schroeder → [04](04-secure-design-principles.md)
 - SBOM, typosquatting, download, aggiornamenti → [05](05-reusing-external-software.md)

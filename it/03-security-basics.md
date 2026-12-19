@@ -3,7 +3,7 @@
 
 > Fonte: [OpenSSF – LFD121, sezione "Security Basics"](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#security-basics) (CC-BY 4.0). Riassunto e traduzione miei.
 
-## 🎯 Obiettivi
+## Obiettivi
 1. Spiegare cosa significa **sicurezza** e i tipi comuni di **requisiti di sicurezza**.
 2. Capire cos'è la **privacy**, perché conta e quali requisiti comporta.
 3. Saper fare **risk management**.
@@ -11,7 +11,7 @@
 5. Capire **Protect, Detect, Respond**.
 6. Conoscere le basi della **gestione delle vulnerabilità** (CVE, CWE, top list).
 
-## ⚡ In breve
+## In breve
 - Sicurezza = **CIA**: *Confidentiality* (niente letture non autorizzate), *Integrity* (niente modifiche non autorizzate), *Availability* (continua a funzionare sotto attacco).
 - Si regge su **I&A, Authorization, Auditing**. **Autenticazione ≠ autorizzazione.**
 - **Privacy** = proteggere i dati personali dagli abusi. La strategia migliore è **non raccoglierli**; il riferimento normativo è il **GDPR**.
@@ -36,7 +36,7 @@
 ### Meccanismi di supporto
 - **Identification & Authentication (I&A)**: l'utente dichiara chi è (username/email) e lo **dimostra** (password, passkey, token). Di solito avviene al login.
 - **Authorization**: decidere se l'utente **può** fare una cosa. È fondamentale per confidenzialità e integrità.
-  > ⚠️ **Authentication ≠ Authorization**: posso sapere benissimo chi sei e comunque non permetterti di fare una cosa.
+  > **Authentication ≠ Authorization**: posso sapere benissimo chi sei e comunque non permetterti di fare una cosa.
 - **Auditing** (logging): registrare gli eventi importanti (login, logout, modifiche) per rilevare gli attacchi e recuperare. È essenziale per la non-repudiation.
 
 ### Autenticazione: i fattori
@@ -48,7 +48,7 @@
 | *Somewhere you are* | IP, geolocalizzazione |
 | *Something you do* | profilazione comportamentale, dinamica di tastiera e mouse |
 
-- **MFA** = almeno **due fattori *diversi***. ⚠️ Password + PIN **non** è MFA (sono entrambi "know").
+- **MFA** = almeno **due fattori *diversi***. Password + PIN **non** è MFA (sono entrambi "know").
 - **Passkey**: di solito sono MFA (il dispositivo, più password o biometria per sbloccarla). Ne esistono tre tipi:
   - *single-device*: molto sicure, ma si perdono con il dispositivo;
   - *single-ecosystem*: comode, ma con rischio di **vendor lock-in**;
@@ -116,7 +116,7 @@ Una richiesta si legge come una frase: **SUBJECT – OPERATION – OBJECT** (es.
   - Privacy Act 1974 (agenzie federali);
   - California: OPPA (obbligo di privacy policy) e CCPA (diritto di sapere e di opporsi alla vendita dei dati).
 
-### GDPR ⭐
+### GDPR
 - **Ambito**: protegge i dati delle persone **che si trovano nell'UE**, anche se il trattamento avviene fuori dall'UE e anche se non sono cittadini europei.
 - **Sanzioni**: fino a **20 milioni di €** o il **4% del fatturato annuo mondiale**, *il più alto dei due*.
 - **Dato personale**: qualsiasi informazione su una persona identificata o identificabile, anche indirettamente o collegando più dati.
@@ -147,7 +147,7 @@ Una richiesta si legge come una frase: **SUBJECT – OPERATION – OBJECT** (es.
 
 **Un consenso valido è:**
 - *specifico* e *informato*;
-- dato con un'**azione affermativa chiara**. ⚠️ Una checkbox già spuntata **non vale**;
+- dato con un'**azione affermativa chiara**. Una checkbox già spuntata **non vale**;
 - **revocabile** in qualsiasi momento.
 
 **Profilazione** = valutare una persona con trattamenti automatici. Richiede di solito consenso esplicito, quindi revocabile.
@@ -155,8 +155,8 @@ Una richiesta si legge come una frase: **SUBJECT – OPERATION – OBJECT** (es.
 ### Tecniche di protezione
 | Tecnica | Reversibile? | Note |
 |---|---|---|
-| **Anonimizzazione** | ❌ no | i dati non identificano più nessuno; spesso non sono più "dati personali". Usala per i dataset di test |
-| **Pseudonimizzazione** | ✅ sì (con la chiave o la tabella di mappatura) | utile per gli analytics: correli le azioni senza conoscere l'identità |
+| **Anonimizzazione** | no | i dati non identificano più nessuno; spesso non sono più "dati personali". Usala per i dataset di test |
+| **Pseudonimizzazione** | sì (con la chiave o la tabella di mappatura) | utile per gli analytics: correli le azioni senza conoscere l'identità |
 
 - **Telemetria** ("phone home"): delicata. Gli utenti devono sapere **quali dati vanno a chi** e poterlo controllare.
 - **Procedure di trattamento dei dati sensibili**: documenta inventario dei dati, base giuridica, chi accede e come, conservazione e cancellazione. Rivedile periodicamente.
@@ -166,7 +166,7 @@ Una richiesta si legge come una frase: **SUBJECT – OPERATION – OBJECT** (es.
 ## 4. Risk management
 > **Rischio** = un *problema potenziale*. Gestiscilo **prima** che diventi un problema.
 
-- 🚩 **Se il tuo software viene usato, *aspettati* che qualcuno provi ad attaccarlo.** Non puoi impedire i tentativi; puoi renderli difficili e ridurne l'impatto.
+- **Se il tuo software viene usato, *aspettati* che qualcuno provi ad attaccarlo.** Non puoi impedire i tentativi; puoi renderli difficili e ridurne l'impatto.
 - **Definizione (Hubbard)**: identificazione, valutazione e prioritizzazione dei rischi, poi uso coordinato ed economico delle risorse per ridurne probabilità e impatto.
 - Progettare pensando ai rischi costa **molto meno** che correggere dopo.
 
@@ -202,8 +202,8 @@ Una richiesta si legge come una frase: **SUBJECT – OPERATION – OBJECT** (es.
 | Verifica | test e analizzatori prima che arrivino gli attaccanti (cap. 12) |
 | Deployment | versione corretta, **sicuro per default**, facile da gestire in modo sicuro |
 
-- ❌ **Waterfall** (tutti i requisiti, poi tutto il design, poi tutto il codice): molto rischioso (Royce, 1970). ❌ Neanche integrare i componenti solo alla fine.
-- ✅ I processi vanno in **parallelo**, con feedback continuo (Agile, incrementale, …).
+- No: **Waterfall** (tutti i requisiti, poi tutto il design, poi tutto il codice): molto rischioso (Royce, 1970). Neanche integrare i componenti solo alla fine.
+- I processi vanno in **parallelo**, con feedback continuo (Agile, incrementale, …).
 - **CI** = integrare spesso, con una **pipeline** che compila e testa a ogni merge.
 - **Termini da conoscere**:
   - **Continuous Delivery (CDE)**: sempre pronto per la produzione; il rilascio può richiedere un'approvazione.
@@ -248,26 +248,26 @@ Una richiesta si legge come una frase: **SUBJECT – OPERATION – OBJECT** (es.
 - **Formato**: `CVE-anno-numero`. Es. **CVE-2014-0160 = Heartbleed** (OpenSSL).
 - **Database**: **NVD** (US National Vulnerability Database).
 - **Chi le assegna**: le **CNA** (*CVE Numbering Authority*). Il **CNA di ultima istanza** è **MITRE**; molti vendor (Microsoft, Red Hat) e CERT/CC sono CNA. Ogni CNA ha un blocco di numeri, quindi il numero **non** è un contatore annuale.
-- ⚠️ **Non tutte le vulnerabilità hanno un CVE**:
+- **Non tutte le vulnerabilità hanno un CVE**:
   - qualcuno deve chiederlo;
   - si assegna solo a software **rilasciato pubblicamente**;
   - di solito non a software custom non distribuito né a servizi online.
 
 ### CWE e top list
 - **CWE** (*Common Weakness Enumeration*) = un **tipo** di vulnerabilità (es. CWE-20).
-  > 📌 **CVE = istanza specifica in un prodotto · CWE = categoria**
+  > **CVE = istanza specifica in un prodotto · CWE = categoria**
 - **OWASP Top 10**: i rischi più critici per le **web app**. Ci sono anche Mobile Top 10 e IoT Top 10.
 - **CWE Top 25**: le debolezze più diffuse e gravi, valide per qualsiasi software. Elenca anche oltre il 25° posto.
 - Le top list cambiano **poco**: molte vulnerabilità sono le stesse dagli **anni '70** (Anderson, 1972) e dagli anni '90 per il web.
-- 🔔 Nel corso questo simbolo indica una vulnerabilità presente in OWASP Top 10 e/o CWE Top 25.
+- Nel corso questo simbolo indica una vulnerabilità presente in OWASP Top 10 e/o CWE Top 25.
 - **Perché studiarle**:
   - coprono il **90-99%** delle vulnerabilità, quindi evitarle riduce i bug di almeno **un ordine di grandezza**;
   - allenano a vedere *anche le altre*.
-  - ⚠️ Ma evitare gli errori comuni **non basta** da solo.
+  - Ma evitare gli errori comuni **non basta** da solo.
 
 ---
 
-## 📝 Quiz del corso (dal testo)
+## Quiz del corso (dal testo)
 | # | Domanda | Risposta | Perché |
 |---|---|---|---|
 | 1.1 | Abbina i termini | Confidentiality = letture autorizzate · Integrity = modifiche autorizzate · Availability = funziona sotto attacco · I&A = dichiara chi sei e dimostralo · Authorization = cosa puoi fare · Auditing = registra gli eventi | – |
@@ -279,12 +279,12 @@ Una richiesta si legge come una frase: **SUBJECT – OPERATION – OBJECT** (es.
 | 1.7 | Serve solo protezione, o solo risposta? | **Servono protezione, rilevamento e risposta** | gli errori imprevisti capitano sempre; senza protezione si viene sommersi |
 | 1.8 | Quale affermazione è vera? | **Evitare le vulnerabilità comuni non basta, ma aiuta molto** | non tutte le vulnerabilità hanno un CVE; i CVE li assegnano le CNA, non solo MITRE |
 
-## ✅ Knowledge Check (piattaforma)
+## Knowledge Check (piattaforma)
 <!-- domande del quiz LF, risposta corretta e perché -->
 
 ---
 
-## 🔑 Da ricordare
+## Da ricordare
 1. **CIA** + non-repudiation; supporti: **I&A, Authorization, Auditing**. **Authn ≠ Authz.**
 2. **MFA** = fattori di *tipo* diverso (password + PIN non lo è).
 3. **DAC** (decide il proprietario) · **MAC** (etichette) · **RBAC** (ruoli).
@@ -296,7 +296,7 @@ Una richiesta si legge come una frase: **SUBJECT – OPERATION – OBJECT** (es.
 9. **Protect + Detect + Respond**, tutti necessari.
 10. **CVE** (istanza) vs **CWE** (tipo); coordinated disclosure con embargo di 14-90 giorni; **OWASP Top 10** e **CWE Top 25** coprono il 90-99%.
 
-## 🧠 Domande di ripasso
+## Domande di ripasso
 <details><summary>Qual è la differenza tra autenticazione e autorizzazione?</summary>
 L'autenticazione verifica <b>chi sei</b>; l'autorizzazione decide <b>cosa puoi fare</b>. Puoi essere autenticato ma non autorizzato.</details>
 
@@ -315,7 +315,7 @@ Specifico, informato, dato con un'azione affermativa chiara (niente checkbox gi�
 <details><summary>Cosa significa defense-in-breadth?</summary>
 Considerare la sicurezza in ogni processo: requisiti, design, scelta dei componenti, codice, verifica, deployment.</details>
 
-## 🔗 Collegamenti
+## Collegamenti
 - Principi di design (least privilege, complete mediation…) → [04](04-secure-design-principles.md)
 - Supply chain → [05](05-reusing-external-software.md)
 - Salvataggio delle password (Argon2id) → [14](14-cryptography.md)

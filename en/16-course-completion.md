@@ -18,11 +18,11 @@
 - Distrust **absolutes**: "always", "all", "eliminates", "guarantees", "is enough". In the course they're almost always false:
   - *"SCA finds all vulnerabilities"*, *"formal methods eliminate assumptions"*;
   - *"delegating authentication eliminates every problem"*, *"always do threat modeling"*.
-- Reread the **📝 Course quizzes** tables and the **🔑 Key takeaways** sections of every chapter.
+- Reread the **Course quizzes** tables and the **Key takeaways** sections of every chapter.
 
 ---
 
-## ⚡ Quick review (all chapters)
+## Quick review (all chapters)
 
 ### Part 1 – Requirements, design, reuse
 | Topic | What to know | Ch. |
@@ -40,11 +40,11 @@
 ### Part 2 – Implementation
 | Topic | What to know | Ch. |
 |---|---|---|
-| **Validation** | ⭐ **allowlist**, not denylist; validate at the trust boundary; **anchored** regexes (`\A…\z`); ReDoS; no deserialization of untrusted data; XXE | [07](07-input-validation.md) |
+| **Validation** | **allowlist**, not denylist; validate at the trust boundary; **anchored** regexes (`\A…\z`); ReDoS; no deserialization of untrusted data; XXE | [07](07-input-validation.md) |
 | **Web authn and authz** | OIDC, WebAuthn, OAuth with PKCE; authorize every request; rate limiting | [07](07-input-validation.md) |
 | **Memory safety** | out-of-bounds, use-after-free, double free, UB, integer overflow; use memory-safe languages or hardening (ASan, compiler flags) | [08](08-processing-data-securely.md) |
 | **Credentials** | never default or hardcoded credentials | [08](08-processing-data-securely.md) |
-| **Injection** | ⭐ **parameterized queries**; avoid the shell; path traversal; symlinks | [09](09-calling-other-programs.md) |
+| **Injection** | **parameterized queries**; avoid the shell; path traversal; symlinks | [09](09-calling-other-programs.md) |
 | **Errors and logs** | handle every error (goto fail); useful logs without secrets | [09](09-calling-other-programs.md) |
 | **XSS** | **contextual escaping** and auto-escaping templates; **CSP** | [10](10-sending-output.md) |
 | **Web** | `Secure`, `HttpOnly`, `SameSite` cookies; CSRF tokens; HSTS; open redirect; SSRF; CORS | [10](10-sending-output.md) |

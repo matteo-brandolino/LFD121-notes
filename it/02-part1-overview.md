@@ -3,7 +3,7 @@
 
 > Fonti: pagina "Part 1 Overview" della piattaforma LF; [OpenSSF – LFD121, "About this course (Part 1)"](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md) (CC-BY 4.0). Riassunto e traduzione miei.
 
-## ⚡ In breve
+## In breve
 La Parte 1 copre tre temi:
 - le **basi della sicurezza**;
 - come **progettare** software sicuro;
@@ -19,7 +19,7 @@ La Parte 1 copre tre temi:
 - **Secure design**: principi per **evitare i design sbagliati** e adottare quelli buoni.
 - **Supply chain**: come **scegliere e procurarsi** in modo sicuro il software riutilizzato.
 
-## 🎯 Obiettivi di apprendimento
+## Obiettivi di apprendimento
 1. **Basi della sicurezza**: risk management, triade **CIA**, requisiti.
 2. **Principi di secure design**, ad esempio il **least privilege**, e come applicarli.
 3. **Valutare la supply chain**:
@@ -35,6 +35,6 @@ La Parte 1 copre tre temi:
 
 ---
 
-## 🔑 Da ricordare
+## Da ricordare
 - Concetti chiave della parte: **risk management**, **triade CIA**, **least privilege**, **complete mediation**, **input validation**.
 - Le **dipendenze** fanno parte della tua superficie d'attacco: vanno **scelte bene** e **tenute aggiornate**.

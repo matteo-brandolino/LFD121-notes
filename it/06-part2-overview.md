@@ -3,7 +3,7 @@
 
 > Fonte: [OpenSSF – LFD121, "Basics of Implementation" e "About this course (Part 2)"](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#implementation-overview) (CC-BY 4.0). Riassunto e traduzione miei.
 
-## ⚡ In breve
+## In breve
 - Requisiti e design buoni non salvano un'**implementazione cattiva**: *"if your implementation is bad, the software is bad!"*
 - **Modello astratto di un programma**: **input → elaborazione → chiamate ad altri programmi → output**. La Parte 2 segue esattamente questo schema.
 - **Buona notizia**: quasi tutti gli errori che causano vulnerabilità ricadono in **poche categorie**. Se le conosci, sai cercarle e mitigarle, **elimini la grande maggioranza delle vulnerabilità**.
@@ -14,10 +14,10 @@
 ## Modello astratto di un programma
 ```
             ┌─────────────────────────────┐
-  INPUT ──▶ │  validazione → elaborazione │ ──▶ OUTPUT
-            │            │  ▲             │
+  INPUT ──▶ │ validazione → elaborazione │ ──▶ OUTPUT
+            │ │ ▲ │
             └────────────┼──┼─────────────┘
-                         ▼  │
+                         ▼ │
                   ALTRI PROGRAMMI
        (le chiamate sono output verso di loro
         e le risposte sono input da loro)
@@ -34,7 +34,7 @@
 | [09](09-calling-other-programs.md) | **Calling Other Programs** | **SQL injection** e query parametrizzate, OS command injection, path traversal, gestione degli errori, logging, DoS |
 | [10](10-sending-output.md) | **Sending Output** | **XSS**, CSP, header HTTP, cookie, CSRF, open redirect, SSRF, CORS, information exposure, side channel |
 
-## 🎯 Obiettivi della Parte 2
+## Obiettivi della Parte 2
 Implementare software molto più sicuro:
 - **validare l'input**;
 - **elaborare i dati** in modo sicuro;
@@ -44,7 +44,7 @@ Implementare software molto più sicuro:
 
 ---
 
-## 🔑 Da ricordare
+## Da ricordare
 - **Input → Processing → Calling out → Output**: lo schema mentale di tutta la Parte 2.
 - Dire "scrivi codice sicuro" non serve; conoscere le **categorie comuni** di vulnerabilità sì: riduce i bug di **ordini di grandezza**.
-- 🔔 Nel testo segnala le vulnerabilità presenti in OWASP Top 10 e/o CWE Top 25.
+- Nel testo segnala le vulnerabilità presenti in OWASP Top 10 e/o CWE Top 25.

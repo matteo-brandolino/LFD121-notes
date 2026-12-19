@@ -18,11 +18,11 @@
 - Diffida degli **assoluti**: "sempre", "tutti", "elimina", "garantisce", "basta". Nel corso sono quasi sempre falsi:
   - *"lo SCA trova tutte le vulnerabilità"*, *"i metodi formali eliminano le assunzioni"*;
   - *"delegare l'autenticazione elimina ogni problema"*, *"fai sempre threat modeling"*.
-- Rileggi le colonne **📝 Quiz del corso** e le sezioni **🔑 Da ricordare** di ogni capitolo.
+- Rileggi le colonne **Quiz del corso** e le sezioni **Da ricordare** di ogni capitolo.
 
 ---
 
-## ⚡ Ripasso rapido (tutti i capitoli)
+## Ripasso rapido (tutti i capitoli)
 
 ### Parte 1 – Requisiti, design, riuso
 | Tema | Da sapere | Cap. |
@@ -40,11 +40,11 @@
 ### Parte 2 – Implementazione
 | Tema | Da sapere | Cap. |
 |---|---|---|
-| **Validazione** | ⭐ **allowlist**, non denylist; validare all'ingresso della trust boundary; regex **ancorate** (`\A…\z`); ReDoS; niente deserializzazione di dati non fidati; XXE | [07](07-input-validation.md) |
+| **Validazione** | **allowlist**, non denylist; validare all'ingresso della trust boundary; regex **ancorate** (`\A…\z`); ReDoS; niente deserializzazione di dati non fidati; XXE | [07](07-input-validation.md) |
 | **Authn e authz web** | OIDC, WebAuthn, OAuth con PKCE; autorizzare ogni richiesta; rate limiting | [07](07-input-validation.md) |
 | **Memory safety** | out-of-bounds, use-after-free, double free, UB, integer overflow; usa linguaggi memory safe o hardening (ASan, flag del compilatore) | [08](08-processing-data-securely.md) |
 | **Credenziali** | mai credenziali di default o hardcoded | [08](08-processing-data-securely.md) |
-| **Injection** | ⭐ **query parametrizzate**; evitare la shell; path traversal; link simbolici | [09](09-calling-other-programs.md) |
+| **Injection** | **query parametrizzate**; evitare la shell; path traversal; link simbolici | [09](09-calling-other-programs.md) |
 | **Errori e log** | gestire ogni errore (goto fail); log utili senza segreti | [09](09-calling-other-programs.md) |
 | **XSS** | **escaping contestuale** e template con auto-escape; **CSP** | [10](10-sending-output.md) |
 | **Web** | cookie `Secure`, `HttpOnly`, `SameSite`; CSRF token; HSTS; open redirect; SSRF; CORS | [10](10-sending-output.md) |

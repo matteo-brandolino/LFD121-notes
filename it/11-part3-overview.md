@@ -3,7 +3,7 @@
 
 > Fonte: [OpenSSF – LFD121, "About this course (Part 3)"](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md) (CC-BY 4.0). Riassunto e traduzione miei.
 
-## ⚡ In breve
+## In breve
 La Parte 3 spiega:
 - come **verificare** la sicurezza del software: analisi statica e dinamica, e come inserirle nella pipeline **CI**;
 - alcuni **argomenti specialistici**:
@@ -15,7 +15,7 @@ La Parte 3 spiega:
 
 ---
 
-## 🎯 Obiettivi di apprendimento
+## Obiettivi di apprendimento
 1. **Verifica della sicurezza**: come esaminare il software, i principali tipi di tool e come usarli in CI:
    - **SAST** (*security code scanner*, analisi statica);
    - **SCA** (*software composition analysis*, analisi delle dipendenze);
@@ -38,7 +38,7 @@ La Parte 3 spiega:
 
 ---
 
-## 🔑 Da ricordare
+## Da ricordare
 - **Verificare = controllare che il software rispetti i requisiti**. Il test è solo uno dei modi.
 - I tool vanno nella **CI**, ma *nessun tool trova tutto* (vedi [03](03-security-basics.md): *"a fool with a tool is still a fool"*).
 - Il **threat modeling** porta in modo sistematico il punto di vista dell'attaccante nel design.

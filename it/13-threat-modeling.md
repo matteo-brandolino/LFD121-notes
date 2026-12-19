@@ -3,26 +3,26 @@
 
 > Fonte: [OpenSSF – LFD121, sezione "Threat Modeling"](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#threat-modeling) (CC-BY 4.0). Riassunto e traduzione miei.
 
-## 🎯 Obiettivi
+## Obiettivi
 1. Le basi del **threat modeling**.
 2. Cos'è **STRIDE** e come si applica.
 
-## ⚡ In breve
+## In breve
 - **Threat modeling** = esaminare requisiti e design per capire **come un attaccante potrebbe sfruttare il sistema**, e prevenirlo **prima** di scrivere codice. Significa *pensare come un attaccante*.
-- **Quando farlo**: sistemi più grandi, con **trust boundary** chiare e un rischio reale. ❌ Non serve per un piccolo componente senza rilevanza per la sicurezza.
+- **Quando farlo**: sistemi più grandi, con **trust boundary** chiare e un rischio reale. Non serve per un piccolo componente senza rilevanza per la sicurezza.
 - **Definisci lo scope**: considera anche il **"system of systems"**, cioè i punti di contatto tra sistemi diversi.
 - **Da dove partire**: **attaccante**, **asset** o **design**. Per gli sviluppatori è spesso più facile il **design**.
-- **Metodi**: attack tree, **PASTA**, **Trike**, **OCTAVE**… e ⭐ **STRIDE** (Microsoft), semplice e orientato al design.
+- **Metodi**: attack tree, **PASTA**, **Trike**, **OCTAVE**… e **STRIDE** (Microsoft), semplice e orientato al design.
 - **STRIDE** = **S**poofing · **T**ampering · **R**epudiation · **I**nformation disclosure · **D**enial of service · **E**levation of privilege.
   - Si disegna un **DFD** (processi, data store, flussi, interactor, trust boundary) e per **ogni elemento** ci si chiede quali minacce STRIDE lo riguardano.
-- 🔔 Non fare threat modeling rientra in **OWASP 2021 #4 Insecure Design**.
+- Non fare threat modeling rientra in **OWASP 2021 #4 Insecure Design**.
 
 ---
 
 ## 1. Introduzione al threat modeling
 - **Definizione del corso**: processo con cui si esaminano **requisiti e design** per capire come un attaccante potrebbe sfruttare o violare il sistema, così da **prevenire** i problemi.
   - "Attack modeling" è considerato un sinonimo (la terminologia del settore varia molto).
-- ⭐ **Vantaggio**: si può fare **prima** di decidere il design o scrivere codice.
+- **Vantaggio**: si può fare **prima** di decidere il design o scrivere codice.
 - **Quando non vale la pena**: senza un rischio di sicurezza significativo, o per un piccolo componente in un sistema non orientato alla sicurezza (es. una piccola funzione JS per manipolare testo).
   - Ha senso per **sistemi più grandi** con **trust boundary chiare**.
 
@@ -37,7 +37,7 @@
 |---|---|---|
 | **Attaccante** | obiettivi, capacità, modo di operare | i security expert spesso partono da qui; richiede di conoscere bene gli attaccanti |
 | **Asset** da proteggere | cosa ha valore? | molte organizzazioni faticano sorprendentemente a capire quali asset contano di più |
-| **Design** del sistema (anche il system of systems) | come è scomposto il problema? | ⭐ **il più naturale per gli sviluppatori**, che scompongono problemi per mestiere |
+| **Design** del sistema (anche il system of systems) | come è scomposto il problema? | **il più naturale per gli sviluppatori**, che scompongono problemi per mestiere |
 - Considerali **tutti e tre** almeno un po': cambia solo l'enfasi.
 
 ### Metodi
@@ -56,7 +56,7 @@
 
 ---
 
-## 2. STRIDE ⭐
+## 2. STRIDE
 - È un approccio **centrato sul design**, sviluppato da **Microsoft**: in pratica un **brainstorming strutturato** di minacce e mitigazioni. Qui si usa la variante **STRIDE-per-element**.
 - *Meglio un metodo semplice che si usa davvero di uno complesso che non si usa.*
 - Tra i più vecchi, noti e semplici. Riferimenti: Hernan, Lambert, Ostwald e Shostack (2006); libro **"Threat Modeling: Designing for Security"** di **Adam Shostack**; GitHub *How we threat model* (2020).
@@ -96,23 +96,23 @@
 **STRIDE-per-element: quali minacce riguardano ogni tipo di elemento**
 | Elemento | S | T | R | I | D | E |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
-| Interactor (entità esterna) | ✔ | | ✔ | | | |
-| Processo | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| Data store | | ✔ | ✔* | ✔ | ✔ | |
-| Flusso di dati | | ✔ | | ✔ | ✔ | |
+| Interactor (entità esterna) | X | | X | | | |
+| Processo | X | X | X | X | X | X |
+| Data store | | X | X* | X | X | |
+| Flusso di dati | | X | | X | X | |
 
 \* *Repudiation* per i data store vale soprattutto quando il data store contiene **log di audit**.
 
 - **Strumenti**: bastano un programma di disegno, un editor o un foglio di calcolo. Esistono tool dedicati: **Microsoft Threat Modeling Tool**, **OWASP Threat Dragon**.
-- ⚠️ Il threat modeling **non garantisce** di trovare tutti i problemi, e può essere eccessivo senza minacce significative. Ma con minacce reali, STRIDE è un modo semplice per affrontare le domande chiave **prima** di investire molto tempo.
-- 🔔 Non fare threat modeling rientra in **OWASP 2021 #4 Insecure Design**.
+- Il threat modeling **non garantisce** di trovare tutti i problemi, e può essere eccessivo senza minacce significative. Ma con minacce reali, STRIDE è un modo semplice per affrontare le domande chiave **prima** di investire molto tempo.
+- Non fare threat modeling rientra in **OWASP 2021 #4 Insecure Design**.
 
 ---
 
 ## 3. Esercizio del corso: identificare le minacce
 **Scenario**: una web app modellata come tre nodi: **Web Server / Infrastruttura** (server esposto in rete, sistema operativo, web server), **Web Application** (codice applicativo, framework, sessioni), **Database**. Per ogni nodo, una minaccia per ogni lettera di STRIDE.
 
-> 💡 Prova a classificarle da solo prima di aprire la soluzione.
+> Prova a classificarle da solo prima di aprire la soluzione.
 
 | # | Minaccia (riassunta) |
 |---|---|
@@ -179,18 +179,18 @@ Mitigazioni: **M1** limite ai tentativi falliti (blocco o rallentamento) · **M2
 
 ---
 
-## 📝 Quiz del corso (dal testo)
+## Quiz del corso (dal testo)
 | # | Domanda | Risposta | Perché |
 |---|---|---|---|
-| 2.1 | Affermazioni vere | ✅ threat modeling = esaminare requisiti e design per capire come l'attaccante potrebbe violare il sistema e prevenirlo · ✅ molti sviluppatori trovano più facile partire dal design · ❌ "fai **sempre** threat modeling" | non vale la pena per piccoli componenti senza rilevanza per la sicurezza |
-| 2.2 | Affermazioni vere su STRIDE | ✅ usa una rappresentazione semplificata del design (di solito un DFD) · ✅ elementi simili si accorpano se non attraversano una trust boundary · ❌ "serve solo a cercare information disclosure e tampering" | quelle sono solo la I e la T; ci sono anche S, R, D, E |
+| 2.1 | Affermazioni vere | **Vero:** threat modeling = esaminare requisiti e design per capire come l'attaccante potrebbe violare il sistema e prevenirlo · **Vero:** molti sviluppatori trovano più facile partire dal design · **Falso:** "fai **sempre** threat modeling" | non vale la pena per piccoli componenti senza rilevanza per la sicurezza |
+| 2.2 | Affermazioni vere su STRIDE | **Vero:** usa una rappresentazione semplificata del design (di solito un DFD) · **Vero:** elementi simili si accorpano se non attraversano una trust boundary · **Falso:** "serve solo a cercare information disclosure e tampering" | quelle sono solo la I e la T; ci sono anche S, R, D, E |
 
-## ✅ Knowledge Check (piattaforma)
+## Knowledge Check (piattaforma)
 <!-- domande del quiz LF, risposta corretta e perché -->
 
 ---
 
-## 🔑 Da ricordare
+## Da ricordare
 1. **Threat modeling** = *pensare come un attaccante* su requisiti e design, **prima** del codice. Per sistemi più grandi con trust boundary e rischio reale.
 2. **Scope**: anche il system of systems (giunture, conflitti di assunzioni).
 3. **Punti di partenza**: attaccante, asset, **design** (il più naturale per gli sviluppatori).
@@ -201,7 +201,7 @@ Mitigazioni: **M1** limite ai tentativi falliti (blocco o rallentamento) · **M2
 8. Tool: **Microsoft Threat Modeling Tool**, **OWASP Threat Dragon**. Libro: **Shostack**.
 9. Niente threat modeling = **Insecure Design (OWASP #4)**.
 
-## 🧠 Domande di ripasso
+## Domande di ripasso
 <details><summary>Cosa significa l'acronimo STRIDE?</summary>
 Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.</details>
 
@@ -217,7 +217,7 @@ Perché scomporre un problema è già il loro mestiere, mentre conoscere a fondo
 <details><summary>Quando il threat modeling non vale la pena?</summary>
 Quando non c'è un rischio di sicurezza significativo, o per piccoli componenti in un sistema non orientato alla sicurezza (es. una piccola libreria di manipolazione del testo).</details>
 
-## 🔗 Collegamenti
+## Collegamenti
 - CIA, non-repudiation, abuse case → [03](03-security-basics.md)
 - Trust boundary, DFD, conflitto di assunzioni, Insecure Design → [04](04-secure-design-principles.md)
 - SQLi → [09](09-calling-other-programs.md) · XSS, sessioni → [10](10-sending-output.md) · rate limiting → [07](07-input-validation.md)

@@ -3,7 +3,7 @@
 
 > Source: [OpenSSF – LFD121, "Basics of Implementation" and "About this course (Part 2)"](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#implementation-overview) (CC-BY 4.0). My own summary.
 
-## ⚡ In short
+## In short
 - Good requirements and design can't save a **bad implementation**: *"if your implementation is bad, the software is bad!"*
 - **Abstract model of a program**: **input → processing → calling other programs → output**. Part 2 follows exactly this scheme.
 - **Good news**: almost all mistakes that cause vulnerabilities fall into **a few categories**. If you know them, look for them and mitigate them, you **eliminate the vast majority of vulnerabilities**.
@@ -14,10 +14,10 @@
 ## Abstract model of a program
 ```
             ┌─────────────────────────────┐
-  INPUT ──▶ │  validation → processing    │ ──▶ OUTPUT
-            │            │  ▲             │
+  INPUT ──▶ │ validation → processing │ ──▶ OUTPUT
+            │ │ ▲ │
             └────────────┼──┼─────────────┘
-                         ▼  │
+                         ▼ │
                    OTHER PROGRAMS
        (calls are output to them
         and replies are input from them)
@@ -34,7 +34,7 @@
 | [09](09-calling-other-programs.md) | **Calling Other Programs** | **SQL injection** and parameterized queries, OS command injection, path traversal, error handling, logging, DoS |
 | [10](10-sending-output.md) | **Sending Output** | **XSS**, CSP, HTTP headers, cookies, CSRF, open redirect, SSRF, CORS, information exposure, side channels |
 
-## 🎯 Part 2 objectives
+## Part 2 objectives
 Implement much more secure software:
 - **validate input**;
 - **process data** securely;
@@ -44,7 +44,7 @@ Implement much more secure software:
 
 ---
 
-## 🔑 Key takeaways
+## Key takeaways
 - **Input → Processing → Calling out → Output**: the mental model for all of Part 2.
 - Saying "write secure code" doesn't help; knowing the **common categories** of vulnerabilities does: it cuts bugs by **orders of magnitude**.
-- 🔔 In the text marks vulnerabilities in the OWASP Top 10 and/or CWE Top 25.
+- In the text marks vulnerabilities in the OWASP Top 10 and/or CWE Top 25.

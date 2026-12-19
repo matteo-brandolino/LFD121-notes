@@ -2,9 +2,9 @@
 *Input validation* · Part 2 – Implementation · Lesson: **Validating and Handling Input**
 
 > Source: [OpenSSF – LFD121, "Input Validation" section](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#input-validation) (CC-BY 4.0). My own summary.
-> 🧪 Optional (recommended) labs: [hello](https://best.openssf.org/labs/hello.html) · [input1](https://best.openssf.org/labs/input1.html) · [regex0](https://best.openssf.org/labs/regex0.html) · [regex1](https://best.openssf.org/labs/regex1.html) · [input2](https://best.openssf.org/labs/input2.html) · [ReDoS](https://best.openssf.org/labs/redos.html) · [deserialization](https://best.openssf.org/labs/deserialization.html)
+> Optional (recommended) labs: [hello](https://best.openssf.org/labs/hello.html) · [input1](https://best.openssf.org/labs/input1.html) · [regex0](https://best.openssf.org/labs/regex0.html) · [regex1](https://best.openssf.org/labs/regex1.html) · [input2](https://best.openssf.org/labs/input2.html) · [ReDoS](https://best.openssf.org/labs/redos.html) · [deserialization](https://best.openssf.org/labs/deserialization.html)
 
-## 🎯 Objectives
+## Objectives
 1. Input validation basics.
 2. Validating **numbers**.
 3. **Text** issues: Unicode, encoding, locale.
@@ -13,8 +13,8 @@
 6. **Secure defaults** and **secure startup**.
 7. Improving **availability** by thinking about inputs.
 
-## ⚡ In short
-- ⭐ **Allowlist, not denylist**: define **narrowly** what is legal and **reject everything else**. 🔔 **CWE-20** *Improper Input Validation*.
+## In short
+- **Allowlist, not denylist**: define **narrowly** what is legal and **reject everything else**. **CWE-20** *Improper Input Validation*.
 - Validation must be **non-bypassable** and run **in a trusted environment** (the server, not the browser).
 - **Numbers**: min, max, integer type, suitable type (unsigned). **Text**: valid encoding (**UTF-8**), minimum and maximum length, then specific rules.
 - **Regexes for validation**: **anchors `^…$`** (the right symbol for your language), **parenthesized branches** `^(a|b)$`, tests with illegal inputs. Beware **ReDoS**: no nested repetition, limit length, timeouts.
@@ -38,14 +38,14 @@
   1. **Identify all inputs** from untrusted sources.
   2. **Eliminate as many as possible** (minimize the attack surface).
   3. **Validate** the remaining ones, **non-bypassably** and **in a trusted environment**.
-  > ⚠️ Reminder: validation done in JavaScript in the browser **doesn't count** for security (see [04](04-secure-design-principles.md)).
+  > Reminder: validation done in JavaScript in the browser **doesn't count** for security (see [04](04-secure-design-principles.md)).
 
-### How to validate: allowlist vs denylist ⭐
+### How to validate: allowlist vs denylist
 | | **Allowlist** (goodlist, whitelist) | **Denylist** (badlist, blacklist) |
 |---|---|---|
 | Approach | define **what is legal** and reject the rest | list **what is illegal** and reject it |
 | If you forget a case | you get a bug report, but it **fails safely** | **vulnerability**: the attacker uses the forgotten case |
-| Use | ✅ almost always | ❌ only if you're *absolutely* sure you listed all bad cases (rare) |
+| Use | Yes: almost always | No: only if you're *absolutely* sure you listed all bad cases (rare) |
 
 - Make the pattern **as narrow as possible**, including **maximum** (and minimum) **length**.
 - **Use illegal inputs as tests**. Typical things to try:
@@ -76,13 +76,13 @@
 
 ## 3. Text, Unicode and locales *(optional deep dive in the course)*
 - **Code points**: Unicode and ISO 10646 assign a number to each character (e.g. "A" = 65). They use **21 bits**, not 16.
-  - ⚠️ Java's `char` is 16 bits, so it sometimes represents only **half a character**.
+  - Java's `char` is 16 bits, so it sometimes represents only **half a character**.
 - **Encodings**: UTF-8, UTF-16 (BE/LE), UTF-32 (BE/LE).
   - **Use UTF-8** unless there's a reason not to.
   - UTF-16/32 need a **BOM** (*byte order mark*).
-  - ⚠️ **Not every byte sequence is valid**: it must be checked.
+  - **Not every byte sequence is valid**: it must be checked.
 - **Locale** (e.g. `en_AU.UTF-8`): affects sorting, character classification (`A-Za-z` does **not** cover all letters) and case conversion. For locale-independent behavior use `C`/`POSIX`.
-  - 🇹🇷 **Turkish**:
+  - **Turkish**:
     - `i` → uppercase `İ` (dotted);
     - `I` → lowercase `ı` (dotless);
     - so `i` and `I` are **not** equal in a case-insensitive comparison.
@@ -120,18 +120,18 @@ Then the specific rules:
 | `( )` | grouping |
 | `a\|b` | alternative (branch) |
 
-- ⚠️ By default a regex **searches** for the pattern anywhere: `ca[brt]` matches inside "abdi**cat**e".
+- By default a regex **searches** for the pattern anywhere: `ca[brt]` matches inside "abdi**cat**e".
 - **Case-insensitive**: depends on the locale (e.g. `ß` = `SS` in German). Sometimes you only want *ASCII case-insensitive*.
 
 ---
 
-## 5. Regexes for validation ⭐
+## 5. Regexes for validation
 Regexes are quick to write, widespread and compact: if validating is easy, it actually gets done.
 
 ### Rule 1: match the whole input, don't search inside
-- Use start and end **anchors**: ❌ `ca[brt]` → ✅ `^ca[brt]$`.
-- ⚠️ In **multiline** mode, `^` and `$` may mean the start and end of **each line**.
-- ⚠️ In some engines `$` accepts a trailing newline.
+- Use start and end **anchors**: wrong: `ca[brt]` → right: `^ca[brt]$`.
+- In **multiline** mode, `^` and `$` may mean the start and end of **each line**.
+- In some engines `$` accepts a trailing newline.
 - **Correct symbols by platform** (from the OpenSSF guide *Correctly Using Regular Expressions*; no need to memorize them, but do check them):
 
 | Platform | Start | End |
@@ -158,8 +158,8 @@ Regexes are quick to write, widespread and compact: if validating is easy, it ac
   - handling of the **NUL** character (if unhandled, check for it first);
   - default case-sensitivity.
 
-### Rule 3: parenthesize branches 🚩
-- `^aa|bb$` means "**starts** with aa **or ends** with bb". ✅ Write `^(aa|bb)$`.
+### Rule 3: parenthesize branches 
+- `^aa|bb$` means "**starts** with aa **or ends** with bb". Write `^(aa|bb)$`.
 - **Whenever you use `|` in a validation regex, wrap the alternation in parentheses.**
 
 ### Rule 4: test your validators
@@ -187,32 +187,32 @@ Put inputs that **must be rejected** in your automated tests. That way you catch
 4. **Timeouts**: Ruby 3.2 `Regexp.timeout`, .NET `MatchTimeout`.
 5. **Don't run attacker-provided regexes** on your systems: a regex is a program.
 
-> ⚠️ **ReDoS often isn't a real vulnerability**: it only is if a vulnerable regex runs **on a trusted system** with **untrusted input**, and even then it causes at most a DoS (no loss of confidentiality or integrity). Many tools raise false alarms: verify.
+> **ReDoS often isn't a real vulnerability**: it only is if a vulnerable regex runs **on a trusted system** with **untrusted input**, and even then it causes at most a DoS (no loss of confidentiality or integrity). Many tools raise false alarms: verify.
 
 ---
 
 ## 7. Beyond numbers and text
-### Insecure deserialization 🔔
+### Insecure deserialization 
 - **Deserialization** = turning a byte sequence (from the network or disk) into internal objects. With untrusted data:
   1. **unexpected values**: e.g. a cookie `admin=n` changed to `admin=y`;
   2. **code execution**: deserialization creates objects or calls methods chosen by the attacker (e.g. **Python `pickle`**).
-- 🚩 **The safest solution: don't accept serialized objects from untrusted sources.**
+- **The safest solution: don't accept serialized objects from untrusted sources.**
 - **If you must**:
   - use formats with **only primitive types**: solves code execution, then **validate** the values;
   - **turn untrusted data into trusted data**: verify a **digital signature, MAC or authenticated encryption *before*** deserializing (typical for data sent back by the client, like cookies);
   - an allowlist of deserializable classes is useful as **hardening**, but **not enough** alone: it has been bypassed many times.
-- 🔔 **CWE-502** *Deserialization of Untrusted Data* · OWASP 2017 #8 · part of **A08:2021**. Hard to find, but can give **total control** of the system.
+- **CWE-502** *Deserialization of Untrusted Data* · OWASP 2017 #8 · part of **A08:2021**. Hard to find, but can give **total control** of the system.
 
 ### Structured data formats
 **General rule**: use a **library designed for malicious input** → reject anything **not syntactically valid** → check the **schema** → validate individual values.
 
 | Format | Main risk | What to do |
 |---|---|---|
-| **XML** | **XXE** (*XML External Entities*): entities that load local files or URLs (`<!ENTITY x SYSTEM "../../secrets">`) | **disable external entities** in the parser (and verify it with a test); or allowlist references; or use **JSON**. Check it's **well-formed** (syntax) and **valid** (schema, chosen by you and **not by the attacker**). 🔔 **CWE-611**, OWASP 2017 #4 |
+| **XML** | **XXE** (*XML External Entities*): entities that load local files or URLs (`<!ENTITY x SYSTEM "../../secrets">`) | **disable external entities** in the parser (and verify it with a test); or allowlist references; or use **JSON**. Check it's **well-formed** (syntax) and **valid** (schema, chosen by you and **not by the attacker**). **CWE-611**, OWASP 2017 #4 |
 | **HTML** | dangerous tags (`<script>`) | a library with an **allowlist of tags and attributes** and secure defaults |
 | **CSV** | **formula injection**: Excel and LibreOffice **execute** cells starting with `=` (e.g. `=IMPORTXML(...)` sends data out) | validate each cell; beware cells starting with **`= + - @`**. Always include the header row |
 | **JSON** | no external entities or executable expressions (an advantage) | a parser that validates syntax; **JSON Schema** for stricter checking |
-| **File uploads** | dangerous file types | limit types and check them by **MIME type and content**; **allowlist extensions**; alphanumeric-only filename (no `/` `\`). 🔔 **CWE-434** |
+| **File uploads** | dangerous file types | limit types and check them by **MIME type and content**; **allowlist extensions**; alphanumeric-only filename (no `/` `\`). **CWE-434** |
 
 ---
 
@@ -228,14 +228,14 @@ For the rest: identification → authentication → authorization, ideally with 
 
 ### Identification and authentication
 - **Validate the identity** (username, email) before using it.
-- Reply only **"login failed"**: ❌ don't reveal whether the user exists.
+- Reply only **"login failed"**: don't reveal whether the user exists.
 - Support **MFA**, directly or through a service.
 - **Passwords**:
   1. at most **one visible character** at a time (`<input type="password">`, against *shoulder surfing*);
   2. **allow password managers**: allow copy-paste;
   3. to change it, ask for the **old password** and the new one **twice**;
   4. **notify the user** (email, SMS) when the password or MFA changes.
-- 🔔 OWASP 2021 **#7** *Identification and Authentication Failures* · **CWE-287** *Improper Authentication* · **CWE-306** *Missing Authentication for Critical Function*.
+- OWASP 2021 **#7** *Identification and Authentication Failures* · **CWE-287** *Improper Authentication* · **CWE-306** *Missing Authentication for Critical Function*.
 
 **Public-key authentication**: the party authenticating has a **private** key; the other side uses the **public** key to verify it. All security depends on keeping the private key secret.
 
@@ -261,7 +261,7 @@ For the rest: identification → authentication → authorization, ideally with 
   - do the checks **as early as possible** and **consistently** (e.g. in MVC at the entry of every controller or model);
   - make them **easy to verify by eye**.
 - **Data** should also be stored so that only authorized requests succeed.
-- 🔔 **Broken Access Control = OWASP 2021 #1** · **CWE-862** *Missing Authorization* · **CWE-863** *Incorrect Authorization*.
+- **Broken Access Control = OWASP 2021 #1** · **CWE-862** *Missing Authorization* · **CWE-863** *Incorrect Authorization*.
 
 ### OAuth (authorization framework)
 - **Purpose**: give a third-party app **limited** access to a user's resources **without sharing the password**. Uses an **access token** limited by **scope** and **lifetime**.
@@ -284,7 +284,7 @@ For the rest: identification → authentication → authorization, ideally with 
 ### Verifying authn/authz
 Tools don't know what's legitimate. You need tests that check **rejection** of unauthorized requests and, above all, a structure where **every input path** is **visibly** authenticated and authorized.
 
-> 😱 **Real case – Target (2013)**
+> **Real case – Target (2013)**
 > - **40 million** cards and **70 million** personal records stolen; over **$200 million** just to reissue cards.
 > - Entry through the **credentials of an HVAC vendor**.
 > - The damage was possible because of poor **segmentation** between the non-sensitive and sensitive networks.
@@ -294,8 +294,8 @@ Tools don't know what's legitimate. You need tests that check **rejection** of u
 ## 9. Search paths and environment variables (setuid/setgid)
 - **Search path**: `PATH`, `PYTHONPATH`, package manager registries.
   - If the attacker **controls** it, they can get malicious code executed.
-  - ⚠️ **Current directory in the path** (`.` or an empty entry) **before** trusted ones: dangerous.
-  - ⚠️ **Typical bug**: appending `":" + dir` to an empty variable creates an **empty leading entry** (= current directory). Add the separator only if the variable isn't empty.
+  - **Current directory in the path** (`.` or an empty entry) **before** trusted ones: dangerous.
+  - **Typical bug**: appending `":" + dir` to an empty variable creates an **empty leading entry** (= current directory). Add the separator only if the variable isn't empty.
 - **Countermeasures**:
   - at startup check the path (empty entries or `.` before `/usr/bin`; on Windows *safe DLL search mode*) and stop or warn;
   - use **full paths** for executables, libraries and packages (hardening, at the cost of portability).
@@ -306,8 +306,8 @@ Tools don't know what's legitimate. You need tests that check **rejection** of u
     2. **validate** their values;
     3. **erase them all** (`environ = NULL`);
     4. **reset** only the necessary ones with safe values.
-  - ❌ Don't remove only some "dangerous" variables (e.g. `LD_LIBRARY_PATH`): there are too many, and the structure itself can be manipulated. It's **allowlist vs denylist**.
-- 🔔 **CWE-426** *Untrusted Search Path* · **CWE-427** *Uncontrolled Search Path Element*.
+  - Don't remove only some "dangerous" variables (e.g. `LD_LIBRARY_PATH`): there are too many, and the structure itself can be manipulated. It's **allowlist vs denylist**.
+- **CWE-426** *Untrusted Search Path* · **CWE-427** *Uncontrolled Search Path Element*.
 
 ---
 
@@ -315,19 +315,19 @@ Tools don't know what's legitimate. You need tests that check **rejection** of u
 - People **don't read documentation**: make it **easy** to use the software securely.
 - **Secure by default**: with no configuration, do the secure thing (usually **deny**).
   - **Secure examples and sample configurations**, because they get copy-pasted. No "allow all", and clear comments.
-  - ❌ "**Hardening guide**" (outdated practice) → ✅ secure by default + an optional "**loosening guide**" explaining the risks.
+  - wrong: "**Hardening guide**" (outdated practice) → right: secure by default + an optional "**loosening guide**" explaining the risks.
   - If the secure example is hard to explain, **fix the code or API**, not the documentation.
 - **Document**:
   - options and their **security impact** (which attacks they mitigate);
   - **where secrets live** and **how to rotate them**. Keep secrets separate from the rest of the configuration.
 - **Configuration must come from trusted sources**:
-  - **desktop apps**: `$HOME/.config` is fine; ⚠️ distrust the **current directory** (it may contain an attacker's archive);
+  - **desktop apps**: `$HOME/.config` is fine; distrust the **current directory** (it may contain an attacker's archive);
   - **server apps**: only local directories and trusted sources;
   - **web client apps**: **CSP**.
 - **Startup (or periodic) checks**: verify your assumptions and **stop** if they don't hold. E.g. private files aren't group/world-readable; the web app uses **https**.
 - **Disabling a protection** must be a **deliberate** exception: document it as dangerous and **log at startup** what is disabled and how to re-enable it.
 - **Secure boot**: unreliable if the attacker has **physical control** of the device (it has been broken repeatedly). Run code you trust on hardware controlled by someone trusted.
-- 🔔 **Security Misconfiguration** = OWASP 2021 **#5** · **CWE-276** *Incorrect Default Permissions*.
+- **Security Misconfiguration** = OWASP 2021 **#5** · **CWE-276** *Incorrect Default Permissions*.
 
 ---
 
@@ -351,26 +351,26 @@ Availability is treated as **risk management**: reduce the likelihood of DoS by 
 
 ---
 
-## 📝 Course quizzes (from the text)
+## Course quizzes (from the text)
 | # | Question | Answer | Why |
 |---|---|---|---|
 | 1.1 | How do you validate untrusted inputs? | **A narrow pattern of what's allowed, rejecting the rest** | a denylist never ends: there's always another attack |
-| 1.2 | Good practices for validating a number? | ✅ all: minimum, maximum, unsigned if negatives aren't allowed, integer if an integer is needed | – |
+| 1.2 | Good practices for validating a number? | **True:** all: minimum, maximum, unsigned if negatives aren't allowed, integer if an integer is needed | – |
 | 1.3 | Is a Unicode character 16 bits? | **False** | 21 bits are used |
 | 1.4 | Regex (ERE, POSIX locale) for "1 or more lowercase Latin letters"? | **`^[a-z]+$`** | anchors are needed and `+` means "1 or more" |
-| 1.5 | Practical ReDoS mitigations? | ✅ DFA engine · ✅ no nested repetition · ✅ length limit | – |
+| 1.5 | Practical ReDoS mitigations? | **True:** DFA engine · **True:** no nested repetition · **True:** length limit | – |
 | 1.6 | Can deserialization execute attacker code? | **True** | – |
 | 1.7 | For XML and JSON: secure libraries, reject what's syntactically invalid, check the schema? | **True** | – |
 | 1.8 | Is it important that people can directly verify authentication can't be bypassed? | **True** | – |
 | 1.9 | Untrusted environment variables: extract, erase all, reset safe values? | **True** | – |
 | 1.10 | Ship with a known password and document how to change it? | **False** | it would be online immediately; better to require creating the password on first start |
 
-## ✅ Knowledge Check (platform)
+## Knowledge Check (platform)
 <!-- LF quiz questions, correct answer and why -->
 
 ---
 
-## 🔑 Key takeaways
+## Key takeaways
 1. **Allowlist > denylist**; the narrowest possible pattern, with a maximum length. Validation **on the server**. (CWE-20)
 2. **Numbers**: min, max, integer, narrow type; watch out for NaN. **Text**: valid UTF-8 + length + rules.
 3. **Unicode**: 21 bits; normalize **consistently**; Turkish `i/İ/ı/I`; visual spoofing.
@@ -385,7 +385,7 @@ Availability is treated as **risk management**: reduce the likelihood of DoS by 
 12. **Secure by default**, loosening guide, secure examples, startup checks. (Misconfiguration = OWASP #5)
 13. **DoS**: leverage, paging, CDN, **rate limiting**.
 
-## 🧠 Review questions
+## Review questions
 <details><summary>Why is a denylist insecure?</summary>
 If you forget a bad case, the attacker uses it. With an allowlist, a forgotten case only produces a bug, and the system fails safely.</details>
 
@@ -407,7 +407,7 @@ At startup it extracts only the necessary ones, validates their values, erases t
 <details><summary>What is "leverage" in a DoS?</summary>
 The ratio between the resources the attacker spends and those the server consumes. The higher it is, the more dangerous the input, and the more it should be eliminated or mitigated (authentication, paging, rate limiting).</details>
 
-## 🔗 Links
+## Links
 - Complete mediation and trust boundaries → [04](04-secure-design-principles.md)
 - Dependency confusion (CWE-427) → [05](05-reusing-external-software.md)
 - SQL injection, path traversal → [09](09-calling-other-programs.md)

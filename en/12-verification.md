@@ -3,12 +3,12 @@
 
 > Source: [OpenSSF – LFD121, "Verification" section](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#verification) (CC-BY 4.0). My own summary.
 
-## 🎯 Objectives
+## Objectives
 1. Understand verification tools, including **false positives and false negatives**.
 2. Know the main **static analysis** tools, especially **SAST**.
 3. Know the main **dynamic analysis** tools: **fuzzers** and **web application scanners**.
 
-## ⚡ In short
+## In short
 - **Verification** = checking that the software meets its requirements. **Static** (without running the code) vs **dynamic** (running it on specific inputs); plus **hybrid**.
 - **Every tool has FPs and FNs**, and reducing one usually increases the other.
   - **Existing project** → start with few rules and widen gradually.
@@ -17,7 +17,7 @@
 - **Human review**: very effective, but expensive. Focus it on **entry points** and **authorization**.
 - **Generic quality tools, compiler warnings, type checking** → enable them early.
 - **SAST**: look for vulnerability patterns. **None finds everything**, so use more than one. There are specialized SASTs (ReDoS, **secret scanners**).
-- ⭐ **SCA**: identifies dependencies and their known **CVEs**. **Attackers decide when you must update**: you need automatic SCA + easy updates + automated tests + fast deployment. 🔔 OWASP 2021 #6.
+- **SCA**: identifies dependencies and their known **CVEs**. **Attackers decide when you must update**: you need automatic SCA + easy updates + automated tests + fast deployment. OWASP 2021 #6.
 - **Tests**: automated, in CI, and above all **negative tests** (what must NOT happen). Rough coverage target: **≥90% statement, ≥80% branch**.
 - **Fuzzing**: random or mutated inputs to provoke crashes. More effective with **asserts + ASan**. **Coverage-guided** fuzzers (AFL, libFuzzer) are the most effective. Returns **diminish** over time.
 - **Web application scanners** (OWASP ZAP…): a "frenzied malicious user". Use in a **test environment**, with a dummy account.
@@ -45,7 +45,7 @@
   - learn to tune it, fix, then **raise sensitivity** or add tools;
   - no point detecting more problems than you can handle.
 - **New project**: **very sensitive** from the start. Reports are few and feedback is immediate.
-- **Where**: ⭐ **in the CI pipeline**, so every change is analyzed right away.
+- **Where**: **in the CI pipeline**, so every change is analyzed right away.
 - Many commercial tools are **free or discounted for OSS projects**.
 
 ---
@@ -59,7 +59,7 @@
   1. **change the design** so the problem can't exist (e.g. a memory-safe language);
   2. otherwise find or create a tool;
   3. finally, people. But don't depend **only** on them.
-- 🔔 Human review of code and configuration against malicious changes is part of **OWASP A08:2021**, and helps against **Broken Access Control** (#1).
+- Human review of code and configuration against malicious changes is part of **OWASP A08:2021**, and helps against **Broken Access Control** (#1).
 
 ### Generic tools: quality, compiler warnings, type checking
 - **What they look for**: misleading indentation, suspicious constructs, overly long methods… They're cheap and fast.
@@ -68,41 +68,41 @@
   2. **clean** code is easier for other tools and people to analyze.
 - **New project** → **enable them all right away**. **Existing project** → introduce them **gradually** (e.g. only on changes).
 - **Static types**: slow initial development, but find defects early. If the language has them, **use them**.
-- ⚠️ They're not designed for security, so they **miss many vulnerabilities**.
+- They're not designed for security, so they **miss many vulnerabilities**.
 
 ### SAST (Static Application Security Testing) / security code scanners
 - **How they work**: look for vulnerability **patterns**, using heuristics. Each tool looks for different patterns and supports only **certain languages**, with varying effectiveness.
   - Other names: *security source code scanner*, *binary code scanner*, *static code analyzer*.
-- ⚠️ **No tool finds everything**: to find more, **use several tools**, even of the same kind. It's a trade-off between cost (licenses, setup, triaging reports) and risk.
+- **No tool finds everything**: to find more, **use several tools**, even of the same kind. It's a trade-off between cost (licenses, setup, triaging reports) and risk.
 - **False positives**:
   - often it's worth **fixing anyway**: "it can't happen" often isn't true, and code changes;
   - if you're **sure** it's an FP and fixing isn't worth it, **suppress that report** (e.g. with a code comment), otherwise reports fill with noise.
 - **Specialized SASTs**, often better for a single problem:
   - **ReDoS** (*evil regex*, *safe regex*): extract regexes from code and analyze them;
-  - **secret scanners**: find **hardcoded credentials** (🔔 CWE-798).
+  - **secret scanners**: find **hardcoded credentials** (CWE-798).
 
 ---
 
-## 3. SCA (Software Composition Analysis) ⭐
+## 3. SCA (Software Composition Analysis)
 Other names: dependency analysis, origin analysis.
 
 ### Why it's needed
 - Today little code is your own: the rest is **reused packages**, which depend on other packages, and so on (including VM and container images).
 - **Benefits of reuse**: saves time, and the package often handles edge cases you'd forget.
 - **Drawback**: **vulnerabilities will be found** in direct and indirect dependencies. They'll be publicly announced and fixed, and you'll have to update.
-- 🔔 **Using Components with Known Vulnerabilities**: OWASP since 2013; **Vulnerable and Outdated Components = OWASP 2021 #6**.
+- **Using Components with Known Vulnerabilities**: OWASP since 2013; **Vulnerable and Outdated Components = OWASP 2021 #6**.
 
 ### How it works
 1. **Identifies components and their versions**.
 2. **Compares** them with databases of known vulnerabilities (e.g. **NVD**, with **CVE** identifiers, and commercial databases).
 3. **Reports the matches**.
 - Historically it was born for **license compliance**: do that analysis too.
-- ⚠️ **Rerun it periodically**: databases update constantly, and a component that was "clean" yesterday can have a CVE today.
-- ❌ **Bad practices**: **copying** code from other packages into your project, or worse **modifying** it (forking). SCAs that recognize line-by-line copies are complex, expensive and heuristic, and updating becomes manual.
-- ✅ Use a **package manager** with **versions recorded in a standard format**, under version control.
+- **Rerun it periodically**: databases update constantly, and a component that was "clean" yesterday can have a CVE today.
+- **Bad practices**: **copying** code from other packages into your project, or worse **modifying** it (forking). SCAs that recognize line-by-line copies are complex, expensive and heuristic, and updating becomes manual.
+- Use a **package manager** with **versions recorded in a standard format**, under version control.
 
 ### Who decides how fast to update?
-> ⭐ **Not company policy, not the CISO or CIO: the _attackers_ decide.** The fixed version must be in production **before** someone exploits the vulnerability.
+> **Not company policy, not the CISO or CIO: the _attackers_ decide.** The fixed version must be in production **before** someone exploits the vulnerability.
 
 **You need four things:**
 1. **Automatic SCA** that alerts you when a dependency has a known vulnerability.
@@ -127,19 +127,19 @@ Other names: dependency analysis, origin analysis.
 ### Traditional testing
 - **Unit tests** (function or method): fast, handy for edge cases, but **miss system-level problems**.
 - **Integration tests** (integrated system): find them. With today's computers it pays to **emphasize integration tests**, but you need both.
-- ⭐ **A good *automated* test suite** (one likely to find serious problems) **in CI**. Essential especially when updating dependencies.
+- **A good *automated* test suite** (one likely to find serious problems) **in CI**. Essential especially when updating dependencies.
 - **Every bug found in production** → add a **regression test**.
 - **Software contracted out**: get the source, rights, **build and test instructions**, or you can't modify it safely.
-- ❌ **Manual tests** (step-by-step procedures): "tests that won't be done" (cost, delay), and they discourage continuous testing. Free-form **manual exploration** is different and can be effective.
+- No: **Manual tests** (step-by-step procedures): "tests that won't be done" (cost, delay), and they discourage continuous testing. Free-form **manual exploration** is different and can be effective.
 - **Unavailable resources** → simulate them (mocks, simulated hardware, substitute datasets), but remember **simulation isn't reality**.
 
 ### Security testing
-- Test **security requirements**: both **what must happen** and ⭐ **what must NOT happen** (**negative tests**). E.g.:
+- Test **security requirements**: both **what must happen** and **what must NOT happen** (**negative tests**). E.g.:
   - "can I read or write **without** authorization?" → must fail;
   - "can I access with an **invalid** certificate or none?" → must fail.
-- Broken authentication and authorization are among the most common causes (🔔 OWASP #7 Identification and Authentication Failures, CWE-287, CWE-306, Broken Access Control).
+- Broken authentication and authorization are among the most common causes (OWASP #7 Identification and Authentication Failures, CWE-287, CWE-306, Broken Access Control).
 - **TDD** (tests written before code): encourages useful tests and testable code.
-  - ⚠️ Many practitioners **don't write negative tests**, and some TDD guides even discourage testing anything beyond the new feature.
+  - Many practitioners **don't write negative tests**, and some TDD guides even discourage testing anything beyond the new feature.
   - TDD is fine, **but with negative tests**.
 
 ### Test coverage
@@ -151,7 +151,7 @@ Other names: dependency analysis, origin analysis.
 - **Why they're useful**:
   - an uncovered statement signals **missing tests** or **code that doesn't work**. Understand *why*, don't add tests at random;
   - e.g. **Apple "goto fail"**: statement coverage would have shown immediately that the certificate verification code **was never executed**.
-- ⚠️ **Limits**:
+- **Limits**:
   - you can have **100% with a terrible suite** (tests that run code but don't check results);
   - they **can't detect missing code** (e.g. a special case nobody handles).
 
@@ -186,7 +186,7 @@ Other names: dependency analysis, origin analysis.
   - which **inputs** it can test: some only generate URLs and do **not** test JavaScript-heavy client apps well;
   - how it **detects problems**: crashes and **passive checks** (e.g. cookie attributes);
   - **heuristic rules**: different WASs find different things.
-- ⚠️ **Use it in a test environment**, not production, because it *deliberately* tries to cause problems.
+- **Use it in a test environment**, not production, because it *deliberately* tries to cause problems.
 - **Give it a dummy account**: otherwise, if login is done right, it only tests what an unauthenticated user sees.
 - **Tools**:
   - **OSS**: **OWASP ZAP** (easy, a good starting point), W3AF, IronWASP, Skipfish, Wapiti;
@@ -209,23 +209,23 @@ Other names: dependency analysis, origin analysis.
 
 ---
 
-## 📝 Course quizzes (from the text)
+## Course quizzes (from the text)
 | # | Question | Answer | Why |
 |---|---|---|---|
 | 1.1 | Do tools risk false negatives (vulnerabilities present but not reported)? | **True** | – |
 | 1.2 | Can a SAST report nothing on vulnerable software? | **True** | use them, but they aren't enough |
-| 1.3 | True statements about dependencies | ✅ tools identify dependencies with known vulnerabilities · ✅ you need automatic reports + easy updates + automated tests + fast deployment · ❌ "SCA finds *all* vulnerable dependencies" · ❌ "update on the company policy's schedule" (the attacker decides) · ❌ "automated tests are optional" | – |
-| 1.4 | True statements about dynamic analysis | ✅ unit tests miss system-level problems · ✅ investigate uncovered statements · ✅ coverage can't detect missing code · ❌ test all inputs · ❌ "statement coverage measures branches" · ❌ "security tests only check authorized actions" (you need **negative** tests) | – |
-| 1.5 | True statements about fuzzing | ✅ coverage-guided = uses coverage to choose inputs · ✅ ASan with C/C++ · ✅ checksums need extra work · ❌ "the fuzzer checks that output is correct" · ❌ "finds vulnerabilities at a steady rate" (diminishing returns) | – |
+| 1.3 | True statements about dependencies | **True:** tools identify dependencies with known vulnerabilities · **True:** you need automatic reports + easy updates + automated tests + fast deployment · **False:** "SCA finds *all* vulnerable dependencies" · **False:** "update on the company policy's schedule" (the attacker decides) · **False:** "automated tests are optional" | – |
+| 1.4 | True statements about dynamic analysis | **True:** unit tests miss system-level problems · **True:** investigate uncovered statements · **True:** coverage can't detect missing code · **False:** test all inputs · **False:** "statement coverage measures branches" · **False:** "security tests only check authorized actions" (you need **negative** tests) | – |
+| 1.5 | True statements about fuzzing | **True:** coverage-guided = uses coverage to choose inputs · **True:** ASan with C/C++ · **True:** checksums need extra work · **False:** "the fuzzer checks that output is correct" · **False:** "finds vulnerabilities at a steady rate" (diminishing returns) | – |
 | 1.6 | Does a WAS run at runtime and send data to provoke problems? | **True** | – |
-| 1.7 | True statements | ✅ a pen test simulates an attack · ✅ an audit is a methodical review · ✅ the OpenSSF badge is a set of criteria for OSS | – |
+| 1.7 | True statements | **True:** a pen test simulates an attack · **True:** an audit is a methodical review · **True:** the OpenSSF badge is a set of criteria for OSS | – |
 
-## ✅ Knowledge Check (platform)
+## Knowledge Check (platform)
 <!-- LF quiz questions, correct answer and why -->
 
 ---
 
-## 🔑 Key takeaways
+## Key takeaways
 1. **Static** (without running, including human reading) · **dynamic** (running) · **hybrid**.
 2. **FP** (type I) vs **FN** (type II): a trade-off. Existing project → few rules, then more; new project → maximum sensitivity. **Everything in CI.**
 3. **Human review** on entry points and authorization; if it's hard, the design is wrong.
@@ -237,7 +237,7 @@ Other names: dependency analysis, origin analysis.
 9. **WAS** (OWASP ZAP, Burp): in a test environment, with a dummy account.
 10. **Pen test** (red and blue teams) · **audit** · **OpenSSF badge** passing → silver → gold.
 
-## 🧠 Review questions
+## Review questions
 <details><summary>What's the difference between a false positive and a false negative?</summary>
 FP: the tool reports a problem that doesn't exist (type I error). FN: the tool fails to report a real problem (type II error). Reducing one tends to increase the other.</details>
 
@@ -256,7 +256,7 @@ By enabling asserts and ASan (they turn silent problems into crashes), choosing 
 <details><summary>What are negative tests and why do they matter in TDD?</summary>
 Tests that verify something does NOT happen (e.g. access without authorization is rejected). Many TDD practitioners omit them, but for security they're essential.</details>
 
-## 🔗 Links
+## Links
 - Tools in CI, defense-in-breadth → [03](03-security-basics.md)
 - Updating dependencies, OpenSSF Scorecard and badge → [05](05-reusing-external-software.md)
 - ReDoS → [07](07-input-validation.md) · ASan, memory safety → [08](08-processing-data-securely.md)

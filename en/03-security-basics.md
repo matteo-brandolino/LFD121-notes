@@ -3,7 +3,7 @@
 
 > Source: [OpenSSF – LFD121, "Security Basics" section](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#security-basics) (CC-BY 4.0). My own summary.
 
-## 🎯 Objectives
+## Objectives
 1. Explain what **security** means and the common kinds of **security requirements**.
 2. Understand what **privacy** is, why it matters and what requirements it implies.
 3. Be able to do **risk management**.
@@ -11,7 +11,7 @@
 5. Understand **Protect, Detect, Respond**.
 6. Know the basics of **vulnerability handling** (CVE, CWE, top lists).
 
-## ⚡ In short
+## In short
 - Security = **CIA**: *Confidentiality* (no unauthorized reads), *Integrity* (no unauthorized modification), *Availability* (keeps working under attack).
 - It relies on **I&A, Authorization, Auditing**. **Authentication ≠ authorization.**
 - **Privacy** = protecting personal data from misuse. The best strategy is **not collecting it**; the key regulation is the **GDPR**.
@@ -36,7 +36,7 @@
 ### Supporting mechanisms
 - **Identification & Authentication (I&A)**: the user claims who they are (username/email) and **proves** it (password, passkey, token). Usually at login.
 - **Authorization**: deciding whether the user **may** do something. Essential for confidentiality and integrity.
-  > ⚠️ **Authentication ≠ Authorization**: I can know exactly who you are and still not let you do something.
+  > **Authentication ≠ Authorization**: I can know exactly who you are and still not let you do something.
 - **Auditing** (logging): recording important events (login, logout, changes) to detect attacks and recover. Essential for non-repudiation.
 
 ### Authentication factors
@@ -48,7 +48,7 @@
 | *Somewhere you are* | IP, geolocation |
 | *Something you do* | behavioral profiling, keystroke and mouse dynamics |
 
-- **MFA** = at least **two *different* factors**. ⚠️ Password + PIN is **not** MFA (both are "know").
+- **MFA** = at least **two *different* factors**. Password + PIN is **not** MFA (both are "know").
 - **Passkeys**: usually MFA (the device, plus a password or biometrics to unlock it). Three kinds:
   - *single-device*: very secure, but lost with the device;
   - *single-ecosystem*: convenient, but risk of **vendor lock-in**;
@@ -116,7 +116,7 @@ A request reads like a sentence: **SUBJECT – OPERATION – OBJECT** (e.g. "use
   - Privacy Act 1974 (federal agencies);
   - California: OPPA (privacy policy required) and CCPA (right to know and to opt out of data sale).
 
-### GDPR ⭐
+### GDPR
 - **Scope**: protects the data of people **located in the EU**, even if processing happens outside the EU and even if they are not EU citizens.
 - **Fines**: up to **€20 million** or **4% of annual worldwide turnover**, *whichever is higher*.
 - **Personal data**: any information about an identified or identifiable person, even indirectly or by linking data.
@@ -147,7 +147,7 @@ A request reads like a sentence: **SUBJECT – OPERATION – OBJECT** (e.g. "use
 
 **Valid consent is:**
 - *specific* and *informed*;
-- given by a **clear affirmative action**. ⚠️ A pre-ticked checkbox **does not count**;
+- given by a **clear affirmative action**. A pre-ticked checkbox **does not count**;
 - **withdrawable** at any time.
 
 **Profiling** = evaluating a person through automated processing. Usually requires explicit consent, hence withdrawable.
@@ -155,8 +155,8 @@ A request reads like a sentence: **SUBJECT – OPERATION – OBJECT** (e.g. "use
 ### Protection techniques
 | Technique | Reversible? | Notes |
 |---|---|---|
-| **Anonymization** | ❌ no | data no longer identifies anyone; often no longer "personal data". Use it for test datasets |
-| **Pseudonymization** | ✅ yes (with the key or mapping table) | useful for analytics: correlate actions without knowing identities |
+| **Anonymization** | no | data no longer identifies anyone; often no longer "personal data". Use it for test datasets |
+| **Pseudonymization** | yes (with the key or mapping table) | useful for analytics: correlate actions without knowing identities |
 
 - **Telemetry** ("phone home"): sensitive. Users must know **what data goes to whom** and be able to control it.
 - **Procedures for processing sensitive data**: document the data inventory, lawful basis, who accesses it and how, retention and deletion. Review them periodically.
@@ -166,7 +166,7 @@ A request reads like a sentence: **SUBJECT – OPERATION – OBJECT** (e.g. "use
 ## 4. Risk management
 > **Risk** = a *potential problem*. Manage it **before** it becomes a problem.
 
-- 🚩 **If your software is used, *expect* someone to try to attack it.** You can't stop attempts; you can make them hard and reduce their impact.
+- **If your software is used, *expect* someone to try to attack it.** You can't stop attempts; you can make them hard and reduce their impact.
 - **Definition (Hubbard)**: identifying, assessing and prioritizing risks, then coordinated and economical use of resources to reduce their likelihood and impact.
 - Designing with risks in mind costs **far less** than fixing later.
 
@@ -202,8 +202,8 @@ A request reads like a sentence: **SUBJECT – OPERATION – OBJECT** (e.g. "use
 | Verification | tests and analyzers before attackers arrive (ch. 12) |
 | Deployment | correct version, **secure by default**, easy to operate securely |
 
-- ❌ **Waterfall** (all requirements, then all design, then all code): very risky (Royce, 1970). ❌ Nor integrating components only at the end.
-- ✅ Processes run **in parallel**, with continuous feedback (Agile, incremental, …).
+- No: **Waterfall** (all requirements, then all design, then all code): very risky (Royce, 1970). Nor integrating components only at the end.
+- Processes run **in parallel**, with continuous feedback (Agile, incremental, …).
 - **CI** = integrate often, with a **pipeline** that builds and tests on every merge.
 - **Terms to know**:
   - **Continuous Delivery (CDE)**: always production-ready; release may need approval.
@@ -248,26 +248,26 @@ A request reads like a sentence: **SUBJECT – OPERATION – OBJECT** (e.g. "use
 - **Format**: `CVE-year-number`. E.g. **CVE-2014-0160 = Heartbleed** (OpenSSL).
 - **Database**: **NVD** (US National Vulnerability Database).
 - **Who assigns them**: **CNAs** (*CVE Numbering Authorities*). The **CNA of last resort** is **MITRE**; many vendors (Microsoft, Red Hat) and CERT/CC are CNAs. Each CNA has a block of numbers, so the number is **not** a yearly counter.
-- ⚠️ **Not every vulnerability has a CVE**:
+- **Not every vulnerability has a CVE**:
   - someone has to request it;
   - it is only assigned to **publicly released** software;
   - usually not to undistributed custom software or online services.
 
 ### CWE and top lists
 - **CWE** (*Common Weakness Enumeration*) = a **kind** of vulnerability (e.g. CWE-20).
-  > 📌 **CVE = a specific instance in a product · CWE = a category**
+  > **CVE = a specific instance in a product · CWE = a category**
 - **OWASP Top 10**: the most critical risks for **web apps**. There are also the Mobile Top 10 and IoT Top 10.
 - **CWE Top 25**: the most widespread and dangerous weaknesses, for any software. It also lists entries beyond 25th place.
 - Top lists change **little**: many vulnerabilities have been the same since the **1970s** (Anderson, 1972) and since the 1990s for the web.
-- 🔔 In the course, this symbol marks a vulnerability in the OWASP Top 10 and/or CWE Top 25.
+- In the course, this symbol marks a vulnerability in the OWASP Top 10 and/or CWE Top 25.
 - **Why study them**:
   - they cover **90-99%** of vulnerabilities, so avoiding them cuts bugs by at least **an order of magnitude**;
   - they train you to spot *the others too*.
-  - ⚠️ But avoiding common mistakes is **not enough** on its own.
+  - But avoiding common mistakes is **not enough** on its own.
 
 ---
 
-## 📝 Course quizzes (from the text)
+## Course quizzes (from the text)
 | # | Question | Answer | Why |
 |---|---|---|---|
 | 1.1 | Match the terms | Confidentiality = authorized reads · Integrity = authorized changes · Availability = works under attack · I&A = claim who you are and prove it · Authorization = what you may do · Auditing = record events | – |
@@ -279,12 +279,12 @@ A request reads like a sentence: **SUBJECT – OPERATION – OBJECT** (e.g. "use
 | 1.7 | Do you need only protection, or only response? | **You need protection, detection and response** | unexpected mistakes always happen; without protection you get overwhelmed |
 | 1.8 | Which statement is true? | **Avoiding common vulnerabilities isn't enough, but helps a lot** | not every vulnerability has a CVE; CVEs are assigned by CNAs, not only MITRE |
 
-## ✅ Knowledge Check (platform)
+## Knowledge Check (platform)
 <!-- LF quiz questions, correct answer and why -->
 
 ---
 
-## 🔑 Key takeaways
+## Key takeaways
 1. **CIA** + non-repudiation; supports: **I&A, Authorization, Auditing**. **Authn ≠ Authz.**
 2. **MFA** = factors of different *kinds* (password + PIN is not).
 3. **DAC** (owner decides) · **MAC** (labels) · **RBAC** (roles).
@@ -296,7 +296,7 @@ A request reads like a sentence: **SUBJECT – OPERATION – OBJECT** (e.g. "use
 9. **Protect + Detect + Respond**, all needed.
 10. **CVE** (instance) vs **CWE** (kind); coordinated disclosure with a 14-90 day embargo; **OWASP Top 10** and **CWE Top 25** cover 90-99%.
 
-## 🧠 Review questions
+## Review questions
 <details><summary>What is the difference between authentication and authorization?</summary>
 Authentication verifies <b>who you are</b>; authorization decides <b>what you may do</b>. You can be authenticated but not authorized.</details>
 
@@ -315,7 +315,7 @@ Specific, informed, given by a clear affirmative action (no pre-ticked checkboxe
 <details><summary>What does defense-in-breadth mean?</summary>
 Considering security in every process: requirements, design, component selection, code, verification, deployment.</details>
 
-## 🔗 Links
+## Links
 - Design principles (least privilege, complete mediation…) → [04](04-secure-design-principles.md)
 - Supply chain → [05](05-reusing-external-software.md)
 - Storing passwords (Argon2id) → [14](14-cryptography.md)

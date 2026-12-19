@@ -3,7 +3,7 @@
 
 > Sources: the LF platform's "Course Information" page; [OpenSSF – LFD121, "Course Introduction" section](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#course-introduction) (CC-BY 4.0). My own summary.
 
-## ⚡ In short
+## In short
 - **LFD121 – Developing Secure Software** (formerly *Secure Software Development Fundamentals*) is a **free** course from the **OpenSSF**. Its author is **David A. Wheeler** (Linux Foundation).
 - **Three parts, ~14-18 hours in total**:
   1. Requirements, design and reuse
@@ -31,7 +31,7 @@ Insecure software can cause:
 
 Each of these losses does **real** damage: money, time, trust, even lives. Yet developers are often never taught how to write secure software.
 
-> 📌 **The course's definition of "secure software"**
+> **The course's definition of "secure software"**
 > 1. much **harder for an attacker to exploit**;
 > 2. **limits the damage** if an attack succeeds;
 > 3. vulnerabilities can be **fixed** and the system **recovered** quickly.
@@ -78,14 +78,14 @@ Each of these losses does **real** damage: money, time, trust, even lives. Yet d
 
 ---
 
-## 🔑 Key takeaways
+## Key takeaways
 1. **LFD121** = OpenSSF/LF course by **David A. Wheeler**, 3 parts, ~14-18 h.
 2. **Secure software** = hard to exploit + limits damage + quickly fixed.
 3. Insecure software loses **C**onfidentiality, **I**ntegrity, **A**vailability (see [03](03-security-basics.md)).
 4. **OpenSSF** = open source security within the LF; projects: **Allstar, Scorecard, SBOMit, Sigstore**.
 5. Text is **CC-BY 4.0**; certificate and badge after the final exam.
 
-## 🧠 Review questions
+## Review questions
 <details><summary>What are the three characteristics of "secure software" according to the course?</summary>
 It is hard to exploit, limits the damage if breached, and lets you fix vulnerabilities and recover quickly.</details>
 

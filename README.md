@@ -4,10 +4,10 @@ Study notes for the course **LFD121 – Developing Secure Software** (Linux Foun
 
 Appunti di studio del corso **LFD121 – Developing Secure Software** (Linux Foundation / OpenSSF), in due lingue con la stessa struttura.
 
-| | Language / Lingua | Start here / Inizia qui |
-|---|---|---|
-| 🇬🇧 | English | [en/README.md](en/README.md) |
-| 🇮🇹 | Italiano | [it/README.md](it/README.md) |
+| Language / Lingua | Start here / Inizia qui |
+|---|---|
+| English | [en/README.md](en/README.md) |
+| Italiano | [it/README.md](it/README.md) |
 
 Each chapter has the same file name in both folders (e.g. `en/07-input-validation.md` ↔ `it/07-input-validation.md`).
 

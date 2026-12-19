@@ -2,62 +2,62 @@
 *Processing data securely* · Part 2 – Implementation · Lesson: **Secure Processing of Data**
 
 > Source: [OpenSSF – LFD121, "Processing Data Securely" section](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#processing-data-securely) (CC-BY 4.0). My own summary.
-> 🧪 Labs: [hardcoded](https://best.openssf.org/labs/hardcoded.html) · [conversion](https://best.openssf.org/labs/conversion.html) · [oob1](https://best.openssf.org/labs/oob1.html) · [free](https://best.openssf.org/labs/free.html)
+> Labs: [hardcoded](https://best.openssf.org/labs/hardcoded.html) · [conversion](https://best.openssf.org/labs/conversion.html) · [oob1](https://best.openssf.org/labs/oob1.html) · [free](https://best.openssf.org/labs/free.html)
 
-## 🎯 Objectives
+## Objectives
 1. Process data securely: **untrusted data is dangerous**.
 2. Avoid **default and hardcoded credentials**.
 3. Understand **memory safety** and the problems when it's missing: out-of-bounds, double-free, use-after-free.
 4. Avoid **undefined behavior** and **integer overflow**.
 
-## ⚡ In short
-- **Process data in a trusted environment.** ⭐ Rule of thumb: **whenever given a choice, use the more trusted data** (the GitHub case with Turkish emails). Treat untrusted data as **radioactive**.
+## In short
+- **Process data in a trusted environment.** Rule of thumb: **whenever given a choice, use the more trusted data** (the GitHub case with Turkish emails). Treat untrusted data as **radioactive**.
 - **Credentials**:
-  - ❌ **never default** (`admin/admin`) → "first login" mode;
-  - ❌ **never hardcoded** (not even in Base64 or ROT13);
+  - **never default** (`admin/admin`) → "first login" mode;
+  - **never hardcoded** (not even in Base64 or ROT13);
   - inbound → **Argon2id**; outbound → separate store with minimal permissions.
-  - 🔔 CWE-798.
+  - CWE-798.
 - **Conversions and casts** = a disproportionate source of bugs: information loss, unexpected values, removing `const`, **type confusion**.
 - **Memory safety**: ~**70%** of Microsoft vulnerabilities (2006-2018). C and C++ are **not** memory safe.
   - **Out-of-bounds write = CWE Top 25 #1** (2021). Heartbleed was an out-of-bounds **read**.
-  - ✅ **Use memory-safe languages** and keep the protection on. If you can't: minimize unsafe code, check every access, `snprintf`, hardening (ASLR, canaries, NX, `_FORTIFY_SOURCE`).
+  - **Use memory-safe languages** and keep the protection on. If you can't: minimize unsafe code, check every access, `snprintf`, hardening (ASLR, canaries, NX, `_FORTIFY_SOURCE`).
 - **Double free / use-after-free** → prefer automatic memory management; otherwise a single `free` point and nulling the pointer (`NULL`).
 - **Undefined behavior** (C/C++): *anything can happen*, including with NULL dereferences or signed integer overflow. Flags `-fsanitize=…`, `-fwrapv`.
-- **Integer overflow** 🔔 CWE-190: validate min and max of every untrusted number (NetUSB case).
+- **Integer overflow** CWE-190: validate min and max of every untrusted number (NetUSB case).
 
 ---
 
 ## 1. Prefer trusted data, treat untrusted data as dangerous
 - **If the result matters, process the data in a trusted environment.** A result produced by a browser or mobile app (potentially attacker-controlled) is **untrusted data**. That's only fine if the attacker can only harm themselves.
-- ⭐ **Rule of thumb: *whenever given a choice, try to use the more trusted data.***
+- **Rule of thumb: *whenever given a choice, try to use the more trusted data.***
 
-> 😱 **Real case – GitHub password reset (2016)**
+> **Real case – GitHub password reset (2016)**
 > - GitHub compared the attacker-supplied email against those in the DB **ignoring case using English rules**, then sent the reset **to the address the attacker supplied**.
 > - The local part of an email (before `@`) is **not** guaranteed case-insensitive (RFC 5321).
 > - On a Turkish mail system `MIKE@example.org` → `mıke@` (**dotless** i), a **different** account from `mike@`.
-> - ✅ Fix: send the reset to the **address already verified in the database**, i.e. the more trusted data.
+> - Fix: send the reset to the **address already verified in the database**, i.e. the more trusted data.
 
 - When you must process untrusted data, treat it as **radioactive**: carefully at every step.
 
 ---
 
-## 2. Default and hardcoded credentials 🔔
+## 2. Default and hardcoded credentials 
 - **Two uses of credentials**:
   - **Inbound**: the software receives credentials and verifies them (e.g. user login).
   - **Outbound**: the software sends credentials to authenticate to others (e.g. the DB password).
 
-### ❌ Default credentials
+### Default credentials
 - Sooner or later they end up on **public lists** (`admin/admin`), and all installations become vulnerable at once.
 - Users **accept the default**: if it's insecure, the software is insecure. **Obfuscation isn't enough.**
-- ✅ **"First login"** mode: if there's no credential, the user creates a **unique** one. Or ask for it every time without storing it.
+- **"First login"** mode: if there's no credential, the user creates a **unique** one. Or ask for it every time without storing it.
 
-### ❌ Hardcoded credentials
+### Hardcoded credentials
 - **What they are**: credentials in the source, the binary, or anywhere authorized people **can't change quickly**.
 - **Why they're a mistake**:
   - the source ends up in version control and **far more people** see it than necessary;
   - Base64 or ROT13 **are useless** (reversible);
   - credentials must be **changed at installation** and **easy to change**.
-- ✅ **Where to store them**:
+- **Where to store them**:
   - **Inbound (user passwords)**: separate store with an **iterated per-user salted hash** (**Argon2id**) → see [14](14-cryptography.md).
   - **Outbound**: outside the code, protected from **all outsiders** (including other local users on the same host or cloud).
     - ideal: an **encrypted file or DB** (but where do you keep the key's key?);
@@ -65,11 +65,11 @@
     - **environment variables**: weaker (visible to the whole process), but still **much better** than hardcoding.
   - **Public-key certificates** usually aren't secret, but must be kept updated.
 - There are tools that find hardcoded credentials in code ([12](12-verification.md)).
-- 🔔 **CWE-798** *Use of Hard-coded Credentials* · **CWE-522** *Insufficiently Protected Credentials*.
+- **CWE-798** *Use of Hard-coded Credentials* · **CWE-522** *Insufficiently Protected Credentials*.
 
 ---
 
-## 3. Incorrect conversions and casts 🔔
+## 3. Incorrect conversions and casts 
 - Conversions and casts are sometimes necessary, but cause a **disproportionate** number of vulnerabilities. **Review every conversion**, especially those that can **lose information**.
 - **What's worrying in a cast**:
   1. it **loses information**;
@@ -80,28 +80,28 @@
   - E.g. `union`s in C/C++: it's up to the programmer to use the right type.
   - It happens elsewhere too: PHP (arrays instead of scalars), Perl (automatic conversions).
 - A "truthiness" test (`if p`) does **not** count as a conversion in this sense. (In JS the falsy values are `false 0 -0 0n "" null undefined NaN`.)
-- 🔔 **CWE-704** *Incorrect Type Conversion or Cast* · **CWE-843** *Type Confusion*.
+- **CWE-704** *Incorrect Type Conversion or Cast* · **CWE-843** *Type Confusion*.
 
 ---
 
-## 4. Memory safety and out-of-bounds (buffer overflow) 🔔
+## 4. Memory safety and out-of-bounds (buffer overflow) 
 ### Memory safety
 - **Memory-safe languages** = prevent reading or writing unallocated memory (most languages). The cost is some performance overhead.
 - **Not memory safe**: **C, C++**, assembly.
 - **Memory safe but can be disabled**: **Rust** (`unsafe`), **C#** (`unsafe`), **Ada** (`pragma Suppress`).
-- 📊 **~70% of Microsoft vulnerabilities (2006-2018)** were memory-safety issues, a stable share over the years.
+- **~70% of Microsoft vulnerabilities (2006-2018)** were memory-safety issues, a stable share over the years.
 - Memory safety is a subset of **undefined behavior**.
-- ⚠️ Even writing in a safe language, you almost always call **C/C++ code** (libraries, runtimes), so you're exposed indirectly.
+- Even writing in a safe language, you almost always call **C/C++ code** (libraries, runtimes), so you're exposed indirectly.
 
 ### Out-of-bounds read/write
 ```c
-char x[10];   // valid indexes: 0..9
-x[i] = y;     // what if i is out of range?
+char x[10]; // valid indexes: 0..9
+x[i] = y; // what if i is out of range?
 ```
 - **What can happen**:
   1. **resize**: the array grows (safe);
   2. **error or exception** (safe);
-  3. ⚠️ **in C/C++ it's undefined behavior**: the program can do *anything*, even **before** the offending statement (*"time travel"*).
+  3. **in C/C++ it's undefined behavior**: the program can do *anything*, even **before** the offending statement (*"time travel"*).
 - **In practice**:
   - **an out-of-bounds write** corrupts local variables or the return address, and the attacker gets **total control**;
   - **an out-of-bounds read** **reveals secrets** (keys, hardening values);
@@ -110,24 +110,24 @@ x[i] = y;     // what if i is out of range?
   - *classic buffer overflow*;
   - **stack smashing** (buffer on the stack) / **heap smashing** (buffer allocated with `malloc` or `new`);
   - historical reference: *"Smashing the Stack for Fun and Profit"* (Aleph One, 1996).
-- 🔔 **2021 CWE Top 25: #1 CWE-787 Out-of-bounds Write · #3 CWE-125 Out-of-bounds Read** · CWE-119 (general case) ⊂ CWE-118.
+- **2021 CWE Top 25: #1 CWE-787 Out-of-bounds Write · #3 CWE-125 Out-of-bounds Read** · CWE-119 (general case) ⊂ CWE-118.
 
-> 😱 **Real case – Heartbleed (CVE-2014-0160)**
+> **Real case – Heartbleed (CVE-2014-0160)**
 > - In **OpenSSL**, a heap **over-read** due to **missing input validation**.
 > - It exposed extremely sensitive data, including **servers' private keys**. It hit a huge number of sites: hijacked accounts, data of millions of patients compromised.
 > - It shows that out-of-bounds **reads** are very serious too.
 
 ### Solutions
-1. ⭐ **Use memory-safe languages and keep the protection on.**
+1. **Use memory-safe languages and keep the protection on.**
 2. **If you can't** (kernels, large C/C++ codebases):
    - **minimize unsafe code**: a Rust, C# or Ada library should be almost entirely safe;
    - **rewrite the most exposed parts** in a safe language (e.g. Firefox → Rust, project *Oxidation*).
 3. **Without automatic checks**, check **every** access. It's not hard, but **you must never get it wrong**: use tools and peer review.
    - **If a check fails**: the safest thing is to **reject the input**. Truncating can leave the attacker in control of what remains in the buffer.
 4. **In C**:
-   - ❌ `strcpy()`, `strcat()`, loops filling a buffer;
-   - ⚠️ `strncpy()` and `strncat()`: easy to get wrong (off-by-one), and `strncpy` is inefficient;
-   - ✅ `snprintf()`, `memccpy()` (**checking the return value**), `asprintf()`/`vasprintf()` (which reallocate: then `free` exactly once).
+   - No: `strcpy()`, `strcat()`, loops filling a buffer;
+   - `strncpy()` and `strncat()`: easy to get wrong (off-by-one), and `strncpy` is inefficient;
+   - `snprintf()`, `memccpy()` (**checking the return value**), `asprintf()`/`vasprintf()` (which reallocate: then `free` exactly once).
    - *If you're not prepared to do it methodically, you probably shouldn't be using C.*
 5. **Hardening** (enable in build, test and production):
    | Measure | What it does | gcc/clang flag |
@@ -136,23 +136,23 @@ x[i] = y;     // what if i is out of range?
    | **Non-executable memory** (NX) | memory is writable **or** executable, not both | – |
    | **Canaries** | a "sentinel" value checked before return | `-fstack-protector` |
    | **Automatic bounds checks** | bounds checks inserted at compile time | `-D_FORTIFY_SOURCE=2` |
-   - ⚠️ Hardening **slows down** exploits but doesn't **prevent** them: at best "the program gets taken over" becomes "the program crashes". *The only way to not have vulnerable code is to not have vulnerable code.*
+   - Hardening **slows down** exploits but doesn't **prevent** them: at best "the program gets taken over" becomes "the program crashes". *The only way to not have vulnerable code is to not have vulnerable code.*
 
 ---
 
-## 5. Double free, use-after-free, missing release 🔔
+## 5. Double free, use-after-free, missing release 
 - In most languages memory is managed **automatically** (garbage collection, reference counting). In **C (`free`) and C++ (`delete`)** it must be released by hand.
 - **Possible mistakes**:
   - **missing release** (memory leak): memory grows, until slowness or crash (loss of **availability**);
   - **double free**: freeing the same memory **twice**;
   - **use-after-free**: using memory **after** freeing it.
   - The last two corrupt internal structures and can give the attacker **total control**.
-- ⚠️ Using freed memory is **never safe**, not even "in the same function": it can work once and not the next time.
-- ✅ **Solutions**:
+- Using freed memory is **never safe**, not even "in the same function": it can work once and not the next time.
+- **Solutions**:
   - languages with **automatic memory management**;
   - otherwise simple code, with **one clear release point** (exactly once);
   - **set the pointer to `NULL`** after `free` (if it's pointless, the compiler removes the assignment).
-- 🔔 **CWE-416 Use After Free (#7)** · **CWE-415 Double Free** · **CWE-401 Missing Release of Memory**.
+- **CWE-416 Use After Free (#7)** · **CWE-415 Double Free** · **CWE-401 Missing Release of Memory**.
 
 ---
 
@@ -164,8 +164,8 @@ x[i] = y;     // what if i is out of range?
   - C has **hundreds** of UBs (C18 annex J.2: 11 pages).
 - **Examples**:
   - out-of-bounds, use-after-free, double free;
-  - **NULL pointer dereference** (`*p` with `p == NULL`): doesn't necessarily crash, *anything* can happen. 🔔 **CWE-476**;
-  - **signed integer overflow** (`INT_MAX + 1`): it is **not** guaranteed to "wrap". 🔔 **CWE-190**.
+  - **NULL pointer dereference** (`*p` with `p == NULL`): doesn't necessarily crash, *anything* can happen. **CWE-476**;
+  - **signed integer overflow** (`INT_MAX + 1`): it is **not** guaranteed to "wrap". **CWE-190**.
 - **If you use C/C++**:
   - **study the standard** and know the common UBs;
   - **enable warnings and sanitizers**: `-fsanitize=address`, `-fsanitize=undefined`, `-fsanitize=signed-overflow`, `-ftrapv`, `-fcatch-undefined-behavior` (they don't find everything);
@@ -174,44 +174,44 @@ x[i] = y;     // what if i is out of range?
 
 ---
 
-## 7. Integer overflow, wraparound, underflow 🔔
+## 7. Integer overflow, wraparound, underflow 
 - Fixed-width integers have a minimum and maximum. If the attacker can push a **calculation out of range**, a vulnerability can result.
 | Language | Behavior |
 |---|---|
 | **C/C++, signed integers** | overflow = **undefined behavior** |
 | **C/C++, unsigned** | **wraparound** (MAX + 1 = 0), defined but dangerous |
 | **Many other languages** | wraparound (two's complement) |
-| **Python, Ruby, Scheme** | automatically switch to **big integers**. ⚠️ The problem returns when the number is passed to code in another (fixed-width) language; they can exhaust memory (handle the exception) |
+| **Python, Ruby, Scheme** | automatically switch to **big integers**. The problem returns when the number is passed to code in another (fixed-width) language; they can exhaust memory (handle the exception) |
 | **JavaScript** | integers are floats: they're **exact only up to 2⁵³**. Beyond that, `+1` may leave the value unchanged. Some operators only work on −2³¹…2³¹−1 or 0…2¹⁶−1 |
-- ✅ **Main solution**: **validate min and max** of every untrusted integer, so no accepted input can cause overflow. Otherwise **detect** the overflow before or after the calculation and handle it.
+- **Main solution**: **validate min and max** of every untrusted integer, so no accepted input can cause overflow. Otherwise **detect** the overflow before or after the calculation and handle it.
 
-> 😱 **Real case – NetUSB (CVE-2021-45608)**
+> **Real case – NetUSB (CVE-2021-45608)**
 > - The KCodes NetUSB kernel module, used in **millions of routers**, took a **client-supplied length**, added `0x11` and allocated that much memory.
 > - With a huge length (all bits set) the sum **wrapped around to zero** → allocation too small → **buffer overflow** → remote code execution.
 > - **Lessons**:
->   - check for wraparound on attacker data, especially for **sizes and allocations**;
->   - **validate input** (no allocation should be that large);
->   - **least privilege**: the module also listened on the **WAN**, not just the LAN.
+> - check for wraparound on attacker data, especially for **sizes and allocations**;
+> - **validate input** (no allocation should be that large);
+> - **least privilege**: the module also listened on the **WAN**, not just the LAN.
 
 ---
 
-## 📝 Course quizzes (from the text)
+## Course quizzes (from the text)
 | # | Question | Answer | Why |
 |---|---|---|---|
 | 2.1 | Password reset: send to the just-supplied email if it matches (case-insensitively) one in the DB? | **False** | use the address already verified in the DB (the more trusted data) |
 | 2.2 | Secret keys in the source so they aren't easily read? | **False** | source gets shared and is in version control; keeping them separate also lets you change them |
-| 2.3 | What's worrying in a cast? | ✅ information loss · ✅ unexpected value · ✅ removing `const` · ❌ the type change itself | changing type is the purpose of a cast |
+| 2.3 | What's worrying in a cast? | **True:** information loss · **True:** unexpected value · **True:** removing `const` · **False:** the type change itself | changing type is the purpose of a cast |
 | 2.4 | In C/C++ an out-of-bounds must never be allowed; does `snprintf` help? | **True** | better still, a memory-safe language |
 | 2.5 | In C/C++, is using freed memory fine if it's in the same function? | **False** | it's never safe |
 | 2.6 | Dereferencing NULL in C/C++ isn't serious (at worst a crash)? | **False** | it's UB: anything can happen |
 | 2.7 | Can integer overflow be ignored with untrusted data? | **False** | attackers can exploit it |
 
-## ✅ Knowledge Check (platform)
+## Knowledge Check (platform)
 <!-- LF quiz questions, correct answer and why -->
 
 ---
 
-## 🔑 Key takeaways
+## Key takeaways
 1. **Use the more trusted data** (the GitHub case with Turkish emails). Untrusted data is **radioactive**.
 2. **No default credentials** (first login) nor **hardcoded** ones (CWE-798). Inbound **Argon2id**; outbound a separate store with minimal permissions; env vars beat hardcoding.
 3. **Casts**: information loss, unexpected values, `const`, type confusion (CWE-704/843).
@@ -222,7 +222,7 @@ x[i] = y;     // what if i is out of range?
 8. **UB in C/C++**: NULL deref (CWE-476), signed integer overflow → **anything**. Sanitizers, `-fwrapv`.
 9. **Integer overflow (CWE-190)**: validate min and max; JS is exact up to 2⁵³; the **NetUSB** case (len + 0x11).
 
-## 🧠 Review questions
+## Review questions
 <details><summary>What does the GitHub password reset case teach?</summary>
 When given a choice, use the more trusted data: send the email to the address verified in the DB, not the one just supplied (case normalization depends on locale, e.g. the Turkish dotless i).</details>
 
@@ -238,7 +238,7 @@ ASLR/PIE, non-executable memory, stack canaries, _FORTIFY_SOURCE. They're not en
 <details><summary>Why is signed int overflow in C worse than unsigned overflow?</summary>
 Signed overflow is undefined behavior (anything can happen, and the compiler may optimize surprisingly). Unsigned overflow is a defined wraparound, still dangerous if unhandled.</details>
 
-## 🔗 Links
+## Links
 - Keeping secrets secret, hardening → [04](04-secure-design-principles.md)
 - Validating numbers → [07](07-input-validation.md)
 - Static and dynamic analysis, sanitizers, secret scanning → [12](12-verification.md)

@@ -3,19 +3,19 @@
 
 > Fonte: [OpenSSF – LFD121, sezione "Design"](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#design) (CC-BY 4.0). Riassunto e traduzione miei.
 
-## 🎯 Obiettivi
+## Obiettivi
 1. Sapere cosa sono i **principi di secure design** e conoscere i principali.
 2. Capire il **least privilege**.
 3. Capire la **complete mediation** (non-bypassability) e i suoi errori tipici.
 4. Fare **input validation in un ambiente fidato**.
 5. Conoscere gli altri principi di **Saltzer & Schroeder** e i principi aggiuntivi.
 
-## ⚡ In breve
+## In breve
 - **Design** = scomporre il problema in componenti che collaborano. Si rivede di continuo.
 - I principi di design sono **regole pratiche**, non garanzie: *aiutano a pensare, non sostituiscono il pensiero*.
 - Individua la **trust boundary** e i **dati sensibili**, e **documenta** il design.
 - **Saltzer & Schroeder (1975), 8 principi**: least privilege, complete mediation, economy of mechanism, open design, fail-safe defaults, separation of privilege, least common mechanism, psychological acceptability.
-- ⭐ **Il codice di cui ti devi fidare va eseguito in un ambiente di cui ti puoi fidare.** I controlli lato client (HTML, JS, WASM, app mobile) **non contano** per la sicurezza.
+- **Il codice di cui ti devi fidare va eseguito in un ambiente di cui ti puoi fidare.** I controlli lato client (HTML, JS, WASM, app mobile) **non contano** per la sicurezza.
 - Altri principi: evitare le **race condition (TOCTOU)**, fare **hardening**, **tenere segreti i segreti**, fidarsi solo di **canali affidabili**, **separare dati e controllo**.
 
 ---
@@ -44,12 +44,12 @@
 
 ### Guarda oltre il tuo sistema
 - Il tuo sistema **contiene** altri sistemi (librerie, servizi cloud) ed è **contenuto** in sistemi più grandi (rete aziendale, cloud).
-- ⚠️ **Conflitto di assunzioni**: una causa importante di vulnerabilità. Es. la tua app pensa che un servizio interno abbia già validato i dati, e il servizio pensa che lo faccia la tua app.
+- **Conflitto di assunzioni**: una causa importante di vulnerabilità. Es. la tua app pensa che un servizio interno abbia già validato i dati, e il servizio pensa che lo faccia la tua app.
 - Applica principi e trust boundary in modo **coerente** su tutto l'ambiente, aiutandoti con documentazione e standard. Spesso serve il coinvolgimento del management (corso LFD125).
 
 ---
 
-## 2. Gli 8 principi di Saltzer & Schroeder (1975) ⭐
+## 2. Gli 8 principi di Saltzer & Schroeder (1975)
 Dal paper *"The Protection of Information in Computer Systems"*. Riguardano il **protection system**, cioè la parte da cui dipende la sicurezza. Sono validi ancora oggi.
 
 | # | Principio | Alias | Idea in una riga |
@@ -63,7 +63,7 @@ Dal paper *"The Protection of Information in Computer Systems"*. Riguardano il *
 | 7 | **Least common mechanism** | minimize sharing | **condividere il meno possibile** (file, directory, kernel, macchine) con chi ha privilegi diversi o non è fidato |
 | 8 | **Psychological acceptability** | easy to use | la protezione dev'essere **facile da usare**, così gli utenti la usano correttamente in automatico |
 
-> ⚠️ **"Privilege separation"** (dividere un programma in parti con privilegi diversi) **non è** separation of privilege: è un esempio di **least privilege**.
+> **"Privilege separation"** (dividere un programma in parti con privilegi diversi) **non è** separation of privilege: è un esempio di **least privilege**.
 
 ---
 
@@ -77,15 +77,15 @@ Dal paper *"The Protection of Information in Computer Systems"*. Riguardano il *
    - utente DB con permessi limitati (**SQL `GRANT`**, **Redis ACL**).
 3. **Rinuncia ai privilegi in modo permanente il prima possibile** (es. drop di uid/gid/capabilities su Linux).
 4. Se non puoi rinunciarci, **riduci il tempo** in cui sono attivi. È meno efficace: se l'attaccante esegue codice arbitrario, li ottiene lo stesso.
-5. **Dividi il programma in moduli** e dai privilegi solo a uno o pochi. Il modulo privilegiato non si fida degli altri (**mutually suspicious design**). Strumenti utili: container, VM, **seccomp**, security wrapper. ⚠️ Vanno **configurati bene** e non sono infallibili.
+5. **Dividi il programma in moduli** e dai privilegi solo a uno o pochi. Il modulo privilegiato non si fida degli altri (**mutually suspicious design**). Strumenti utili: container, VM, **seccomp**, security wrapper. Vanno **configurati bene** e non sono infallibili.
 6. **Minimizza l'attack surface**, cioè le operazioni raggiungibili da un attaccante (API, porte aperte):
    - se il pubblico non ne ha bisogno, non esporla;
-   - ⚠️ niente **operazioni di debug in produzione**.
+   - niente **operazioni di debug in produzione**.
 7. **Valida l'input** prima di accettarlo, senza che la validazione si possa aggirare (vedi complete mediation).
 8. **Sandbox**: esegui il programma, o una sua parte, in un ambiente con capacità ridotte.
 9. **Permessi minimi su file e risorse**: niente file scrivibili da tutti (e anche leggibili da tutti è dubbio). Su Android un file scrivibile da tutti può essere modificato da un'app malevola.
-   - 🔔 **CWE-732** *Incorrect Permission Assignment for Critical Resource*.
-   - 🔔 **CWE-276** *Incorrect Default Permissions*: il caso peggiore, permessi insicuri **di default**.
+   - **CWE-732** *Incorrect Permission Assignment for Critical Resource*.
+   - **CWE-276** *Incorrect Default Permissions*: il caso peggiore, permessi insicuri **di default**.
 
 ### Esempi
 - **Web app**: non servire file di **include** o **configurazione** (possono contenere password). Tieni fuori dalla **DOCROOT** tutto ciò che non va servito.
@@ -96,7 +96,7 @@ Dal paper *"The Protection of Information in Computer Systems"*. Riguardano il *
   - limita **chi** può scrivere (es. solo il proprietario del dato);
   - se possibile, fai in modo che il software non possa scrivere *nemmeno se compromesso*.
 - **Errore tipico**: non rilasciare i privilegi in tutti i casi, per esempio perché un'eccezione salta il codice di drop.
-  - 🔔 **CWE-269** *Improper Privilege Management*.
+  - **CWE-269** *Improper Privilege Management*.
 
 ---
 
@@ -105,7 +105,7 @@ Dal paper *"The Protection of Information in Computer Systems"*. Riguardano il *
 - **Interfacce pubbliche**: si può saltare authn/authz, ma **l'input va validato comunque**.
 - **Chokepoint**: definisci punti di passaggio obbligati (es. un'API chiara e non aggirabile) e **documentali**. Così nessuno può raggiungere direttamente le interfacce interne.
 
-### ❌ Design insicuri
+### Design insicuri
 | Caso | Perché è insicuro |
 |---|---|
 | **Validazione HTML lato client** (`<input maxlength="100">`) | l'attaccante controlla il browser e può inviare quello che vuole. Va bene solo per gli errori involontari |
@@ -114,20 +114,20 @@ Dal paper *"The Protection of Information in Computer Systems"*. Riguardano il *
 | **App mobile che fa i controlli di sicurezza** | l'attaccante può modificare l'app o scriverne un'altra; anche le altre app possono essere malevole |
 | **Client che si fida di un server non fidato** (es. un browser che si fida di qualsiasi sito) | il server remoto può inviare dati malevoli |
 
-> ⚠️ Il messaggio **non è** "server buono, client cattivo".
-> ⭐ **Il codice di cui ti devi fidare va eseguito in un ambiente di cui ti puoi fidare**, non su un sistema che l'attaccante potrebbe controllare.
+> Il messaggio **non è** "server buono, client cattivo".
+> **Il codice di cui ti devi fidare va eseguito in un ambiente di cui ti puoi fidare**, non su un sistema che l'attaccante potrebbe controllare.
 
-### ✅ Design sicuro
+### Design sicuro
 - I controlli lato client vanno bene come **feedback rapido**.
 - **Tutti** i controlli di sicurezza vanno fatti (o rifatti) **sul server**. Non è una duplicazione: quelli lato client non contavano.
 - Niente accesso diretto al DB. Se proprio serve, privilegi minimi (es. una **view in sola lettura**).
-- ❌ **L'offuscamento non serve** (es. la minificazione JS serve a ridurre i byte, non a nascondere): ciò che è offuscato si de-offusca facilmente.
+- **L'offuscamento non serve** (es. la minificazione JS serve a ridurre i byte, non a nascondere): ciò che è offuscato si de-offusca facilmente.
 
-### 🚩 Segnali d'allarme
+### Segnali d'allarme
 - HTML, JS o app mobile che fanno validazione di sicurezza **senza** che venga ripetuta in un ambiente fidato.
 - Un **database esposto in rete** a client (browser, app).
 - Un **canale di rete dirottabile**: solo **TLS (https)** e **SSH** fatti bene resistono al dirottamento.
-- ⚠️ Questo errore è **molto costoso da correggere** dopo: può richiedere di riscrivere molto codice.
+- Questo errore è **molto costoso da correggere** dopo: può richiedere di riscrivere molto codice.
 
 ### Eseguire codice fidato in ambienti non fidati?
 Si può provare, ma di solito va male. È un tema avanzato:
@@ -146,8 +146,8 @@ Si può provare, ma di solito va male. È un tema avanzato:
   - un design aperto permette la revisione pubblica;
   - l'**open source** realizza naturalmente questo principio, ma deve essere *davvero* revisionato.
 - **Fail-safe defaults**:
-  - ❌ niente password vuote o di default: **imponi** di sceglierne una all'installazione;
-  - permessi di default sicuri (🔔 CWE-276).
+  - niente password vuote o di default: **imponi** di sceglierne una all'installazione;
+  - permessi di default sicuri (CWE-276).
 - **Separation of privilege**: se c'è un login, **supporta la 2FA**.
 - **Least common mechanism**: es. il cloud condiviso con potenziali avversari. È un **compromesso**:
   - il provider spesso isola e monitora meglio di te;
@@ -159,58 +159,58 @@ Si può provare, ma di solito va male. È un tema avanzato:
 ---
 
 ## 6. Altri principi di design
-### Race condition e TOCTOU 🔔
+### Race condition e TOCTOU 
 - **Race condition** = il comportamento corretto dipende dall'ordine degli eventi, ma quell'ordine non è controllato (di solito una risorsa condivisa senza sincronizzazione).
 - **TOCTOU** (*Time Of Check – Time Of Use*): tra **controllo** dell'autorizzazione e **uso**, l'attaccante cambia la situazione.
 - **Soluzione**: API che **controllano e agiscono in modo atomico**.
   1. **Crea le risorse già con privilegi minimi** e allargali dopo; non crearle larghe per poi restringerle.
-  2. ❌ `access()` seguito da `open()` → ✅ solo `open()`, che già controlla i permessi.
+  2. sbagliato: `access()` seguito da `open()` → corretto: solo `open()`, che già controlla i permessi.
   3. **Creazione esclusiva**: `O_EXCL` in `open()`, `"x"` in `fopen()`.
 - **File temporanei**: in directory condivise l'attaccante può creare il file prima di te.
   - Usare solo `O_EXCL` permette comunque un DoS. Serve un nome casuale, creazione esclusiva, permessi minimi e un ciclo di tentativi.
-  - ✅ Usa le funzioni apposite: Python **`tempfile`**, shell **`mktemp`**.
-- 🔔 **CWE-362** (race condition) · **CWE-377** (insecure temporary file).
+  - Usa le funzioni apposite: Python **`tempfile`**, shell **`mktemp`**.
+- **CWE-362** (race condition) · **CWE-377** (insecure temporary file).
 
 ### Hardening
 - I difetti capitano, ma **non devono diventare vulnerabilità**. Progetta il sistema in modo che un singolo difetto non porti alla compromissione totale.
 - Esempi: **CSP** (*Content Security Policy*), **ASLR** (*Address Space Layout Randomization*). Abilitali, o permetti agli utenti di farlo.
 
 ### Tenere segreti i segreti
-- ❌ **Niente segreti reali nel codice sorgente**: il version control lo diffonde più di quanto pensi.
+- **Niente segreti reali nel codice sorgente**: il version control lo diffonde più di quanto pensi.
 - Password per l'autenticazione in ingresso: **iterated per-user salted hash** (**argon2id, bcrypt, PBKDF2**). Vedi [14](14-cryptography.md).
 - **https**, non http.
-- ❌ Niente segreti come **parametri da riga di comando**: sono visibili agli altri processi.
+- Niente segreti come **parametri da riga di comando**: sono visibili agli altri processi.
 
 ### Fidarsi solo di canali affidabili
 - **https** permette di verificare il certificato del server e impedisce di intercettare o modificare i dati.
 - **Non mescolare dati con livelli di fiducia diversi**: segreti in un'area **completamente separata**, non in un file di configurazione che fa anche altro.
-- ⚠️ **LLM**: l'input è un unico flusso, quindi comandi dell'utente e comandi nascosti in un file si confondono (**prompt injection**). Le contromisure degli harness sono porose.
+- **LLM**: l'input è un unico flusso, quindi comandi dell'utente e comandi nascosti in un file si confondono (**prompt injection**). Le contromisure degli harness sono porose.
 
 ### Separare dati e controllo
 - I dati passivi non devono poter diventare codice eseguito. È un'altra forma di least privilege.
 - **XSS** e **SQL injection** sono, in fondo, fallimenti di questo principio.
 - **Esempio CSP**: nessuno script o stile inline, solo da sorgenti fidate. Riduce molto la probabilità e l'impatto dell'XSS.
 - **Nelle tue API**: segnalazione **out-of-band**, cioè parametri con fiducia diversa in **campi separati e tipizzati**, non in un unico testo con metacaratteri da interpretare.
-- 🔔 **Insecure Design** = OWASP Top 10 2021 **#4**.
+- **Insecure Design** = OWASP Top 10 2021 **#4**.
 
 ---
 
-## 📝 Quiz del corso (dal testo)
+## Quiz del corso (dal testo)
 | # | Domanda | Risposta | Perché |
 |---|---|---|---|
 | 2.1 | Se segui i principi di design, il software è sempre sicuro? | **Falso** | sono una guida; serve comunque pensare |
 | 2.2 | Se tengo segreto come funziona il sistema, è sicuro? | **Falso** | **open design**: deve restare sicuro anche se l'attaccante sa come funziona |
 | 2.3 | Si può usare SQL `GRANT` per applicare il least privilege? | **Vero** | il programma non può modificare certi dati nemmeno se viene compromesso |
 | 2.4 | Il server può fidarsi dei controlli fatti nel codice React che ha inviato al browser? | **No** | il browser lo controlla l'attaccante, che può modificare il codice o le risposte |
-| 2.5 | Quali sono principi accettati? | ✅ sicuro di default · ✅ 2FA · ✅ minimizzare la condivisione tra privilegi diversi · ✅ facilità d'uso · ❌ codice difficile da capire · ❌ design del meccanismo segreto | – |
-| 2.6 | Quali principi aggiuntivi sono validi? | ✅ evitare TOCTOU · ✅ hardening · ❌ password nel codice · ❌ mescolare controllo e dati | – |
+| 2.5 | Quali sono principi accettati? | **Vero:** sicuro di default · **Vero:** 2FA · **Vero:** minimizzare la condivisione tra privilegi diversi · **Vero:** facilità d'uso · **Falso:** codice difficile da capire · **Falso:** design del meccanismo segreto | – |
+| 2.6 | Quali principi aggiuntivi sono validi? | **Vero:** evitare TOCTOU · **Vero:** hardening · **Falso:** password nel codice · **Falso:** mescolare controllo e dati | – |
 
-## ✅ Knowledge Check (piattaforma)
+## Knowledge Check (piattaforma)
 <!-- domande del quiz LF, risposta corretta e perché -->
 
 ---
 
-## 🔑 Da ricordare
+## Da ricordare
 1. I principi sono **regole pratiche**: aiutano a pensare, non lo sostituiscono.
 2. **Trust boundary**, dati sensibili, design **documentato** (DFD). Attenzione al **conflitto di assunzioni** tra sistemi.
 3. **S&S, gli 8 principi** → mnemonico: *"Least Complete Economy Opens Fail-Safe Separation, Least Common Psychology"*.
@@ -220,7 +220,7 @@ Si può provare, ma di solito va male. È un tema avanzato:
 7. **Niente segreti nel codice**, argon2id/bcrypt/PBKDF2, https, niente segreti da riga di comando.
 8. **Separa dati e controllo** (CSP; XSS e SQLi sono violazioni di questo principio). Insecure Design = OWASP #4.
 
-## 🧠 Domande di ripasso
+## Domande di ripasso
 <details><summary>Perché la validazione in JavaScript lato client non basta?</summary>
 Perché l'attaccante controlla il browser e può modificare il codice o inviare richieste direttamente. I controlli di sicurezza vanno fatti (o rifatti) sul server, cioè in un ambiente fidato.</details>
 
@@ -236,7 +236,7 @@ La sicurezza non deve dipendere dal fatto che il meccanismo sia segreto, ma solo
 <details><summary>Fai tre esempi di fail-safe defaults.</summary>
 Nessuna password di default (imporne una all'installazione); permessi di default restrittivi; negare quando non si è sicuri che un'azione vada consentita.</details>
 
-## 🔗 Collegamenti
+## Collegamenti
 - Requisiti, CIA, authn/authz → [03](03-security-basics.md)
 - Input validation nel dettaglio → [07](07-input-validation.md)
 - XSS, CSP → [10](10-sending-output.md) · SQL injection → [09](09-calling-other-programs.md)

@@ -2,22 +2,22 @@
 *Chiamare altri programmi in modo sicuro* · Parte 2 – Implementazione · Lezione: **Securely Calling Other Programs**
 
 > Fonte: [OpenSSF – LFD121, sezione "Calling Other Programs"](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#calling-other-programs) (CC-BY 4.0). Riassunto e traduzione miei.
-> 🧪 Lab: [sql-injection](https://best.openssf.org/labs/sql-injection.html) · [shell-injection](https://best.openssf.org/labs/shell-injection.html) · [handling-errors](https://best.openssf.org/labs/handling-errors.html) · [assert](https://best.openssf.org/labs/assert.html)
+> Lab: [sql-injection](https://best.openssf.org/labs/sql-injection.html) · [shell-injection](https://best.openssf.org/labs/shell-injection.html) · [handling-errors](https://best.openssf.org/labs/handling-errors.html) · [assert](https://best.openssf.org/labs/assert.html)
 
-## 🎯 Obiettivi
+## Obiettivi
 1. Basi per chiamare altri programmi in modo sicuro.
 2. Contrastare le **injection** (SQL injection, OS command injection).
 3. Gestire correttamente **nomi di file e percorsi**.
 4. **Gestione degli errori**, **logging**, codice di debug e **assert**, **DoS**.
 
-## ⚡ In breve
+## In breve
 - Scegliere componenti sicuri **non basta**: bisogna **usarli** in modo sicuro (least privilege, solo valori validi).
-- ⭐ **Se una funzione è difficile da usare in modo sicuro e ne esiste una più facile, usa quella.**
+- **Se una funzione è difficile da usare in modo sicuro e ne esiste una più facile, usa quella.**
   - **Segnali d'allarme**: `eval`/`exec`/`system`, concatenazione di stringhe con dati non fidati, input descritto da una grammatica, interfaccia pensata per gli esseri umani.
-- **Injection** = dati non fidati con **metacaratteri** passati a un interprete. Viola la **separazione tra dati e controllo**. 🔔 Injection = OWASP 2021 **#3**.
+- **Injection** = dati non fidati con **metacaratteri** passati a un interprete. Viola la **separazione tra dati e controllo**. Injection = OWASP 2021 **#3**.
 - **SQL injection** (CWE-89):
-  - ❌ concatenare (anche con f-string o template) o fare l'escape a mano;
-  - ✅ **query parametrizzate o prepared statement**, con **ogni** dato non fidato come parametro;
+  - No: concatenare (anche con f-string o template) o fare l'escape a mano;
+  - **query parametrizzate o prepared statement**, con **ogni** dato non fidato come parametro;
   - meglio se i parametri sono elaborati **dal DBMS**;
   - per nomi di tabelle e colonne: **mappatura da allowlist**.
 - **OS command injection** (CWE-78): **non passare dalla shell** (`execve`, `subprocess.run` con `shell=False`). Attenzione agli argomenti che iniziano con `-`.
@@ -27,8 +27,8 @@
   - **Windows**: nomi riservati (`CON`, `COM1`…);
   - **link following** (CWE-59): `O_NOFOLLOW`, sticky bit, `protected_symlinks`.
 - **Errori**: i return code si dimenticano facilmente (Apple *goto fail*); con le eccezioni cattura solo ciò che sai gestire; al top level registra nel log.
-- **Logging**: dettagli nel log, non all'utente; difenditi dal **log forging**; niente password (**masking** o **redaction**). 🔔 OWASP #9.
-- **Debug e assert**: rendi il debug facile da rimuovere; ❌ **mai usare assert per validare l'input**.
+- **Logging**: dettagli nel log, non all'utente; difenditi dal **log forging**; niente password (**masking** o **redaction**). OWASP #9.
+- **Debug e assert**: rendi il debug facile da rimuovere; **mai usare assert per validare l'input**.
 - **DoS**: scalabilità, CDN, cache, riavvio rapido, risorse sempre rilasciate, niente loop infiniti, **backup in cold storage**.
 
 ---
@@ -39,9 +39,9 @@
   1. Se un programma è **noto come insicuro**, non usarlo.
   2. **Limita i privilegi** di ciò che chiami (es. SQL `GRANT`).
   3. **Passa solo valori validi**: se la funzione accetta 0-9, l'attaccante non deve poter mandare 50.
-  4. ⭐ **Preferisci la funzione più facile da usare in modo sicuro.**
-- 🚩 **Segnali di una funzione difficile da usare in modo sicuro**:
-  - esegue ciò che le passi, con dati potenzialmente dell'attaccante: `eval()`, `exec()`, `execute()`, `system()`. Es. ❌ `eval()` su JSON → ✅ `JSON.parse()`;
+  4. **Preferisci la funzione più facile da usare in modo sicuro.**
+- **Segnali di una funzione difficile da usare in modo sicuro**:
+  - esegue ciò che le passi, con dati potenzialmente dell'attaccante: `eval()`, `exec()`, `execute()`, `system()`. Es. sbagliato: `eval()` su JSON → corretto: `JSON.parse()`;
   - richiede di **concatenare** stringhe costanti con dati non fidati;
   - il formato di input è descritto da una **grammatica** (es. BNF);
   - è pensata per l'**interazione umana**, non per essere chiamata da un programma.
@@ -54,43 +54,43 @@
   - **Sanitizing**: rimuovere i caratteri illegali o pericolosi;
   - **Escaping**: modificare i metacaratteri perché non vengano interpretati;
   - **Normalizing**: portare i dati in una forma comune.
-  - ✅ Meglio usare **librerie e API che lo fanno per te**.
-- 🔔 Injection = OWASP 2017 **#1**, 2021 **#3** · **CWE-74** (generale) ⊃ CWE-94 (code injection), CWE-77 (command injection), **CWE-89** (SQLi), **CWE-78** (OS command).
+  - Meglio usare **librerie e API che lo fanno per te**.
+- Injection = OWASP 2017 **#1**, 2021 **#3** · **CWE-74** (generale) ⊃ CWE-94 (code injection), CWE-77 (command injection), **CWE-89** (SQLi), **CWE-78** (OS command).
 
 ---
 
-## 2. SQL injection 🔔
-- 🖼️ xkcd *"Exploits of a Mom"* (*Little Bobby Tables*).
+## 2. SQL injection 
+- xkcd *"Exploits of a Mom"* (*Little Bobby Tables*).
 ```java
-// ❌ VULNERABILE
+// VULNERABILE
 String q = "select * from authors where lastname = '" + search_lastname + "';";
 rs = statement.executeQuery(q);
-// input: Fred' OR 'a'='a  →  restituisce tutta la tabella
+// input: Fred' OR 'a'='a → restituisce tutta la tabella
 ```
 - **Metacaratteri tipici**: `'`, `;`, `--`, `"`… Cambiano tra DBMS, versioni e configurazioni, quindi la denylist è inutile e l'allowlist con escape è difficile.
-- ❌ **Non concatenare stringhe** per costruire query, compresi **f-string** Python, `.format`, template string JS `` `${x}` ``, interpolazione PHP e Ruby, template Go.
-- ❌ **`sql_escape()` su ogni valore**: il **default è insicuro**. Prima o poi qualcuno si dimentica di chiamarlo.
-- 🚩 **I tre segnali insieme**: concatenazione + dati dell'attaccante + execute.
-- 🔔 **CWE-89**, CWE Top 25 **#6**.
+- **Non concatenare stringhe** per costruire query, compresi **f-string** Python, `.format`, template string JS `` `${x}` ``, interpolazione PHP e Ruby, template Go.
+- No: **`sql_escape()` su ogni valore**: il **default è insicuro**. Prima o poi qualcuno si dimentica di chiamarlo.
+- **I tre segnali insieme**: concatenazione + dati dell'attaccante + execute.
+- **CWE-89**, CWE Top 25 **#6**.
 
-> 😱 **Caso reale – Heartland Payment Systems (2007-2008)**
+> **Caso reale – Heartland Payment Systems (2007-2008)**
 > - Con una SQL injection gli attaccanti hanno inserito codice negli script della pagina di login, poi installato uno **sniffer** che ha catturato i dati delle carte per mesi.
 > - Heartland processava 100 milioni di transazioni al mese. Ha perso temporaneamente la conformità **PCI DSS** e pagato **~145 milioni di $**.
 
-### ✅ Query parametrizzate e prepared statement
+### Query parametrizzate e prepared statement
 - **Parameterized statement**: segnaposto (`?`, `$1`…) per i dati; la libreria si occupa dell'escape.
 - **Prepared statement**: la query viene compilata in anticipo dal DB (più veloce se ripetuta). Spesso i due termini si usano come sinonimi.
 - **Regola**: **ogni** dato potenzialmente controllabile dall'attaccante va passato **come parametro separato**.
 - **Vantaggi**: più semplice e più probabilmente corretto, codice più leggibile, gestisce le differenze tra DBMS.
 ```java
-// ✅ Java JDBC
+// Java JDBC
 PreparedStatement pstmt = connection.prepareStatement(
     "select * from authors where lastname = ?");
 pstmt.setString(1, search_lastname);
 ResultSet results = pstmt.execute();
 ```
-  - ⚠️ Il `PreparedStatement` di Java **non è thread-safe**: dichiaralo come variabile di metodo, non di classe.
-  - ❌ Usare `prepareStatement` **concatenando** comunque i dati è **insicuro**.
+  - Il `PreparedStatement` di Java **non è thread-safe**: dichiaralo come variabile di metodo, non di classe.
+  - Usare `prepareStatement` **concatenando** comunque i dati è **insicuro**.
 ```python
 # Python (PEP 249, sqlite3); il formato dei segnaposto è indicato da `paramstyle`
 cur.execute("insert into test(d, ts) values (?, ?)", (today, now))
@@ -106,7 +106,7 @@ client.query('INSERT INTO users(name, email) VALUES($1, $2)', [name, email], cb)
 - Esempi per molti linguaggi: **OWASP Query Parameterization Cheat Sheet**, **bobby-tables.com**.
 
 ### Lato DBMS o lato applicazione?
-| | **DBMS-side** (server-side) ✅ | **Application-side** (client-side) |
+| | **DBMS-side** (server-side) | **Application-side** (client-side) |
 |---|---|---|
 | Dove avviene l'escape | dentro il DBMS | in una libreria nel processo dell'applicazione (sostituzione di testo) |
 | Pro | conosce le regole di escape aggiornate, l'encoding e i tipi; è revisionato da esperti | **più facile da implementare**; comunque meglio dell'escape fatto a mano |
@@ -116,7 +116,7 @@ client.query('INSERT INTO users(name, email) VALUES($1, $2)', [name, email], cb)
   - la query `... AND password = ?` diventa `` password = `password` = 1 ``, sempre vera → **autenticazione aggirata**.
 - **Soluzioni**:
   - non espandere i tipi complessi se non esplicitamente consentito (`stringifyObjects: true` aiuta solo in parte);
-  - ✅ **verifica il tipo** di ogni valore prima della chiamata (facile con i tipi statici).
+  - **verifica il tipo** di ogni valore prima della chiamata (facile con i tipi statici).
 - **Preferisci DBMS-side** quando puoi (chiedere un prepared statement *a volte* lo impone, ma controlla la documentazione).
 - **Lezione generale**: componenti diversi possono **interpretare in modo diverso** lo stesso input, e l'attaccante lo sfrutta.
 
@@ -125,50 +125,50 @@ client.query('INSERT INTO users(name, email) VALUES($1, $2)', [name, email], cb)
 - **Quando i parametri non bastano** (nomi di tabelle o colonne, direzione dell'ordinamento): concatena **solo dopo** una validazione con **allowlist**. Ancora meglio, **mappa** l'input su valori interni (OWASP):
 ```python
 table_name_map = {"table1": "db.table1", "table2": "db.table2"}
-table_name = table_name_map[request.get("table_name")]   # KeyError se non è valido → rifiuta
+table_name = table_name_map[request.get("table_name")] # KeyError se non è valido → rifiuta
 cur.execute(f"insert into {table_name}(d, ts) values (?, ?)", (today, now))
 ```
 - **ORM e query builder**: vanno bene se usano internamente query parametrizzate (quelli buoni lo fanno). Per le query SQL dirette, parametrizza.
-- ❌ **Scrivere il proprio escape**: difficile e inutile.
+- No: **Scrivere il proprio escape**: difficile e inutile.
 
 ---
 
-## 3. OS command (shell) injection 🔔
+## 3. OS command (shell) injection 
 - **Come la SQLi**, ma l'interprete è la **shell** (bash, sh, zsh, cmd.exe, PowerShell…). Una shell c'è quasi ovunque, anche nei router e nelle TV.
-- ✅ **Per eseguire un programma, chiamalo direttamente, senza shell**. È anche più efficiente.
-  | Linguaggio | ✅ Preferisci | ❌ Evita |
+- **Per eseguire un programma, chiamalo direttamente, senza shell**. È anche più efficiente.
+  | Linguaggio | Preferisci | Evita |
   |---|---|---|
   | C | `execve()` | `system()` |
   | Python | `subprocess.run()`/`call()` con `shell=False` (default) | `shell=True`, `os.system()` |
   | Node.js | `child_process.spawn()`/`execFile()` | `shell: true`, `child_process.exec()` |
 - **Se proprio devi passare dalla shell**:
-  - ❌ niente denylist di metacaratteri (sono quasi sempre incomplete);
-  - ✅ **fai l'escape di tutto tranne un'allowlist** (`A-Z a-z 0-9`, poi verifica con attenzione);
+  - niente denylist di metacaratteri (sono quasi sempre incomplete);
+  - **fai l'escape di tutto tranne un'allowlist** (`A-Z a-z 0-9`, poi verifica con attenzione);
   - **metti tra virgolette** tutto ciò che serve.
-- ⚠️ **Argomenti che iniziano con `-` o `/`** possono essere interpretati come **opzioni** o come la root.
-- 🔔 **CWE-78**, CWE Top 25 2021 **#5**.
+- **Argomenti che iniziano con `-` o `/`** possono essere interpretati come **opzioni** o come la root.
+- **CWE-78**, CWE Top 25 2021 **#5**.
 
 ## 4. Altre injection
-- C'è rischio ogni volta che mandi dati non fidati in un formato con **metacaratteri o grammatica** a un interprete: **JSON, YAML, XML, LDAP**… ✅ Usa API che fanno l'escape automaticamente.
+- C'è rischio ogni volta che mandi dati non fidati in un formato con **metacaratteri o grammatica** a un interprete: **JSON, YAML, XML, LDAP**… Usa API che fanno l'escape automaticamente.
 - **Expression Language (EL) injection** (Spring/JSP):
   - un'espressione **valutata due volte**: es. `?message=${applicationScope}` su `<spring:message code="${param['message']}">` rivela classpath e directory;
-  - ✅ assicurati che le espressioni vengano valutate **una sola volta** (configurazione);
+  - assicurati che le espressioni vengano valutate **una sola volta** (configurazione);
   - **test automatico**: invia `${99999+1}` e verifica che **non** compaia `100000`.
-  - 🔔 **CWE-917**.
+  - **CWE-917**.
 
 ---
 
 ## 5. Nomi di file e percorsi
 - **Pathname** = la sequenza di nomi che porta a un oggetto del filesystem (`/` su Unix). Spesso è controllato almeno in parte da utenti non fidati.
 
-### Path traversal 🔔
+### Path traversal 
 - Es. `trusted_root + username` con `username = "../../../mysecrets"`.
-- ✅ **Allowlist stretta** per i dati usati nei nomi di file: escludere **`.` `/` `~` `\`** rende il traversal molto più difficile.
-- ✅ In alternativa: **normalizza in un percorso assoluto** (eliminando tutti i `..`) e **verifica** che sia ancora nella directory prevista.
+- **Allowlist stretta** per i dati usati nei nomi di file: escludere **`.` `/` `~` `\`** rende il traversal molto più difficile.
+- In alternativa: **normalizza in un percorso assoluto** (eliminando tutti i `..`) e **verifica** che sia ancora nella directory prevista.
 
-> 😱 **Caso reale – SaltStack (CVE-2020-11652)**: un parametro non sanificato accettava `..` nei nomi di file, e gli attaccanti potevano far **eseguire comandi a interi parchi di macchine**.
+> **Caso reale – SaltStack (CVE-2020-11652)**: un parametro non sanificato accettava `..` nei nomi di file, e gli attaccanti potevano far **eseguire comandi a interi parchi di macchine**.
 
-- 🔔 **CWE-22**, CWE Top 25 2021 **#8**.
+- **CWE-22**, CWE Top 25 2021 **#8**.
 
 ### Windows
 - L'interpretazione dipende dalla versione e dall'API (es. il prefisso `\\.\` con `CreateFile`). Hanno significati speciali `C:` e `\\server\share`.
@@ -177,13 +177,13 @@ cur.execute(f"insert into {table_name}(d, ts) values (?, ?)", (today, now))
 
 ### Unix/Linux
 - **Un nome di file è una sequenza di byte**, non di caratteri: tutto tranne `\0` e `/`. Può contenere spazi, **caratteri di controllo** (newline, tab, ESC), UTF-8 non valido e iniziare con **`-`**.
-- ✅ **Prefissa `./`** ai glob e ai nomi: ❌ `*.pdf` → ✅ `./*.pdf` (così non possono essere scambiati per opzioni).
-- ⚠️ **Mostrare un nome di file** può inviare **sequenze di controllo al terminale** ed eseguire comandi.
+- **Prefissa `./`** ai glob e ai nomi: sbagliato: `*.pdf` → corretto: `./*.pdf` (così non possono essere scambiati per opzioni).
+- **Mostrare un nome di file** può inviare **sequenze di controllo al terminale** ed eseguire comandi.
 
-### Gestione dei file e link following 🔔
+### Gestione dei file e link following 
 - **TOCTOU**: apri direttamente il file (senza controllare prima), usa `O_EXCL`/`"x"` per crearlo, usa le API dedicate per i file temporanei (vedi [04](04-secure-design-principles.md)).
 - **Hard link** = un altro nome per lo stesso oggetto. **Symlink** = un riferimento a un percorso, che viene seguito all'apertura.
-  - ⚠️ **Non assumere** che i file in una directory appartengano al proprietario della directory.
+  - **Non assumere** che i file in una directory appartengano al proprietario della directory.
   - Se hai privilegi elevati, **rilasciali temporaneamente** mentre lavori sul filesystem.
   - **`O_NOFOLLOW`**: non segue il symlink, ma **solo sull'ultimo componente** del percorso.
   - **Windows**: creare link richiede di solito privilegi elevati, quindi il rischio è minore ma non nullo.
@@ -191,25 +191,25 @@ cur.execute(f"insert into {table_name}(d, ts) values (?, ?)", (today, now))
   1. **Sticky bit** sulle directory scrivibili da più utenti (come `/tmp`): solo il proprietario del file, il proprietario della directory o root possono rinominare o cancellare.
   2. **`protected_symlinks`**: segue un symlink in una directory sticky scrivibile da tutti solo se l'uid coincide (attivo di default su Ubuntu, Fedora, RHEL).
 
-> 😱 **Caso reale – VestaCP (CVE-2021-30463)**: il pannello presumeva che tutto ciò che stava sotto la home di un utente fosse dell'utente. Con dei **symlink** l'attaccante leggeva il `user.conf` dell'admin e ne **cambiava la password**.
+> **Caso reale – VestaCP (CVE-2021-30463)**: il pannello presumeva che tutto ciò che stava sotto la home di un utente fosse dell'utente. Con dei **symlink** l'attaccante leggeva il `user.conf` dell'admin e ne **cambiava la password**.
 
-- 🔔 **CWE-59** *Improper Link Resolution Before File Access ('Link Following')*.
+- **CWE-59** *Improper Link Resolution Before File Access ('Link Following')*.
 
 ---
 
 ## 6. Usare API per programmi e controllare ciò che restituiscono
-- ❌ Non invocare programmi **pensati per gli esseri umani** come farebbe una persona: hanno codici di escape e "indovinano" i default.
-- ✅ Usa le **API o le opzioni pensate per i programmi**. Viceversa: se sviluppi un'interfaccia per esseri umani, offri anche un'**API** per i programmi.
+- Non invocare programmi **pensati per gli esseri umani** come farebbe una persona: hanno codici di escape e "indovinano" i default.
+- Usa le **API o le opzioni pensate per i programmi**. Viceversa: se sviluppi un'interfaccia per esseri umani, offri anche un'**API** per i programmi.
 - **Controlla sempre gli errori** (codice di ritorno o eccezione): se una richiesta con dati non fidati fallisce, non andare avanti come se fosse riuscita.
 
 ## 7. Gestione degli errori
-> 😱 **Caso reale – Apple "goto fail" (CVE-2014-1266)**
+> **Caso reale – Apple "goto fail" (CVE-2014-1266)**
 > ```c
 > if ((err = SSLHashSHA1.update(&hashCtx, &signedParams)) != 0)
->     goto fail;
->     goto fail;          // eseguito SEMPRE (manca la graffa)
-> ... altri controlli della firma ...   // mai eseguiti
-> fail: ... return err;   // err == 0 → "nessun errore"
+> goto fail;
+> goto fail; // eseguito SEMPRE (manca la graffa)
+> ... altri controlli della firma ... // mai eseguiti
+> fail: ... return err; // err == 0 → "nessun errore"
 > ```
 > TLS accettava **certificati non validi**. L'indentazione traeva in inganno, e un **test automatico** lo avrebbe scoperto subito.
 
@@ -221,7 +221,7 @@ cur.execute(f"insert into {table_name}(d, ts) values (?, ?)", (today, now))
 | **Ritorni multipli** (Go `val, err`) | niente valori "speciali" sovraccaricati | puoi dimenticare di controllare `err` |
 - **Il codice di gestione degli errori deve essere sicuro quanto il codice principale.** Preferisci approcci che restano corretti anche quando altri modificano il codice.
 
-## 8. Logging 🔔
+## 8. Logging 
 - Gli attaccanti a volte passano: per **rispondere** bisogna prima **rilevare**, e il **logging** lo permette. Meglio un sistema **centralizzato e protetto**, così i log restano anche se l'app viene compromessa.
 - **I dettagli vanno nel log, non all'utente**: all'utente basta "c'è un problema".
 - **Cosa registrare**: eventi importanti con il loro esito (login riusciti e falliti, logout, qualunque cosa sembri un attacco o un tentativo di aggirare le difese). Prevedi **livelli** regolabili a runtime.
@@ -230,70 +230,70 @@ cur.execute(f"insert into {table_name}(d, ts) values (?, ?)", (today, now))
   - **log forging** (voci false per incastrare altri): fai **escape o sanitizzazione** dei dati non fidati. Preferisci API che lo fanno, o un wrapper;
   - possibili crash del sistema di log o attacchi ai sistemi che leggono i log.
 - **Accesso ai log limitato.**
-- ❌ **Niente password né dati molto sensibili** nei log: spesso li legge più gente del previsto. Se devi, usa valori **cifrati o hashati**, nel rispetto delle policy e del GDPR.
+- **Niente password né dati molto sensibili** nei log: spesso li legge più gente del previsto. Se devi, usa valori **cifrati o hashati**, nel rispetto delle policy e del GDPR.
   - **Data masking**: es. carta di credito mostrata come `**** **** **** 1234`;
   - **Redaction**: rimozione totale (`[REDACTED]`);
-  - ✅ applicali **il più vicino possibile alla sorgente** (nella configurazione della libreria di logging).
-- 🔔 **Security Logging and Monitoring Failures = OWASP 2021 #9** · **CWE-532** *Sensitive Information in Log Files*.
+  - applicali **il più vicino possibile alla sorgente** (nella configurazione della libreria di logging).
+- **Security Logging and Monitoring Failures = OWASP 2021 #9** · **CWE-532** *Sensitive Information in Log Files*.
 
 ## 9. Codice di debug e assert
 - **Codice di debug** (print, ecc.): rischioso se resta in produzione.
-  - ✅ **Separalo** in modo che sia **facile da rimuovere** automaticamente (convenzioni di nome, flag del compilatore).
-  - ✅ Ancora meglio: **trasformalo in logging**, attivabile anche in produzione e resistente agli attacchi.
+  - **Separalo** in modo che sia **facile da rimuovere** automaticamente (convenzioni di nome, flag del compilatore).
+  - Ancora meglio: **trasformalo in logging**, attivabile anche in produzione e resistente agli attacchi.
 - **Assert** (Java, Python, C/C++/Rust, Node.js): utili come sanity check, **ma**:
-  - ❌ **mai usarli per validare input non fidati**:
+  - **mai usarli per validare input non fidati**:
     1. respingere l'input dell'attaccante è un comportamento **atteso**, non un'"impossibilità";
     2. gli assert si possono **disattivare** con un flag (es. `python -O`), e così salta un controllo di sicurezza;
   - **limita l'effetto** di un assert fallito alla **sessione dell'attaccante** (chiudi quella connessione, non tutte).
-  - ✅ Tanti assert su condizioni *davvero sempre vere* rendono il **fuzzing** più efficace.
-  - 🔔 **CWE-617** *Reachable Assertion*.
+  - Tanti assert su condizioni *davvero sempre vere* rendono il **fuzzing** più efficace.
+  - **CWE-617** *Reachable Assertion*.
 
 ## 10. Contrastare i DoS
 - Un DDoS ben finanziato si contrasta solo spendendo molte risorse. Ecco cosa si può fare:
   - **Scalare**: container, cloud con **autoscaling**, **cache**, **CDN**, meno tempo per richiesta (indici sul DB, eliminare le query **N+1**), sito statico quando possibile.
   - **Recuperare in fretta**: riavvio **automatico e rapido**; modalità **backoff** (es. sola lettura) per mantenere *alcuni* servizi durante l'attacco.
   - **Usare meno risorse**: allocazioni controllate e **rilasciate sempre**, anche quando c'è un'**eccezione**.
-  - ⚠️ **Loop con condizione d'uscita irraggiungibile**, che l'attaccante può provocare.
+  - **Loop con condizione d'uscita irraggiungibile**, che l'attaccante può provocare.
   - **Backup**: multipli, alcuni vecchi in **cold storage** (non modificabili). Proteggono anche dal **ransomware**.
-- 🔔 **CWE-400** *Uncontrolled Resource Consumption* · **CWE-772** *Missing Release of Resource* · **CWE-770** *Allocation Without Limits* · **CWE-835** *Infinite Loop*.
+- **CWE-400** *Uncontrolled Resource Consumption* · **CWE-772** *Missing Release of Resource* · **CWE-770** *Allocation Without Limits* · **CWE-835** *Infinite Loop*.
 
 ---
 
-## 📝 Quiz del corso (dal testo)
+## Quiz del corso (dal testo)
 | # | Domanda | Risposta | Perché |
 |---|---|---|---|
 | 3.1 | Basta scegliere software sicuro da riusare? | **Falso** | bisogna anche **usarlo** in modo sicuro |
-| – | Segnali di SQL injection? | ✅ concatenazione · ✅ dati dell'attaccante · ✅ esecuzione | – |
+| – | Segnali di SQL injection? | **Vero:** concatenazione · **Vero:** dati dell'attaccante · **Vero:** esecuzione | – |
 | 3.2 | Le query parametrizzate funzionano solo se si usano segnaposto per **ogni** dato controllabile dall'attaccante? | **Vero** | – |
 | – | Vantaggio della parametrizzazione lato applicazione? | **È più facile da implementare** | le altre opzioni sono vantaggi del lato DBMS |
 | – | Un buon ORM usa query parametrizzate o equivalenti? | **Vero** | – |
 | 3.3 | Evitare la shell quando vuoi solo eseguire un programma? | **Vero** | più efficiente e meno metacaratteri da gestire |
-| 3.4 | Affermazioni vere sui file | ✅ i nomi possono contenere caratteri di controllo · ✅ il `-` iniziale è un rischio (usa `./`) · ✅ path traversal → allowlist · ❌ "i nomi di file Unix sono caratteri" (sono **byte**) | – |
+| 3.4 | Affermazioni vere sui file | **Vero:** i nomi possono contenere caratteri di controllo · **Vero:** il `-` iniziale è un rischio (usa `./`) · **Vero:** path traversal → allowlist · **Falso:** "i nomi di file Unix sono caratteri" (sono **byte**) | – |
 | 3.5 | Da un programma usare la stessa API degli esseri umani? | **Falso** | le interfacce per esseri umani cambiano e "indovinano" |
-| 3.6 | Affermazioni vere sugli errori | ✅ i return code si dimenticano facilmente · ✅ al top level: log e poi decidi se fermarti · ❌ catturare tutte le eccezioni ovunque | – |
-| 3.7 | Affermazioni vere sul logging | ✅ più dettagli nei log, ma niente password e chiavi (o cifrate/hashate) · ✅ difendersi dal log forging · ❌ mostrare il log all'utente · ❌ "il log non serve se il sistema non è vulnerabile" | – |
-| 3.8 | Affermazioni vere su debug e assert | ✅ debug facile da rimuovere o trasformato in log · ✅ gli assert aiutano la verifica (fuzzing) · ❌ assert per validare l'input | – |
-| 3.9 | Cosa aiuta contro i DoS? | ✅ tutto: meno tempo per richiesta, CDN, non perdere risorse, riavvio rapido | – |
+| 3.6 | Affermazioni vere sugli errori | **Vero:** i return code si dimenticano facilmente · **Vero:** al top level: log e poi decidi se fermarti · **Falso:** catturare tutte le eccezioni ovunque | – |
+| 3.7 | Affermazioni vere sul logging | **Vero:** più dettagli nei log, ma niente password e chiavi (o cifrate/hashate) · **Vero:** difendersi dal log forging · **Falso:** mostrare il log all'utente · **Falso:** "il log non serve se il sistema non è vulnerabile" | – |
+| 3.8 | Affermazioni vere su debug e assert | **Vero:** debug facile da rimuovere o trasformato in log · **Vero:** gli assert aiutano la verifica (fuzzing) · **Falso:** assert per validare l'input | – |
+| 3.9 | Cosa aiuta contro i DoS? | **Vero:** tutto: meno tempo per richiesta, CDN, non perdere risorse, riavvio rapido | – |
 
-## ✅ Knowledge Check (piattaforma)
+## Knowledge Check (piattaforma)
 <!-- domande del quiz LF, risposta corretta e perché -->
 
 ---
 
-## 🔑 Da ricordare
+## Da ricordare
 1. **Funzioni facili da usare in modo sicuro**; diffida di `eval/exec/system`, delle concatenazioni e delle interfacce per esseri umani.
 2. **Injection** = metacaratteri verso un interprete (OWASP #3). Sanitize, escape, normalize, meglio tramite API.
-3. **SQLi**: ❌ concatenazione, f-string, `sql_escape` a mano → ✅ **query parametrizzate** con ogni dato non fidato come parametro; preferibilmente **DBMS-side**; verifica i **tipi** (caso mysqljs); nomi di tabella tramite **mappatura**. (Heartland)
+3. **SQLi**: sbagliato: concatenazione, f-string, `sql_escape` a mano → corretto: **query parametrizzate** con ogni dato non fidato come parametro; preferibilmente **DBMS-side**; verifica i **tipi** (caso mysqljs); nomi di tabella tramite **mappatura**. (Heartland)
 4. **Shell**: chiama direttamente il programma (`execve`, `shell=False`, `execFile`). Attenzione al `-` iniziale.
 5. **EL injection**: valutazione doppia → test con `${99999+1}`.
 6. **Path traversal**: allowlist senza `. / ~ \` o percorso assoluto normalizzato. **Unix**: nomi = byte, usa `./*`. **Windows**: `CON`, `COM1`…
 7. **Link**: `O_NOFOLLOW`, sticky bit, `protected_symlinks`. (VestaCP)
 8. **Errori**: controlla sempre i return code (goto fail, RNG IoT); eccezioni specifiche; log al top level.
 9. **Log**: dettagli nel log e non all'utente; anti-forging; niente segreti (masking e redaction alla sorgente). OWASP #9.
-10. ❌ **Assert per l'input** (si possono disattivare); debug → logging.
+10. No: **Assert per l'input** (si possono disattivare); debug → logging.
 11. **DoS**: scala, CDN, riavvio rapido, rilascio delle risorse, niente loop infiniti, backup in cold storage.
 
-## 🧠 Domande di ripasso
+## Domande di ripasso
 <details><summary>Perché chiamare sql_escape() su ogni valore è considerato una cattiva idea?</summary>
 Perché il default è insicuro: con molte query, prima o poi qualcuno si dimentica di chiamarlo. Le query parametrizzate sono sicure per default.</details>
 
@@ -312,7 +312,7 @@ L'attaccante inserisce dati (es. newline) che creano voci di log false o fuorvia
 <details><summary>Cosa insegna il bug "goto fail" di Apple?</summary>
 Un errore nella gestione degli errori (un goto duplicato, nascosto dall'indentazione) ha saltato la verifica delle firme TLS. Il codice di gestione degli errori va testato, e un test automatico l'avrebbe scoperto.</details>
 
-## 🔗 Collegamenti
+## Collegamenti
 - Separare dati e controllo, TOCTOU, file temporanei → [04](04-secure-design-principles.md)
 - Validazione dell'input, regex → [07](07-input-validation.md)
 - XSS (injection verso il browser), format string → [10](10-sending-output.md)

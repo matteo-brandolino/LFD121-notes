@@ -3,14 +3,14 @@
 
 > Source: [OpenSSF – LFD121, "Reusing External Software" section](https://github.com/ossf/secure-sw-dev-fundamentals/blob/main/docs/lfd121.md#reusing-external-software) (CC-BY 4.0). My own summary.
 
-## 🎯 Objectives
+## Objectives
 1. Understand the security impact of external software.
 2. Consider security when **selecting** software.
 3. Consider security when **downloading and installing** it.
 4. Understand why you must **update** it.
 5. Avoid or replace **obsolete interfaces**.
 
-## ⚡ In short
+## In short
 - Modern software is **mostly reused**: **77% to 90% is open source**. Its vulnerabilities become yours.
 - **Evaluate before adopting** (*OpenSSF Concise Guide*): do you really need it? Is it authentic? Is it maintained? Does it have good security practices? Is it easy to use securely? Does it have a clear license? Does it behave well?
 - **Extensions and plugins must be evaluated separately**: the biggest risk often comes from there (WordPress: only **0.58%** of vulnerabilities are in the core).
@@ -27,7 +27,7 @@
 
 ## 1. Reuse basics
 - You reuse: the OS, container runtime, frameworks, libraries, extensions, plugins, themes, dev tools. **What** you reuse and **how you get it** affect security.
-- 🖼️ xkcd *"Dependency"*: all modern digital infrastructure rests on a small project maintained by one person.
+- xkcd *"Dependency"*: all modern digital infrastructure rests on a small project maintained by one person.
 - **Extensions, plugins, themes** must be **evaluated separately**: a secure core doesn't make extensions secure.
   - **WordPress 2021** (PatchStack):
     - only **0.58%** of vulnerabilities were in the core;
@@ -38,13 +38,13 @@
 
 ---
 
-## 2. Selecting (evaluating) open source software ⭐
+## 2. Selecting (evaluating) open source software
 Reference: **OpenSSF *Concise Guide for Evaluating Open Source Software*** (version 2025-03-28). Almost everything applies to closed source too.
 
 | Area | What to check |
 |---|---|
 | **1. Initial assessment** | **Do you really need it?** Every dependency (and its transitive dependencies) widens the **attack surface**. **Is it authentic?** Not a personal or malicious fork (**typosquatting**): check the name, website, fork relationship, foundation, creation date, popularity |
-| **2. Maintenance and sustainability** | Significant activity (commits) in the **last 12 months** · recent releases or announcements · **more than one maintainer**, ideally from different organizations · last release within 12 months · stable version (not `0.x`, alpha, beta). ⚠️ Unmaintained software = probably insecure |
+| **2. Maintenance and sustainability** | Significant activity (commits) in the **last 12 months** · recent releases or announcements · **more than one maintainer**, ideally from different organizations · last release within 12 months · stable version (not `0.x`, alpha, beta). Unmaintained software = probably insecure |
 | **3. Security practices** | **OpenSSF Best Practices badge** · dependencies up to date · repo protections (e.g. **branch protection**) · security audits and fixes of the flaws found · follows the *Concise Guide for Developing More Secure Software* or the **OpenSSF Baseline** · **assurance case** · fast fixes, fixes on older versions too, **LTS** · **OpenSSF Scorecard** score and known vulnerabilities on **deps.dev** · automated tests in CI and coverage · **no important known vulnerabilities** in the current version (OpenChain Security Assurance Spec) |
 | **4. Usability and security** | API **easy to use securely** (e.g. supports parameterized queries) · **stable** API (an unstable API makes updates hard) · **secure defaults**: if the default or basic examples are insecure, **avoid it** · guidance on secure use · instructions for **reporting vulnerabilities** |
 | **5. Adoption and license** | **Clear license**, OSI if OSS, compatible with your use. Those who don't clarify the license often neglect other practices too · is there a **more popular** similar name? (typosquatting) · is it **widely used**? · does it fit your problem? Avoid **Hype Driven Development** |
@@ -60,7 +60,7 @@ Other guides: *Tidelift guide to choosing packages well*; *How to Evaluate OSS/F
 - **Cross-ecosystem formats**: **SPDX**, **SWID**, **CycloneDX**.
 - Helps answer the questions in the table. **Provide an SBOM yourself** to your users.
 
-> 😱 **Real case – `jeIlyfish` / `python3-dateutil` (PyPI, 2019)**
+> **Real case – `jeIlyfish` / `python3-dateutil` (PyPI, 2019)**
 > - `jeIlyfish` (with a **capital I** instead of an l) imitated `jellyfish` and **stole SSH and GPG keys**. It stayed online for almost **a year**.
 > - `python3-dateutil` imitated `dateutil` and pulled in `jeIlyfish` as a dependency.
 > - PyPI removed them the same day they were reported.
@@ -71,7 +71,7 @@ Other guides: *Tidelift guide to choosing packages well*; *How to Evaluate OSS/F
 ### A. The exact name (against typosquatting)
 **Typosquatting** = a package or domain name **nearly identical** to a popular one, used to distribute malware. It's the **most common** technique of malicious OSS packages (Ohm et al., 2020).
 - **Easily confused characters**: `-` and `_`, `1` and `l`, `0` and `O`, upper and lower case, **Unicode** characters identical to ASCII (Cyrillic, Greek).
-- **Compare popularity** (downloads): usually the most downloaded one is right. ⚠️ **Ignore sponsored search results**: attackers pay to appear.
+- **Compare popularity** (downloads): usually the most downloaded one is right. **Ignore sponsored search results**: attackers pay to appear.
 - **Check the release date**: usually the older one is right.
 
 ### B. The right way
@@ -82,9 +82,9 @@ Other guides: *Tidelift guide to choosing packages well*; *How to Evaluate OSS/F
    - you can't delay installation or inspect what you run;
    - the server can **detect** who pipes to shell and target only them;
    - you lose version traceability.
-   - ✅ More acceptable in an **isolated, throwaway** environment (e.g. a CI container). *Risk management, not total risk elimination.*
+   - More acceptable in an **isolated, throwaway** environment (e.g. a CI container). *Risk management, not total risk elimination.*
 5. **Verify digital signatures** when practical. The problem is having the right public keys (**key management**). **Sigstore** simplifies signing and verification.
-6. ⚠️ **Dependencies loaded at runtime** from external sites (JS, webfonts): if the site disappears or stops working, your system is no longer available. Assess their reliability and use well-known CDNs.
+6. **Dependencies loaded at runtime** from external sites (JS, webfonts): if the site disappears or stops working, your system is no longer available. Assess their reliability and use well-known CDNs.
 
 ### C. Dependency confusion (substitution attack)
 - **When it happens**: the system fetches dependencies from **multiple repositories**, and nothing forces package `P` (internal, private) to be taken from the right repo.
@@ -94,7 +94,7 @@ Other guides: *Tidelift guide to choosing packages well*; *How to Evaluate OSS/F
   2. **Controlled scopes**: for each package, declare where it must come from.
   3. **Prioritized feeds**: the most trusted one first; less trusted ones only if the first says "not found", and they **never override**.
   4. **Client-side verification**: **version pinning** with a **cryptographic hash** and integrity checking against the first download.
-- 🔔 Dependency confusion = a case of **CWE-427** *Uncontrolled Search Path Element*. Untrusted plugins, libraries and CDNs = **OWASP A08:2021** *Software and Data Integrity Failures*.
+- Dependency confusion = a case of **CWE-427** *Uncontrolled Search Path Element*. Untrusted plugins, libraries and CDNs = **OWASP A08:2021** *Software and Data Integrity Failures*.
 
 ---
 
@@ -103,11 +103,11 @@ Other guides: *Tidelift guide to choosing packages well*; *How to Evaluate OSS/F
 1. Use **package managers, git, build tools, automated tests**: you must know **exactly which versions** you use and be able to update them quickly.
 2. Use only **documented** interfaces and avoid obsolete ones.
 3. **Expect** to have to update (including the platform), possibly urgently.
-4. ❌ **No local forks** of OSS: integrating future fixes gets harder and harder. ✅ Take your changes **upstream**.
+4. **No local forks** of OSS: integrating future fixes gets harder and harder. Take your changes **upstream**.
 5. **Stay reasonably up to date**: if you fall too far behind, moving to the fixed version becomes extremely hard.
 6. **Monitor** known vulnerabilities in the versions you use (→ **SCA**, ch. 12).
 
-> 😱 **Real case – Equifax (2017)**
+> **Real case – Equifax (2017)**
 > - **Apache Struts**: critical vulnerability fixed on **March 6, 2017**. Equifax was notified by Apache, US-CERT and DHS.
 > - Attack on **May 13**, patch only on **July 29**.
 > - **~145.5 million** Americans affected (about 44% of the US population), with an **identity theft** risk lasting years.
@@ -121,19 +121,19 @@ Other guides: *Tidelift guide to choosing packages well*; *How to Evaluate OSS/F
 
 ---
 
-## 📝 Course quizzes (from the text)
+## Course quizzes (from the text)
 | # | Question | Answer | Why |
 |---|---|---|---|
-| 3.1 | Which are good signs of a component's security? | ✅ easy to use securely · ✅ has the OpenSSF Best Practices badge · ✅ several active contributors in the last year · ❌ **no license** | missing license is a negative sign |
-| 3.2 | Good ways to acquire software? | ✅ double-check the name (`-`/`_`, `O`/`0`) · ✅ https · ✅ download and install a few days later | – |
+| 3.1 | Which are good signs of a component's security? | **True:** easy to use securely · **True:** has the OpenSSF Best Practices badge · **True:** several active contributors in the last year · **False:** **no license** | missing license is a negative sign |
+| 3.2 | Good ways to acquire software? | **True:** double-check the name (`-`/`_`, `O`/`0`) · **True:** https · **True:** download and install a few days later | – |
 | 3.3 | Is reused software so dangerous you should always rewrite it? | **False** | writing it yourself is risky too, and its authors have more experience: it's risk management |
 
-## ✅ Knowledge Check (platform)
+## Knowledge Check (platform)
 <!-- LF quiz questions, correct answer and why -->
 
 ---
 
-## 🔑 Key takeaways
+## Key takeaways
 1. Software is **77-90% OSS**: the supply chain **is** your security. **Evaluate extensions too.**
 2. **Quick selection checklist**:
    - really needed?
@@ -152,7 +152,7 @@ Other guides: *Tidelift guide to choosing packages well*; *How to Evaluate OSS/F
 7. **Update**: tracked versions, no local forks (go upstream), stay current, monitor with **SCA**. (Equifax)
 8. Avoid **deprecated APIs**; if you deprecate, give a long transition.
 
-## 🧠 Review questions
+## Review questions
 <details><summary>What is dependency confusion and how is it prevented?</summary>
 An attacker publishes a package on a public repository with the same name as an internal one, often with a higher version, and the system downloads it. Prevent it with a single feed, controlled scopes, feed priority and version pinning with hashes.</details>
 
@@ -168,7 +168,7 @@ Commits and releases in the last 12 months, multiple maintainers (ideally from d
 <details><summary>What does the Equifax case teach?</summary>
 An available, announced patch (Apache Struts, March 2017) left unapplied for months led to the theft of data on about 145 million people. Updating quickly is a security requirement.</details>
 
-## 🔗 Links
+## Links
 - Software Composition Analysis (SCA) → [12](12-verification.md)
 - Signatures and cryptographic hashes → [14](14-cryptography.md)
 - Build and distribution environments → [15](15-other-topics.md)
