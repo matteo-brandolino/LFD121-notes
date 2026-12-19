@@ -31,24 +31,30 @@ Versione italiana: [../it/README.md](../it/README.md) · [Home](../README.md)
 - **Part 3 – Verification and specialized topics**: chapters 12–15
 
 ## How each chapter is organized
-Every chapter follows the same layout, designed for review even months later:
+Every chapter follows the same layout. The text is a **reference** to look things up in; the actual studying happens with the **questions**.
 
 | Section | Purpose |
 |---|---|
 | **Objectives** | what you should be able to do at the end |
-| **In short** | the chapter in 30 seconds: **read it first** when reviewing |
-| Numbered sections | the content, with tables, warnings, key points, OWASP and CWE references, real cases |
-| **Course quizzes** | the questions in the course text, with answers and explanations |
-| **Knowledge Check** | space to note the LF platform's quiz questions |
-| **Key takeaways** | the essential list to memorize |
-| **Review questions** | questions with hidden answers (click to open): active recall |
+| **In short** | the chapter in 30 seconds |
+| Numbered sections | the full content, with tables, OWASP and CWE references and real cases |
+| **Course quizzes** | the questions in the course text; click to reveal the answer |
+| **Key takeaways** | the essential list |
+| **Review questions** | 14–20 questions per chapter, many on scenarios and code; click to reveal the answer |
 | **Links** | connections to other chapters |
 
-## Suggested review method
-1. **Right after the lesson**: read the whole chapter and fill in the Knowledge Check.
-2. **After 1–3 days**: read only In short + Key takeaways, then answer the questions **before** opening them.
-3. **After 1–2 weeks, then after 1–2 months**: only the questions; reread the sections you got wrong.
-4. **Before the exam**: the [overall review in ch. 16](16-course-completion.md) + all the Course quizzes tables.
+## Study method
+1. **Right after the lesson**: read the chapter, then answer the quizzes and questions **before** opening the answers.
+2. **In the following days and months**: review with **Anki** (see below), which brings each question back just before you'd forget it. When you get one wrong, reread that section of the chapter.
+3. **Before the exam**: the [overall review in ch. 16](16-course-completion.md) and all the Anki cards that are due.
+
+## Reviewing with Anki
+All the questions (course quizzes and review questions, about 260) are exported to [`../anki/lfd121-en.txt`](../anki/lfd121-en.txt).
+1. Install [Anki](https://apps.ankiweb.net/).
+2. **File → Import** and choose `anki/lfd121-en.txt`: it creates the "LFD121 (EN)" deck with a tag per chapter (e.g. `lfd121::ch07`).
+3. Study a few cards a day: Anki decides the intervals.
+
+If you edit the questions in the notes, regenerate the file with `python3 scripts/anki_export.py` and re-import it with "Existing notes: Update", so you keep your progress.
 
 ## Source and license
 The content summarizes the official course material

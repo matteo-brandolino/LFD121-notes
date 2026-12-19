@@ -266,22 +266,41 @@ Expires: 0
 ---
 
 ## Quiz del corso (dal testo)
-| # | Domanda | Risposta | Perché |
-|---|---|---|---|
-| 4.1 | Inutile indicare tipo ed encoding al browser, tanto li indovina? | **Falso** | gli attaccanti costruiscono dati apposta per ingannare le euristiche |
-| 4.2 | Un framework con auto-escaping è tra le difese migliori contro l'XSS? | **Vero** | fare l'escape a mano di ogni frammento è impraticabile |
-| 4.3 | CSP senza inline e JS solo da posizioni fidate riduce l'impatto dell'XSS? | **Vero** | – |
-| 4.4 | Header come HSTS aiutano l'hardening? | **Vero** | – |
-| 4.5 | Riusare il session id quando l'utente fa di nuovo login? | **Falso** | va creata una nuova sessione (session fixation) |
-| 4.6 | Il CSRF è meno comune grazie alle contromisure di framework e browser? | **Vero** | i default sicuri eliminano intere classi di vulnerabilità |
-| 4.7 | Un redirector va bene se l'URL è sanificato per ammettere solo URL fidati? | **Vero** | il problema è il redirect **non validato** |
-| 4.8 | Link verso altri siti con `target="new_window"` → serve `rel="noopener"`? | **Vero** | – |
-| 4.9 | Gli URL sono solo indirizzi, non serve validarli? | **Falso** | rischio SSRF |
-| 4.10 | Affermazioni vere sui formati | **Vero:** non far controllare il formato agli utenti non fidati · **Vero:** C presume che il formato sia fidato · **Falso:** "i sistemi di formattazione sono rari" | – |
-| 4.11 | Mostrare lo stack trace a un utente di rete non fidato? | **Falso** | i dettagli vanno nei log |
 
-## Knowledge Check (piattaforma)
-<!-- domande del quiz LF, risposta corretta e perché -->
+Prova a rispondere prima di aprire la soluzione.
+
+<details><summary><b>4.1</b> Inutile indicare tipo ed encoding al browser, tanto li indovina?</summary>
+<b>Falso</b> — <i>Perché:</i> gli attaccanti costruiscono dati apposta per ingannare le euristiche</details>
+
+<details><summary><b>4.2</b> Un framework con auto-escaping è tra le difese migliori contro l'XSS?</summary>
+<b>Vero</b> — <i>Perché:</i> fare l'escape a mano di ogni frammento è impraticabile</details>
+
+<details><summary><b>4.3</b> CSP senza inline e JS solo da posizioni fidate riduce l'impatto dell'XSS?</summary>
+<b>Vero</b></details>
+
+<details><summary><b>4.4</b> Header come HSTS aiutano l'hardening?</summary>
+<b>Vero</b></details>
+
+<details><summary><b>4.5</b> Riusare il session id quando l'utente fa di nuovo login?</summary>
+<b>Falso</b> — <i>Perché:</i> va creata una nuova sessione (session fixation)</details>
+
+<details><summary><b>4.6</b> Il CSRF è meno comune grazie alle contromisure di framework e browser?</summary>
+<b>Vero</b> — <i>Perché:</i> i default sicuri eliminano intere classi di vulnerabilità</details>
+
+<details><summary><b>4.7</b> Un redirector va bene se l'URL è sanificato per ammettere solo URL fidati?</summary>
+<b>Vero</b> — <i>Perché:</i> il problema è il redirect <b>non validato</b></details>
+
+<details><summary><b>4.8</b> Link verso altri siti con <code>target="new_window"</code> → serve <code>rel="noopener"</code>?</summary>
+<b>Vero</b></details>
+
+<details><summary><b>4.9</b> Gli URL sono solo indirizzi, non serve validarli?</summary>
+<b>Falso</b> — <i>Perché:</i> rischio SSRF</details>
+
+<details><summary><b>4.10</b> Affermazioni vere sui formati — (a) non far controllare il formato agli utenti non fidati · (b) C presume che il formato sia fidato · (c) "i sistemi di formattazione sono rari"</summary>
+<b>(a) Vero, (b) Vero, (c) Falso</b></details>
+
+<details><summary><b>4.11</b> Mostrare lo stack trace a un utente di rete non fidato?</summary>
+<b>Falso</b> — <i>Perché:</i> i dettagli vanno nei log</details>
 
 ---
 
@@ -316,6 +335,33 @@ L'XSS inganna il client: il browser esegue codice malevolo arrivato da un sito f
 
 <details><summary>Perché Log4Shell è un esempio di format string/template injection?</summary>
 I dati dell'utente finiti nei log venivano interpretati come espressioni (${jndi:ldap://…}) e facevano caricare ed eseguire codice remoto. L'utente controllava di fatto il formato dell'output, e nessun test verificava che la funzione indesiderata non funzionasse.</details>
+
+<details><summary>Perché non mostrare il numero di versione prima del login?</summary>
+Chi non ha aggiornato annuncerebbe agli attaccanti di essere vulnerabile. Prima dell'autenticazione si mostra il meno possibile; i dettagli vanno nei log.</details>
+
+<details><summary>Perché GET e HEAD non devono avere effetti permanenti?</summary>
+Perché browser, proxy e crawler li possono ripetere, precaricare o mettere in cache, e perché un link o un'immagine su un altro sito li possono attivare (aprendo la strada al CSRF). Per le modifiche usa POST, PUT o DELETE.</details>
+
+<details><summary>Codice (template): <code>&lt;div&gt;Ciao {{ name | safe }}&lt;/div&gt;</code>. Che rischio c'è?</summary>
+<code>safe</code> disattiva l'auto-escaping: se <code>name</code> contiene <code>&lt;script&gt;</code>, viene eseguito. È XSS (CWE-79). Lascia attivo l'auto-escaping e, se serve HTML, filtralo con una libreria ad allowlist.</details>
+
+<details><summary>Quali flag deve avere un cookie di sessione e cosa fa ciascuno?</summary>
+<b>Secure</b>: inviato solo su HTTPS. <b>HttpOnly</b>: non leggibile da JavaScript (limita il furto via XSS). <b>SameSite=Lax/Strict</b>: non inviato nelle richieste cross-site (contro il CSRF).</details>
+
+<details><summary>Codice: <code>/logout?next=https://...</code> reindirizza all'URL ricevuto. Che vulnerabilità è e come la correggi?</summary>
+<b>Open redirect</b> (CWE-601): un attaccante usa il tuo dominio per mandare le vittime su un sito di phishing. Usa un ID mappato lato server su URL fissi, oppure un'allowlist di destinazioni.</details>
+
+<details><summary>Un servizio scarica l'anteprima di un URL fornito dall'utente. Che attacco devi considerare e come lo limiti?</summary>
+<b>SSRF</b> (OWASP #10): l'attaccante fa contattare al server indirizzi interni (es. il servizio dei metadati del cloud). Limita gli URL: solo https, host da allowlist, niente porte né userinfo, e blocca gli indirizzi interni.</details>
+
+<details><summary>Perché <code>Access-Control-Allow-Origin</code> che riflette qualsiasi origine insieme ad <code>Allow-Credentials: true</code> è pericoloso?</summary>
+Qualsiasi sito può fare richieste autenticate con i cookie dell'utente e leggerne le risposte, aggirando la same-origin policy. <code>*</code> va usato solo per dati pubblici, senza credenziali; aggiungi <code>Vary: Origin</code>.</details>
+
+<details><summary>Codice C: <code>printf(user_input);</code>. Cosa c'è che non va?</summary>
+L'utente controlla la format string: con <code>%x</code> legge lo stack, con <code>%n</code> scrive in memoria. Si scrive <code>printf("%s", user_input);</code>.</details>
+
+<details><summary>Come eviti che i dati sensibili restino nelle cache e quali side channel esistono?</summary>
+Header <code>Cache-Control: no-store</code>. Side channel: tempi di risposta (timing), cache della CPU, consumo di energia, dati che restano in memoria o su disco (data remanence).</details>
 
 ## Collegamenti
 - Separare dati e controllo (CSP), hardening → [04](04-secure-design-principles.md)

@@ -122,14 +122,17 @@ Altre guide: *Tidelift guide to choosing packages well*; *How to Evaluate OSS/FS
 ---
 
 ## Quiz del corso (dal testo)
-| # | Domanda | Risposta | Perché |
-|---|---|---|---|
-| 3.1 | Quali sono buoni segnali per la sicurezza di un componente? | **Vero:** facile da usare in modo sicuro · **Vero:** ha l'OpenSSF Best Practices badge · **Vero:** più contributor attivi nell'ultimo anno · **Falso:** **nessuna licenza** | l'assenza di licenza è un segnale negativo |
-| 3.2 | Buoni modi di procurarsi software? | **Vero:** ricontrollare il nome (`-`/`_`, `O`/`0`) · **Vero:** https · **Vero:** scaricare e installare qualche giorno dopo | – |
-| 3.3 | Il software riutilizzato è così pericoloso che conviene sempre riscriverlo? | **Falso** | anche scriverlo da sé è rischioso e chi l'ha scritto ha più esperienza: è risk management |
 
-## Knowledge Check (piattaforma)
-<!-- domande del quiz LF, risposta corretta e perché -->
+Prova a rispondere prima di aprire la soluzione.
+
+<details><summary><b>3.1</b> Quali sono buoni segnali per la sicurezza di un componente? — (a) facile da usare in modo sicuro · (b) ha l'OpenSSF Best Practices badge · (c) più contributor attivi nell'ultimo anno · (d) <b>nessuna licenza</b></summary>
+<b>(a) Vero, (b) Vero, (c) Vero, (d) Falso</b> — <i>Perché:</i> l'assenza di licenza è un segnale negativo</details>
+
+<details><summary><b>3.2</b> Buoni modi di procurarsi software? — (a) ricontrollare il nome (<code>-</code>/<code>_</code>, <code>O</code>/<code>0</code>) · (b) https · (c) scaricare e installare qualche giorno dopo</summary>
+<b>(a) Vero, (b) Vero, (c) Vero</b></details>
+
+<details><summary><b>3.3</b> Il software riutilizzato è così pericoloso che conviene sempre riscriverlo?</summary>
+<b>Falso</b> — <i>Perché:</i> anche scriverlo da sé è rischioso e chi l'ha scritto ha più esperienza: è risk management</details>
 
 ---
 
@@ -167,6 +170,42 @@ Commit e release negli ultimi 12 mesi, più maintainer (meglio di organizzazioni
 
 <details><summary>Cosa insegna il caso Equifax?</summary>
 Una patch disponibile e segnalata (Apache Struts, marzo 2017) non applicata per mesi ha portato al furto dei dati di circa 145 milioni di persone. Aggiornare rapidamente è un requisito di sicurezza.</details>
+
+<details><summary>Quali sono le 7 aree della OpenSSF Concise Guide per valutare software open source?</summary>
+1. valutazione iniziale (serve? è autentico?) · 2. manutenzione e sostenibilità · 3. pratiche di sicurezza · 4. usabilità e sicurezza · 5. adozione e licenza · 6. test pratici · 7. valutazione del codice.</details>
+
+<details><summary>Scenario: una libreria ha un solo maintainer, l'ultimo commit è di 3 anni fa ed è alla versione 0.4. Cosa ne pensi?</summary>
+Segnali negativi: un solo maintainer, nessuna attività negli ultimi 12 mesi, versione non stabile (<code>0.x</code>). Probabilmente non è mantenuta, quindi probabilmente è insicura: cerca un'alternativa.</details>
+
+<details><summary>Una libreria ha esempi d'uso che costruiscono query SQL concatenando stringhe. Perché è un problema per la scelta?</summary>
+I <b>default e gli esempi</b> insicuri portano gli utenti a usarla in modo insicuro. La guida dice di <b>evitare</b> componenti con default o esempi base insicuri; preferisci quelli con API facili da usare bene (es. query parametrizzate).</details>
+
+<details><summary>Cos'è il typosquatting e quali tre controlli fai prima di installare un pacchetto?</summary>
+Un nome quasi identico a quello di un pacchetto popolare, usato per distribuire malware. Controlli: <b>il nome esatto</b> (<code>-</code>/<code>_</code>, <code>1</code>/<code>l</code>, <code>0</code>/<code>O</code>, Unicode), <b>la popolarità</b> (download; ignora i risultati sponsorizzati), <b>la data</b> (di solito quello giusto è il più vecchio).</details>
+
+<details><summary>Scenario: l'azienda usa un pacchetto interno <code>acme-utils</code> da un registry privato, ma la build guarda anche npm pubblico. Cosa può succedere e come ti difendi?</summary>
+<b>Dependency confusion</b>: un attaccante pubblica <code>acme-utils</code> su npm con una versione altissima e la build lo scarica. Difese: un solo feed, scope controllati (es. <code>@acme/</code> dal registry privato), feed con priorità che non sovrascrivono, version pinning con hash.</details>
+
+<details><summary>Perché può avere senso installare un aggiornamento qualche giorno dopo il rilascio?</summary>
+Se il sito o il pacchetto è stato compromesso temporaneamente, nel frattempo qualcuno se ne accorge e lo segnala. È un compromesso con la necessità di applicare in fretta le patch di sicurezza.</details>
+
+<details><summary>Qual è il problema principale nel verificare le firme digitali dei pacchetti e quale progetto lo semplifica?</summary>
+Avere le <b>chiavi pubbliche giuste</b> (key management). <b>Sigstore</b> semplifica firma e verifica.</details>
+
+<details><summary>Cos'è uno SBOM e quali formati esistono?</summary>
+Software Bill of Materials: l'inventario annidato dei componenti di un software (nome, versione, origine, licenza). Formati: <b>SPDX</b>, <b>CycloneDX</b>, <b>SWID</b>.</details>
+
+<details><summary>Il tuo sito carica una libreria JavaScript da un CDN di terzi a ogni visita. Quale rischio introduci?</summary>
+Una <b>dipendenza a runtime</b>: se il sito esterno sparisce, va giù o viene compromesso, il tuo sito smette di funzionare o serve codice malevolo. Valuta l'affidabilità della fonte o ospita tu la libreria.</details>
+
+<details><summary>Perché le estensioni (es. plugin WordPress) vanno valutate separatamente dal prodotto principale?</summary>
+Perché la maggior parte delle vulnerabilità sta lì: nel 2021 solo lo <b>0,58%</b> di quelle di WordPress era nel core, e il 29% dei plugin con vulnerabilità critiche non ha ricevuto patch. Un core sicuro non rende sicure le estensioni.</details>
+
+<details><summary>Stai deprecando un'API della tua libreria per motivi di sicurezza. Come lo fai?</summary>
+Con un <b>lungo periodo di transizione</b> in cui vecchia e nuova API convivono. Un cambio forzato e rapido spinge gli utenti a non aggiornare, lasciandoli esposti.</details>
+
+<details><summary>Quali due tipi di dipendenze superflue cerchi nei test pratici di un componente?</summary>
+Dipendenze <b>indirette</b> inutili che finiscono in produzione, ad esempio dipendenze di sviluppo o di test. Ognuna allarga l'attack surface.</details>
 
 ## Collegamenti
 - Software Composition Analysis (SCA) → [12](12-verification.md)

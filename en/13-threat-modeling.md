@@ -180,13 +180,14 @@ Mitigations: **M1** limit on failed attempts (blocking or slowing) · **M2** man
 ---
 
 ## Course quizzes (from the text)
-| # | Question | Answer | Why |
-|---|---|---|---|
-| 2.1 | True statements | **True:** threat modeling = examining requirements and design to understand how an attacker might break in, and preventing it · **True:** many developers find it easier to start from the design · **False:** "**always** do threat modeling" | not worth it for small components with no security relevance |
-| 2.2 | True statements about STRIDE | **True:** uses a simplified representation of the design (usually a DFD) · **True:** similar elements are collapsed if they don't cross a trust boundary · **False:** "it's only for looking for information disclosure and tampering" | those are just the I and the T; there are also S, R, D, E |
 
-## Knowledge Check (platform)
-<!-- LF quiz questions, correct answer and why -->
+Try to answer before opening the solution.
+
+<details><summary><b>2.1</b> True statements — (a) threat modeling = examining requirements and design to understand how an attacker might break in, and preventing it · (b) many developers find it easier to start from the design · (c) "<b>always</b> do threat modeling"</summary>
+<b>(a) True, (b) True, (c) False</b> — <i>Why:</i> not worth it for small components with no security relevance</details>
+
+<details><summary><b>2.2</b> True statements about STRIDE — (a) uses a simplified representation of the design (usually a DFD) · (b) similar elements are collapsed if they don't cross a trust boundary · (c) "it's only for looking for information disclosure and tampering"</summary>
+<b>(a) True, (b) True, (c) False</b> — <i>Why:</i> those are just the I and the T; there are also S, R, D, E</details>
 
 ---
 
@@ -216,6 +217,33 @@ Because decomposing a problem is already their job, while knowing attackers deep
 
 <details><summary>When isn't threat modeling worth it?</summary>
 When there's no significant security risk, or for small components in a system not focused on security (e.g. a small text-manipulation library).</details>
+
+<details><summary>What are Microsoft's 5 threat modeling steps?</summary>
+1. define security requirements · 2. create an application diagram (DFD) · 3. identify threats · 4. mitigate them · 5. validate they're mitigated.</details>
+
+<details><summary>Match each STRIDE letter to the property it violates.</summary>
+<b>S</b>poofing → authentication · <b>T</b>ampering → integrity · <b>R</b>epudiation → non-repudiation · <b>I</b>nformation disclosure → confidentiality · <b>D</b>enial of service → availability · <b>E</b>levation of privilege → authorization.</details>
+
+<details><summary>Which STRIDE threats apply to a data flow? And to an external interactor?</summary>
+Data flow: <b>T, I, D</b>. External interactor: <b>S, R</b>. (Process: all six. Data store: T, I, D, plus R if it holds audit logs.)</details>
+
+<details><summary>What are the three rules of thumb for drawing a DFD?</summary>
+No data out of thin air (every data store has at least one input and one output); no psychokinesis (only processes read and write data stores); keep it simple, collapsing similar elements within the same trust boundary.</details>
+
+<details><summary>Classify with STRIDE: a normal user changes the URL to <code>/admin/users</code> and sees the admin panel.</summary>
+<b>Elevation of privilege</b>: they stay themselves but gain capabilities they shouldn't have. (Pretending to be another user would be spoofing.)</details>
+
+<details><summary>Classify with STRIDE: the database backup sits in plaintext on a network share readable by all employees.</summary>
+<b>Information disclosure</b>: data read by people who shouldn't read it.</details>
+
+<details><summary>What's the difference between PASTA, Trike and OCTAVE?</summary>
+<b>PASTA</b>: 7 stages, attacker- and risk-centric, involves the business. <b>Trike</b>: an actors × assets matrix with CRUD permissions, from which threats are derived. <b>OCTAVE</b>: strategic assessment of <b>organizational</b> risks, not technological ones.</details>
+
+<details><summary>Why consider the "system of systems" in threat modeling?</summary>
+Because many threats exploit the seams between different systems and their conflicting assumptions. A wider scope needs more information and time, though, so choose it deliberately.</details>
+
+<details><summary>Which tools exist for threat modeling?</summary>
+A drawing program or a spreadsheet is enough. Dedicated tools: <b>Microsoft Threat Modeling Tool</b> and <b>OWASP Threat Dragon</b>.</details>
 
 ## Links
 - CIA, non-repudiation, abuse cases → [03](03-security-basics.md)

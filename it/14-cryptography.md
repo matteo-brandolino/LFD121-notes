@@ -291,19 +291,32 @@
 ---
 
 ## Quiz del corso (dal testo)
-| # | Domanda | Risposta | Perché |
-|---|---|---|---|
-| 3.1a | Affermazioni vere | **Vero:** AES supporta chiavi da 128/192/256 bit · **Vero:** GCM è una buona modalità · **Falso:** "3DES è sicuro per grandi volumi di dati" · **Falso:** "usa ECB per la riproducibilità" | 3DES ha blocchi da 64 bit (birthday attack); ECB rivela la struttura |
-| 3.1b | Quale modalità è veloce, parallelizzabile e protegge l'integrità? | **GCM** | non ECB né CBC |
-| 3.2 | Affermazioni vere sugli hash | **Vero:** deve essere impraticabile creare un altro messaggio con lo stesso hash di uno dato · **Vero:** SHA-1 non soddisfa più i criteri, passa a SHA-2 o SHA-3 · **Vero:** input di lunghezza arbitraria, output di lunghezza fissa | – |
-| 3.3 | Affermazioni vere sulla chiave pubblica | **Falso:** "RSA a 1024 bit è sicuro" · **Falso:** "conviene reimplementare RSA" · **Vero:** X25519 è diffuso e considerato sicuro | – |
-| 3.4 | Affermazioni vere sui CSPRNG | **Vero:** spesso hanno "secure" o "crypto" nel nome · **Vero:** "random" senza altri indizi è prevedibile · **Falso:** "è facile capire se un CSPRNG è sovvertito" | – |
-| 3.5 | Affermazioni vere sulle password | **Falso:** "delegare l'autenticazione elimina tutti i problemi" (fiducia, privacy) · **Falso:** "SHA-1 va bene per salvare le password" · **Falso:** "PBKDF2 è più sicuro di Argon2id" · **Vero:** Argon2id, bcrypt e PBKDF2 sono hash iterati con salt; tra questi preferisci **Argon2id** | – |
-| 3.6 | Affermazioni vere su TLS | **Falso:** "le librerie TLS verificano sempre del tutto il certificato" · **Vero:** i browser usano TLS (o SSL) con `https:` · **Vero:** i browser usano un insieme configurabile di chiavi pubbliche delle CA · **Vero:** configurazioni consigliate su Mozilla Server Side TLS | – |
-| 3.7 | Affermazioni vere | **Falso:** "via rete non si misura la latenza di un confronto" · **Vero:** ridurre il tempo in cui i dati sono in chiaro · **Falso:** "il quantum renderà inutile tutta la cifratura" | rompe la chiave pubblica classica e dimezza i bit della simmetrica; AES-256 resta sicuro |
 
-## Knowledge Check (piattaforma)
-<!-- domande del quiz LF, risposta corretta e perché -->
+Prova a rispondere prima di aprire la soluzione.
+
+<details><summary><b>3.1a</b> Affermazioni vere — (a) AES supporta chiavi da 128/192/256 bit · (b) GCM è una buona modalità · (c) "3DES è sicuro per grandi volumi di dati" · (d) "usa ECB per la riproducibilità"</summary>
+<b>(a) Vero, (b) Vero, (c) Falso, (d) Falso</b> — <i>Perché:</i> 3DES ha blocchi da 64 bit (birthday attack); ECB rivela la struttura</details>
+
+<details><summary><b>3.1b</b> Quale modalità è veloce, parallelizzabile e protegge l'integrità?</summary>
+<b>GCM</b> — <i>Perché:</i> non ECB né CBC</details>
+
+<details><summary><b>3.2</b> Affermazioni vere sugli hash — (a) deve essere impraticabile creare un altro messaggio con lo stesso hash di uno dato · (b) SHA-1 non soddisfa più i criteri, passa a SHA-2 o SHA-3 · (c) input di lunghezza arbitraria, output di lunghezza fissa</summary>
+<b>(a) Vero, (b) Vero, (c) Vero</b></details>
+
+<details><summary><b>3.3</b> Affermazioni vere sulla chiave pubblica — (a) "RSA a 1024 bit è sicuro" · (b) "conviene reimplementare RSA" · (c) X25519 è diffuso e considerato sicuro</summary>
+<b>(a) Falso, (b) Falso, (c) Vero</b></details>
+
+<details><summary><b>3.4</b> Affermazioni vere sui CSPRNG — (a) spesso hanno "secure" o "crypto" nel nome · (b) "random" senza altri indizi è prevedibile · (c) "è facile capire se un CSPRNG è sovvertito"</summary>
+<b>(a) Vero, (b) Vero, (c) Falso</b></details>
+
+<details><summary><b>3.5</b> Affermazioni vere sulle password — (a) "delegare l'autenticazione elimina tutti i problemi" (fiducia, privacy) · (b) "SHA-1 va bene per salvare le password" · (c) "PBKDF2 è più sicuro di Argon2id" · (d) Argon2id, bcrypt e PBKDF2 sono hash iterati con salt; tra questi preferisci <b>Argon2id</b></summary>
+<b>(a) Falso, (b) Falso, (c) Falso, (d) Vero</b></details>
+
+<details><summary><b>3.6</b> Affermazioni vere su TLS — (a) "le librerie TLS verificano sempre del tutto il certificato" · (b) i browser usano TLS (o SSL) con <code>https:</code> · (c) i browser usano un insieme configurabile di chiavi pubbliche delle CA · (d) configurazioni consigliate su Mozilla Server Side TLS</summary>
+<b>(a) Falso, (b) Vero, (c) Vero, (d) Vero</b></details>
+
+<details><summary><b>3.7</b> Affermazioni vere — (a) "via rete non si misura la latenza di un confronto" · (b) ridurre il tempo in cui i dati sono in chiaro · (c) "il quantum renderà inutile tutta la cifratura"</summary>
+<b>(a) Falso, (b) Vero, (c) Falso</b> — <i>Perché:</i> rompe la chiave pubblica classica e dimezza i bit della simmetrica; AES-256 resta sicuro</details>
 
 ---
 
@@ -327,8 +340,8 @@ Perché blocchi di testo in chiaro uguali producono blocchi cifrati uguali, quin
 <details><summary>Perché un hash SHA-256 con salt non basta per salvare le password?</summary>
 Perché SHA-256 è veloce: un attaccante prova miliardi di password al secondo. Serve un algoritmo volutamente costoso (iterato, e con molta memoria) come Argon2id.</details>
 
-<details><summary>Che cosa sbaglia il codice `token = random.randint(0, 10**6)` in Python?</summary>
-Usa un PRNG prevedibile. Per i token serve il modulo `secrets` (o `os.urandom`). Inoltre gli intervalli vanno generati senza bias, non con `%`.</details>
+<details><summary>Che cosa sbaglia il codice <code>token = random.randint(0, 10**6)</code> in Python?</summary>
+Usa un PRNG prevedibile. Per i token serve il modulo <code>secrets</code> (o <code>os.urandom</code>). Inoltre gli intervalli vanno generati senza bias, non con <code>%</code>.</details>
 
 <details><summary>Cosa può andare storto usando una libreria TLS in un client custom?</summary>
 Che non verifichi del tutto il certificato: accetta l'assenza di certificato, un certificato di un altro host o uno scaduto (CWE-295). Bisogna controllare cosa verifica la libreria e usare l'API di alto livello.</details>
@@ -341,6 +354,33 @@ Shor rompe RSA, ECC e DH → passare alla PQC (ML-KEM, ML-DSA), meglio in schemi
 
 <details><summary>Cosa insegna il caso Debian OpenSSL?</summary>
 Una piccola modifica fatta da un non esperto (per eliminare un warning) ha reso prevedibili tutte le chiavi per due anni. Le modifiche al codice crittografico vanno proposte e verificate all'upstream, e un RNG rotto può sembrare funzionante.</details>
+
+<details><summary>Perché 3DES e Blowfish sono sconsigliati anche se la chiave è abbastanza lunga?</summary>
+Hanno blocchi da <b>64 bit</b>: con grandi quantità di dati cifrati con la stessa chiave diventano vulnerabili a un <b>birthday attack</b>.</details>
+
+<details><summary>Quali sono le tre proprietà di resistenza di un hash crittografico?</summary>
+<b>Preimage resistance</b> (non trovi un messaggio con un dato hash), <b>second preimage resistance</b> (non trovi un altro messaggio con lo stesso hash di uno dato), <b>collision resistance</b> (non trovi due messaggi qualsiasi con lo stesso hash).</details>
+
+<details><summary>Cosa insegna il caso di git e SHA-1?</summary>
+Git dipendeva da SHA-1 per progetto e non era pensato per cambiare algoritmo, quindi migrare a SHA-256 è stato difficile. Bisogna progettare per poter sostituire gli algoritmi (<b>crypto agility</b>).</details>
+
+<details><summary>Qual è la lunghezza minima consigliata per RSA e quali alternative a curve ellittiche esistono?</summary>
+Almeno <b>3072 bit</b> (equivalenti a 128 bit simmetrici; 2048 è appena accettabile, 1024 è insicuro). Alternative: <b>X25519</b> per lo scambio di chiavi, <b>EdDSA</b> per le firme.</details>
+
+<details><summary>Per generare un token casuale in un intervallo, perché non si usa <code>csprng() % N</code>?</summary>
+Il modulo introduce un <b>bias</b>: alcuni valori diventano più probabili di altri. Si usa la funzione della libreria che restituisce un intervallo senza bias (rejection sampling).</details>
+
+<details><summary>In quale ordine il corso consiglia gli algoritmi per salvare le password?</summary>
+<b>Argon2id</b> (la scelta predefinita oggi), poi <b>bcrypt</b>, poi <b>PBKDF2</b> (il più vulnerabile agli attacchi hardware). <b>scrypt</b> è robusto ma meno studiato. Parametri secondo l'OWASP Password Storage Cheat Sheet.</details>
+
+<details><summary>Perché fare l'hash della password solo lato client non basta?</summary>
+Perché l'hash inviato diventa a tutti gli effetti la password: chi ruba il database degli hash modifica il client e si autentica direttamente. L'hash iterato deve esserci anche lato server.</details>
+
+<details><summary>Quale configurazione TLS di Mozilla consiglia il corso e come la verifichi?</summary>
+Il profilo <b>"intermediate"</b>, un compromesso tra sicurezza e compatibilità. La verifichi con <b>Qualys SSL Labs – SSL Server Test</b>.</details>
+
+<details><summary>Perché si usano schemi ibridi PQ/T invece di solo algoritmi post-quantum?</summary>
+Perché circa metà degli algoritmi PQC del concorso NIST non ha mantenuto la sicurezza dichiarata (SIKE è stato rotto nel 2022 con un computer normale). Combinando un algoritmo post-quantum e uno classico, se il primo cade resta il secondo.</details>
 
 ## Collegamenti
 - CIA, autenticazione, MFA e passkey → [03](03-security-basics.md)

@@ -210,18 +210,29 @@ Other names: dependency analysis, origin analysis.
 ---
 
 ## Course quizzes (from the text)
-| # | Question | Answer | Why |
-|---|---|---|---|
-| 1.1 | Do tools risk false negatives (vulnerabilities present but not reported)? | **True** | – |
-| 1.2 | Can a SAST report nothing on vulnerable software? | **True** | use them, but they aren't enough |
-| 1.3 | True statements about dependencies | **True:** tools identify dependencies with known vulnerabilities · **True:** you need automatic reports + easy updates + automated tests + fast deployment · **False:** "SCA finds *all* vulnerable dependencies" · **False:** "update on the company policy's schedule" (the attacker decides) · **False:** "automated tests are optional" | – |
-| 1.4 | True statements about dynamic analysis | **True:** unit tests miss system-level problems · **True:** investigate uncovered statements · **True:** coverage can't detect missing code · **False:** test all inputs · **False:** "statement coverage measures branches" · **False:** "security tests only check authorized actions" (you need **negative** tests) | – |
-| 1.5 | True statements about fuzzing | **True:** coverage-guided = uses coverage to choose inputs · **True:** ASan with C/C++ · **True:** checksums need extra work · **False:** "the fuzzer checks that output is correct" · **False:** "finds vulnerabilities at a steady rate" (diminishing returns) | – |
-| 1.6 | Does a WAS run at runtime and send data to provoke problems? | **True** | – |
-| 1.7 | True statements | **True:** a pen test simulates an attack · **True:** an audit is a methodical review · **True:** the OpenSSF badge is a set of criteria for OSS | – |
 
-## Knowledge Check (platform)
-<!-- LF quiz questions, correct answer and why -->
+Try to answer before opening the solution.
+
+<details><summary><b>1.1</b> Do tools risk false negatives (vulnerabilities present but not reported)?</summary>
+<b>True</b></details>
+
+<details><summary><b>1.2</b> Can a SAST report nothing on vulnerable software?</summary>
+<b>True</b> — <i>Why:</i> use them, but they aren't enough</details>
+
+<details><summary><b>1.3</b> True statements about dependencies — (a) tools identify dependencies with known vulnerabilities · (b) you need automatic reports + easy updates + automated tests + fast deployment · (c) "SCA finds <i>all</i> vulnerable dependencies" · (d) "update on the company policy's schedule" (the attacker decides) · (e) "automated tests are optional"</summary>
+<b>(a) True, (b) True, (c) False, (d) False, (e) False</b></details>
+
+<details><summary><b>1.4</b> True statements about dynamic analysis — (a) unit tests miss system-level problems · (b) investigate uncovered statements · (c) coverage can't detect missing code · (d) test all inputs · (e) "statement coverage measures branches" · (f) "security tests only check authorized actions" (you need <b>negative</b> tests)</summary>
+<b>(a) True, (b) True, (c) True, (d) False, (e) False, (f) False</b></details>
+
+<details><summary><b>1.5</b> True statements about fuzzing — (a) coverage-guided = uses coverage to choose inputs · (b) ASan with C/C++ · (c) checksums need extra work · (d) "the fuzzer checks that output is correct" · (e) "finds vulnerabilities at a steady rate" (diminishing returns)</summary>
+<b>(a) True, (b) True, (c) True, (d) False, (e) False</b></details>
+
+<details><summary><b>1.6</b> Does a WAS run at runtime and send data to provoke problems?</summary>
+<b>True</b></details>
+
+<details><summary><b>1.7</b> True statements — (a) a pen test simulates an attack · (b) an audit is a methodical review · (c) the OpenSSF badge is a set of criteria for OSS</summary>
+<b>(a) True, (b) True, (c) True</b></details>
 
 ---
 
@@ -255,6 +266,30 @@ By enabling asserts and ASan (they turn silent problems into crashes), choosing 
 
 <details><summary>What are negative tests and why do they matter in TDD?</summary>
 Tests that verify something does NOT happen (e.g. access without authorization is rejected). Many TDD practitioners omit them, but for security they're essential.</details>
+
+<details><summary>What's the difference between static, dynamic and hybrid analysis?</summary>
+<b>Static</b>: examines code without running it (human review included). <b>Dynamic</b>: runs the program on specific inputs (tests, fuzzing, scanners). <b>Hybrid</b>: combines both.</details>
+
+<details><summary>Where do you focus human code review?</summary>
+On <b>entry points</b> (where untrusted data comes in) and <b>authorization</b> checks, which tools verify poorly. If authorization is hard to review, the design should change.</details>
+
+<details><summary>What is a secret scanner, and when do you use it?</summary>
+A specialized SAST tool that looks for credentials, keys and tokens in the code and version-control history. It belongs in CI and ideally in pre-commit hooks, before the secret is published.</details>
+
+<details><summary>What does an SCA tool do, and why rerun it even when the code doesn't change?</summary>
+It identifies dependencies and checks them against known CVEs. Rerun it periodically because the databases keep updating: a component that was clean yesterday may have a CVE today.</details>
+
+<details><summary>What coverage figures does the course give as a rule of thumb, and what can't coverage tell you?</summary>
+At least <b>90% statements</b> and <b>80% branches</b>. It can't detect <b>missing code</b> (e.g. a check that was never written), because only existing lines can be covered.</details>
+
+<details><summary>Why don't you run a web application scanner against production?</summary>
+Because it deliberately tries to cause problems: it sends malicious input, creates and deletes data, and can take the service down. Use it in a test environment, with a dummy account.</details>
+
+<details><summary>What's the difference between a pen test and a security audit?</summary>
+<b>Pen test</b>: simulates a real attack to see what an attacker can achieve (red team vs blue team). <b>Audit</b>: a methodical review of the system or code against defined criteria.</details>
+
+<details><summary>What is the OpenSSF Best Practices badge, and what levels does it have?</summary>
+A set of good-practice criteria for open source projects, which projects self-certify against. Levels: <b>passing</b>, <b>silver</b>, <b>gold</b>.</details>
 
 ## Links
 - Tools in CI, defense-in-breadth → [03](03-security-basics.md)

@@ -196,17 +196,26 @@ You can try, but it usually goes badly. It's an advanced topic:
 ---
 
 ## Course quizzes (from the text)
-| # | Question | Answer | Why |
-|---|---|---|---|
-| 2.1 | If you follow design principles, is the software always secure? | **False** | they're guidance; you still need to think |
-| 2.2 | If I keep how the system works secret, is it secure? | **False** | **open design**: it must stay secure even if the attacker knows how it works |
-| 2.3 | Can SQL `GRANT` be used to apply least privilege? | **True** | the program can't modify certain data even if compromised |
-| 2.4 | Can the server trust checks done in React code it sent to the browser? | **No** | the attacker controls the browser and can modify the code or responses |
-| 2.5 | Which are accepted principles? | **True:** secure by default · **True:** 2FA · **True:** minimize sharing across privilege levels · **True:** ease of use · **False:** hard-to-understand code · **False:** secret mechanism design | – |
-| 2.6 | Which additional principles are valid? | **True:** avoid TOCTOU · **True:** hardening · **False:** passwords in code · **False:** mixing control and data | – |
 
-## Knowledge Check (platform)
-<!-- LF quiz questions, correct answer and why -->
+Try to answer before opening the solution.
+
+<details><summary><b>2.1</b> If you follow design principles, is the software always secure?</summary>
+<b>False</b> — <i>Why:</i> they're guidance; you still need to think</details>
+
+<details><summary><b>2.2</b> If I keep how the system works secret, is it secure?</summary>
+<b>False</b> — <i>Why:</i> <b>open design</b>: it must stay secure even if the attacker knows how it works</details>
+
+<details><summary><b>2.3</b> Can SQL <code>GRANT</code> be used to apply least privilege?</summary>
+<b>True</b> — <i>Why:</i> the program can't modify certain data even if compromised</details>
+
+<details><summary><b>2.4</b> Can the server trust checks done in React code it sent to the browser?</summary>
+<b>No</b> — <i>Why:</i> the attacker controls the browser and can modify the code or responses</details>
+
+<details><summary><b>2.5</b> Which are accepted principles? — (a) secure by default · (b) 2FA · (c) minimize sharing across privilege levels · (d) ease of use · (e) hard-to-understand code · (f) secret mechanism design</summary>
+<b>(a) True, (b) True, (c) True, (d) True, (e) False, (f) False</b></details>
+
+<details><summary><b>2.6</b> Which additional principles are valid? — (a) avoid TOCTOU · (b) hardening · (c) passwords in code · (d) mixing control and data</summary>
+<b>(a) True, (b) True, (c) False, (d) False</b></details>
 
 ---
 
@@ -235,6 +244,45 @@ Security must not depend on the mechanism being secret, only on a few easily cha
 
 <details><summary>Give three examples of fail-safe defaults.</summary>
 No default password (force one at installation); restrictive default permissions; deny when unsure whether an action should be allowed.</details>
+
+<details><summary>What are Saltzer & Schroeder's 8 principles?</summary>
+Least privilege, complete mediation, economy of mechanism, open design, fail-safe defaults, separation of privilege, least common mechanism, psychological acceptability.</details>
+
+<details><summary>Which principle does each case violate? (a) the web server runs as root · (b) an <code>/admin</code> endpoint doesn't check authorization · (c) the product installs with password <code>admin/admin</code> · (d) security relies on a secret algorithm.</summary>
+(a) <b>Least privilege</b> · (b) <b>Complete mediation</b> · (c) <b>Fail-safe defaults</b> · (d) <b>Open design</b>.</details>
+
+<details><summary>What is a trust boundary? Where is it in a classic web app?</summary>
+The boundary between components you trust and components you don't necessarily trust. In a server-side web app it's between <b>server and client</b>: you trust the server, OS and runtime, not the browser.</details>
+
+<details><summary>What is a "conflicting assumption" between systems? Give an example.</summary>
+Two components each assume the other performs a check, so nobody does. E.g. the app thinks the internal service already validated the data, and the service thinks the app does.</details>
+
+<details><summary>List at least 4 concrete ways to apply least privilege.</summary>
+Avoid setuid/setgid · DB user with minimal <code>GRANT</code>s · drop privileges permanently and early · split the program into modules (containers, seccomp) · minimize the attack surface (no debug in production) · sandboxing · tight file and resource permissions.</details>
+
+<details><summary>Code: a program drops privileges at the end of a function, but may throw an exception before that. What's the problem and which CWE is it?</summary>
+If the exception skips the drop code, the program keeps elevated privileges. It's <b>CWE-269</b> <i>Improper Privilege Management</i>. Drop privileges as early as possible, on every path.</details>
+
+<details><summary>A mobile app connects directly to the production database with an account that can write. What's wrong and how do you fix it?</summary>
+It violates least privilege and complete mediation: anyone extracting the credentials from the app gets into the DB. You need a server-side API that authenticates, authorizes and validates. If direct access is unavoidable, minimal privileges (e.g. a read-only view).</details>
+
+<details><summary>Does minifying or obfuscating JavaScript protect client-side security logic?</summary>
+No: it's easily deobfuscated, and the code runs on a machine the attacker controls anyway. Minification only reduces bytes.</details>
+
+<details><summary>Does shared cloud violate least common mechanism? How do you decide?</summary>
+Partly, yes: you share hardware with potential adversaries. It's a <b>trade-off</b>: the provider often isolates and monitors better than you would. If the risk is too high, use single-tenant or private cloud.</details>
+
+<details><summary>How do you safely create a temporary file in a shared directory like <code>/tmp</code>?</summary>
+With the dedicated functions (Python <code>tempfile</code>, shell <code>mktemp</code>): random name, exclusive creation (<code>O_EXCL</code>), minimal permissions and retries on collision. <code>O_EXCL</code> with a predictable name still allows a DoS.</details>
+
+<details><summary>Why shouldn't secrets be passed as command-line arguments?</summary>
+Because process arguments are visible to other users and processes on the machine (e.g. via <code>ps</code>).</details>
+
+<details><summary>What does "separate data and control" mean, and which vulnerabilities violate it?</summary>
+Passive data must not be able to become executed instructions. <b>SQL injection</b> and <b>XSS</b> violate it; prompt injection in LLMs is the same problem. Fix: parameters in separate, typed fields (out-of-band), CSP.</details>
+
+<details><summary>What is hardening? Give two examples.</summary>
+Designing so a single defect doesn't turn into total compromise. E.g. <b>CSP</b> against XSS, <b>ASLR</b> against memory exploits.</details>
 
 ## Links
 - Requirements, CIA, authn/authz → [03](03-security-basics.md)

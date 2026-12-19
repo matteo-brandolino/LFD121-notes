@@ -352,21 +352,38 @@ La disponibilità si tratta come **risk management**: riduci la probabilità di 
 ---
 
 ## Quiz del corso (dal testo)
-| # | Domanda | Risposta | Perché |
-|---|---|---|---|
-| 1.1 | Come si validano gli input non fidati? | **Pattern stretto di ciò che è permesso, rifiutando il resto** | la denylist non finisce mai: c'è sempre un altro attacco |
-| 1.2 | Buone pratiche per validare un numero? | **Vero:** tutte: minimo, massimo, unsigned se non sono ammessi negativi, intero se serve un intero | – |
-| 1.3 | In Unicode un carattere è a 16 bit? | **Falso** | si usano 21 bit |
-| 1.4 | Regex (ERE, locale POSIX) per "1 o più lettere latine minuscole"? | **`^[a-z]+$`** | servono gli ancoraggi e `+` significa "1 o più" |
-| 1.5 | Mitigazioni pratiche del ReDoS? | **Vero:** motore DFA · **Vero:** niente ripetizioni annidate · **Vero:** limite di lunghezza | – |
-| 1.6 | Deserializzare può eseguire codice dell'attaccante? | **Vero** | – |
-| 1.7 | Per XML e JSON: librerie sicure, rifiutare ciò che è sintatticamente invalido, verificare lo schema? | **Vero** | – |
-| 1.8 | È importante che le persone possano verificare direttamente che l'autenticazione non si può aggirare? | **Vero** | – |
-| 1.9 | Variabili d'ambiente non fidate: estrai, cancella tutto, reimposta valori sicuri? | **Vero** | – |
-| 1.10 | Distribuire con una password nota e documentare come cambiarla? | **Falso** | finirebbe subito online; meglio chiedere di creare la password al primo avvio |
 
-## Knowledge Check (piattaforma)
-<!-- domande del quiz LF, risposta corretta e perché -->
+Prova a rispondere prima di aprire la soluzione.
+
+<details><summary><b>1.1</b> Come si validano gli input non fidati?</summary>
+<b>Pattern stretto di ciò che è permesso, rifiutando il resto</b> — <i>Perché:</i> la denylist non finisce mai: c'è sempre un altro attacco</details>
+
+<details><summary><b>1.2</b> Buone pratiche per validare un numero?</summary>
+<b>Vero:</b> tutte: minimo, massimo, unsigned se non sono ammessi negativi, intero se serve un intero</details>
+
+<details><summary><b>1.3</b> In Unicode un carattere è a 16 bit?</summary>
+<b>Falso</b> — <i>Perché:</i> si usano 21 bit</details>
+
+<details><summary><b>1.4</b> Regex (ERE, locale POSIX) per "1 o più lettere latine minuscole"?</summary>
+<b><code>^[a-z]+$</code></b> — <i>Perché:</i> servono gli ancoraggi e <code>+</code> significa "1 o più"</details>
+
+<details><summary><b>1.5</b> Mitigazioni pratiche del ReDoS? — (a) motore DFA · (b) niente ripetizioni annidate · (c) limite di lunghezza</summary>
+<b>(a) Vero, (b) Vero, (c) Vero</b></details>
+
+<details><summary><b>1.6</b> Deserializzare può eseguire codice dell'attaccante?</summary>
+<b>Vero</b></details>
+
+<details><summary><b>1.7</b> Per XML e JSON: librerie sicure, rifiutare ciò che è sintatticamente invalido, verificare lo schema?</summary>
+<b>Vero</b></details>
+
+<details><summary><b>1.8</b> È importante che le persone possano verificare direttamente che l'autenticazione non si può aggirare?</summary>
+<b>Vero</b></details>
+
+<details><summary><b>1.9</b> Variabili d'ambiente non fidate: estrai, cancella tutto, reimposta valori sicuri?</summary>
+<b>Vero</b></details>
+
+<details><summary><b>1.10</b> Distribuire con una password nota e documentare come cambiarla?</summary>
+<b>Falso</b> — <i>Perché:</i> finirebbe subito online; meglio chiedere di creare la password al primo avvio</details>
 
 ---
 
@@ -406,6 +423,36 @@ All'avvio estrae solo quelle necessarie, ne valida i valori, le cancella tutte (
 
 <details><summary>Che cos'è il "leverage" in un DoS?</summary>
 Il rapporto tra le risorse che spende l'attaccante e quelle che consuma il server. Più è alto, più l'input è pericoloso e va eliminato o mitigato (autenticazione, paging, rate limiting).</details>
+
+<details><summary>Quali due controlli fai <b>sempre</b> su un input di testo, prima delle regole specifiche?</summary>
+<b>Encoding valido</b> (di solito UTF-8: molte vulnerabilità nascono da byte non validi) e <b>lunghezza minima e massima</b>.</details>
+
+<details><summary>In Python, perché <code>re.match(r'^[a-z]+$', s)</code> non basta a validare l'intera stringa, e cosa usi?</summary>
+In Python <code>$</code> accetta anche un newline finale, quindi <code>"abc\n"</code> passa. Usa <code>\Z</code> come fine (<code>^[a-z]+\Z</code>) oppure <code>re.fullmatch</code>.</details>
+
+<details><summary>Quando un ReDoS è una vera vulnerabilità?</summary>
+Solo se una regex vulnerabile gira <b>su un sistema fidato</b> con <b>input non fidato</b>. Anche allora l'impatto massimo è un DoS, non una perdita di confidenzialità o integrità.</details>
+
+<details><summary>Un'app salva lo stato utente in un cookie con Python <code>pickle</code>. Qual è il rischio e quali sono le soluzioni?</summary>
+Deserializzare dati non fidati con <code>pickle</code> può <b>eseguire codice dell'attaccante</b> (CWE-502). Meglio non deserializzare dati non fidati; altrimenti formati con soli tipi primitivi (es. JSON) più validazione, oppure verificare <b>firma, MAC o cifratura autenticata prima</b> di deserializzare.</details>
+
+<details><summary>Esporti dati inseriti dagli utenti in un CSV aperto con Excel. Quale attacco devi considerare?</summary>
+<b>Formula injection</b>: le celle che iniziano con <code>=</code>, <code>+</code>, <code>-</code> o <code>@</code> vengono eseguite come formule (es. <code>=IMPORTXML(...)</code> invia dati all'esterno). Valida o neutralizza quelle celle.</details>
+
+<details><summary>Come validi un upload di file?</summary>
+Allowlist dei tipi ammessi, verificati con <b>MIME type e contenuto</b>, non solo con l'estensione; allowlist delle estensioni; nome di file solo alfanumerico, senza <code>/</code> o <code>\</code>. CWE-434.</details>
+
+<details><summary>Perché WebAuthn (e le passkey) resiste al phishing?</summary>
+La firma è legata all'<b>origine</b> del sito e a una <b>challenge</b> unica per ogni richiesta: un sito falso non ottiene una firma valida per quello vero. Inoltre il server conserva solo chiavi pubbliche, quindi un data breach fa meno danni.</details>
+
+<details><summary>In OAuth, a cosa serve PKCE?</summary>
+Impedisce che un authorization code intercettato venga scambiato da qualcun altro: chi scambia il codice deve presentare il <b>verifier</b> che corrisponde alla <b>challenge</b> inviata all'inizio. Oggi è una best practice, soprattutto per i client pubblici.</details>
+
+<details><summary>Codice: <code>PATH = os.environ.get('PATH', '') + ':/opt/tool/bin'</code>. Che bug c'è se <code>PATH</code> è vuoto?</summary>
+Diventa <code>:/opt/tool/bin</code>: la voce vuota iniziale equivale alla <b>directory corrente</b>, cercata per prima. Un attaccante può mettere lì un eseguibile malevolo. Aggiungi il separatore solo se la variabile non è vuota.</details>
+
+<details><summary>Che differenza c'è tra una "hardening guide" e una "loosening guide"?</summary>
+Hardening guide (pratica superata): il prodotto è insicuro di default e la guida spiega come renderlo sicuro. Loosening guide: il prodotto è <b>sicuro di default</b> e la guida spiega come allentare le protezioni e quali rischi comporta.</details>
 
 ## Collegamenti
 - Complete mediation e trust boundary → [04](04-secure-design-principles.md)

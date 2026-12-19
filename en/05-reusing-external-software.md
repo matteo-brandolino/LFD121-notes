@@ -122,14 +122,17 @@ Other guides: *Tidelift guide to choosing packages well*; *How to Evaluate OSS/F
 ---
 
 ## Course quizzes (from the text)
-| # | Question | Answer | Why |
-|---|---|---|---|
-| 3.1 | Which are good signs of a component's security? | **True:** easy to use securely · **True:** has the OpenSSF Best Practices badge · **True:** several active contributors in the last year · **False:** **no license** | missing license is a negative sign |
-| 3.2 | Good ways to acquire software? | **True:** double-check the name (`-`/`_`, `O`/`0`) · **True:** https · **True:** download and install a few days later | – |
-| 3.3 | Is reused software so dangerous you should always rewrite it? | **False** | writing it yourself is risky too, and its authors have more experience: it's risk management |
 
-## Knowledge Check (platform)
-<!-- LF quiz questions, correct answer and why -->
+Try to answer before opening the solution.
+
+<details><summary><b>3.1</b> Which are good signs of a component's security? — (a) easy to use securely · (b) has the OpenSSF Best Practices badge · (c) several active contributors in the last year · (d) <b>no license</b></summary>
+<b>(a) True, (b) True, (c) True, (d) False</b> — <i>Why:</i> missing license is a negative sign</details>
+
+<details><summary><b>3.2</b> Good ways to acquire software? — (a) double-check the name (<code>-</code>/<code>_</code>, <code>O</code>/<code>0</code>) · (b) https · (c) download and install a few days later</summary>
+<b>(a) True, (b) True, (c) True</b></details>
+
+<details><summary><b>3.3</b> Is reused software so dangerous you should always rewrite it?</summary>
+<b>False</b> — <i>Why:</i> writing it yourself is risky too, and its authors have more experience: it's risk management</details>
 
 ---
 
@@ -167,6 +170,42 @@ Commits and releases in the last 12 months, multiple maintainers (ideally from d
 
 <details><summary>What does the Equifax case teach?</summary>
 An available, announced patch (Apache Struts, March 2017) left unapplied for months led to the theft of data on about 145 million people. Updating quickly is a security requirement.</details>
+
+<details><summary>What are the 7 areas of the OpenSSF Concise Guide for evaluating open source software?</summary>
+1. initial assessment (needed? authentic?) · 2. maintenance and sustainability · 3. security practices · 4. usability and security · 5. adoption and licensing · 6. practical testing · 7. code evaluation.</details>
+
+<details><summary>Scenario: a library has a single maintainer, the last commit was 3 years ago and it's at version 0.4. What do you make of it?</summary>
+Red flags: a single maintainer, no activity in the last 12 months, an unstable version (<code>0.x</code>). It's probably unmaintained, and therefore probably insecure: look for an alternative.</details>
+
+<details><summary>A library's usage examples build SQL queries by string concatenation. Why does that matter when choosing it?</summary>
+Insecure <b>defaults and examples</b> lead users to use it insecurely. The guide says to <b>avoid</b> components with insecure defaults or basic examples; prefer ones with APIs that are easy to use correctly (e.g. parameterized queries).</details>
+
+<details><summary>What is typosquatting, and which three checks do you make before installing a package?</summary>
+A name nearly identical to a popular package's, used to distribute malware. Checks: <b>the exact name</b> (<code>-</code>/<code>_</code>, <code>1</code>/<code>l</code>, <code>0</code>/<code>O</code>, Unicode), <b>popularity</b> (downloads; ignore sponsored results), <b>date</b> (the right one is usually the older one).</details>
+
+<details><summary>Scenario: a company uses an internal <code>acme-utils</code> package from a private registry, but the build also looks at public npm. What can happen and how do you defend?</summary>
+<b>Dependency confusion</b>: an attacker publishes <code>acme-utils</code> on npm with a very high version and the build downloads it. Defenses: a single feed, controlled scopes (e.g. <code>@acme/</code> from the private registry), prioritized feeds that never override, version pinning with hashes.</details>
+
+<details><summary>Why can it make sense to install an update a few days after release?</summary>
+If the site or package was temporarily compromised, someone will likely notice and report it in the meantime. It's a trade-off against the need to apply security patches quickly.</details>
+
+<details><summary>What's the main difficulty in verifying package signatures, and which project simplifies it?</summary>
+Getting the <b>right public keys</b> (key management). <b>Sigstore</b> simplifies signing and verification.</details>
+
+<details><summary>What is an SBOM and which formats exist?</summary>
+Software Bill of Materials: the nested inventory of a software's components (name, version, origin, license). Formats: <b>SPDX</b>, <b>CycloneDX</b>, <b>SWID</b>.</details>
+
+<details><summary>Your site loads a JavaScript library from a third-party CDN on every visit. What risk does that introduce?</summary>
+A <b>runtime dependency</b>: if the external site disappears, goes down or is compromised, your site breaks or serves malicious code. Assess the source's reliability or host the library yourself.</details>
+
+<details><summary>Why must extensions (e.g. WordPress plugins) be evaluated separately from the main product?</summary>
+Because most vulnerabilities are there: in 2021 only <b>0.58%</b> of WordPress vulnerabilities were in the core, and 29% of plugins with critical vulnerabilities never got a patch. A secure core doesn't make extensions secure.</details>
+
+<details><summary>You're deprecating an API in your library for security reasons. How do you do it?</summary>
+With a <b>long transition period</b> where the old and new APIs coexist. A forced, rapid change pushes users not to update, leaving them exposed.</details>
+
+<details><summary>What kind of superfluous dependencies do you look for when test-driving a component?</summary>
+Unnecessary <b>indirect</b> dependencies that end up in production, such as development or test dependencies. Each one widens the attack surface.</details>
 
 ## Links
 - Software Composition Analysis (SCA) → [12](12-verification.md)

@@ -415,17 +415,26 @@ Mentre sviluppi:
 ---
 
 ## Quiz del corso (dal testo)
-| # | Domanda | Risposta | Perché |
-|---|---|---|---|
-| 4.1 | Cosa significa **TLP:RED**? | **Non divulgare, solo ai partecipanti** | AMBER = organizzazioni dei partecipanti; GREEN = comunità; WHITE = nessun limite |
-| 4.2 | Affermazioni vere sugli assurance case | **Vero:** la claim descrive una proprietà importante che vuoi sia vera · **Vero:** si scompone ripetutamente la claim fino a dimostrarla parte per parte · **Vero:** ci si ferma quando gli stakeholder sono d'accordo che basta | – |
-| 4.3 | Affermazioni vere su deployment e operations | **Vero:** niente accesso diretto al DB se non necessario *e* verificato · **Vero:** log centralizzati e protetti · **Falso:** "correggi in fretta e passa oltre" | serve la **root cause analysis** |
-| 4.4 | Affermazioni vere sui metodi formali | **Vero:** "∀X foo" è vero se foo è vero per ogni X · **Falso:** "eliminano le assunzioni" · **Vero:** un SAT solver cerca valori booleani che rendano vere tutte le espressioni · **Vero:** un model checker cerca di dimostrare esaustivamente il modello | – |
-| 4.5 | Affermazioni vere sulla OWASP Top 10 2021 | **Vero:** Injection · **Vero:** Security Misconfiguration · **Falso:** Buffer overflow | il buffer overflow è raro nelle web app (linguaggi memory safe) |
-| 4.6 | Affermazioni vere sulla CWE Top 25 2021 | **Vero:** basata su dati reali + gravità · **Vero:** mescola tutti i tipi di software · **Falso:** "le voci non si sovrappongono" | es. CWE-119 ⊃ 125, 787 |
 
-## Knowledge Check (piattaforma)
-<!-- domande del quiz LF, risposta corretta e perché -->
+Prova a rispondere prima di aprire la soluzione.
+
+<details><summary><b>4.1</b> Cosa significa <b>TLP:RED</b>?</summary>
+<b>Non divulgare, solo ai partecipanti</b> — <i>Perché:</i> AMBER = organizzazioni dei partecipanti; GREEN = comunità; WHITE = nessun limite</details>
+
+<details><summary><b>4.2</b> Affermazioni vere sugli assurance case — (a) la claim descrive una proprietà importante che vuoi sia vera · (b) si scompone ripetutamente la claim fino a dimostrarla parte per parte · (c) ci si ferma quando gli stakeholder sono d'accordo che basta</summary>
+<b>(a) Vero, (b) Vero, (c) Vero</b></details>
+
+<details><summary><b>4.3</b> Affermazioni vere su deployment e operations — (a) niente accesso diretto al DB se non necessario <i>e</i> verificato · (b) log centralizzati e protetti · (c) "correggi in fretta e passa oltre"</summary>
+<b>(a) Vero, (b) Vero, (c) Falso</b> — <i>Perché:</i> serve la <b>root cause analysis</b></details>
+
+<details><summary><b>4.4</b> Affermazioni vere sui metodi formali — (a) "∀X foo" è vero se foo è vero per ogni X · (b) "eliminano le assunzioni" · (c) un SAT solver cerca valori booleani che rendano vere tutte le espressioni · (d) un model checker cerca di dimostrare esaustivamente il modello</summary>
+<b>(a) Vero, (b) Falso, (c) Vero, (d) Vero</b></details>
+
+<details><summary><b>4.5</b> Affermazioni vere sulla OWASP Top 10 2021 — (a) Injection · (b) Security Misconfiguration · (c) Buffer overflow</summary>
+<b>(a) Vero, (b) Vero, (c) Falso</b> — <i>Perché:</i> il buffer overflow è raro nelle web app (linguaggi memory safe)</details>
+
+<details><summary><b>4.6</b> Affermazioni vere sulla CWE Top 25 2021 — (a) basata su dati reali + gravità · (b) mescola tutti i tipi di software · (c) "le voci non si sovrappongono"</summary>
+<b>(a) Vero, (b) Vero, (c) Falso</b> — <i>Perché:</i> es. CWE-119 ⊃ 125, 787</details>
 
 ---
 
@@ -467,6 +476,42 @@ L'evasion agisce durante l'inferenza, con input leggermente modificati che vengo
 
 <details><summary>Quando è vera "x → y"?</summary>
 Quando x è falso oppure y è vero. È falsa solo nel caso T→F.</details>
+
+<details><summary>Che differenza c'è tra PSIRT e CSIRT, e quando si crea un PSIRT?</summary>
+<b>PSIRT</b>: gestisce le vulnerabilità dei <b>prodotti</b> dell'organizzazione. <b>CSIRT</b>: gestisce la sicurezza dell'<b>infrastruttura</b> dell'organizzazione. Il PSIRT va creato mentre si definiscono i requisiti, e comunque prima del primo rilascio.</details>
+
+<details><summary>Quando ha senso un bug bounty?</summary>
+Dopo aver eliminato i bug facili con strumenti e revisioni, e con regole chiare: ambito, importi, budget, chi è escluso. Altrimenti si paga moltissimo per bug banali (un'azienda ha pagato 29.000 $ all'ora).</details>
+
+<details><summary>Cosa significano le etichette TLP?</summary>
+<b>RED</b>: solo i partecipanti, niente divulgazione. <b>AMBER</b>: le organizzazioni dei partecipanti. <b>GREEN</b>: la comunità. <b>WHITE</b> (CLEAR in TLP 2.0): nessun limite.</details>
+
+<details><summary>Quali modelli di disclosure esistono e quale consiglia il corso?</summary>
+Privata, completa (full), <b>coordinata</b> (un tempo "responsible") e vendita agli attaccanti. Il corso consiglia quella coordinata, con un <b>limite di tempo</b>.</details>
+
+<details><summary>Quanto durano gli embargo di linux-distros, CERT/CC e Google Project Zero?</summary>
+linux-distros: meno di 7 giorni preferibilmente, al massimo 14. CERT/CC: 45 giorni. Project Zero: 90 giorni.</details>
+
+<details><summary>Cos'è una build riproducibile verificata e quali sono i due problemi tipici per ottenerla?</summary>
+La stessa sorgente, lo stesso ambiente e le stesse istruzioni producono binari <b>identici bit per bit</b>, e la build viene rifatta indipendentemente su altre macchine. Problemi tipici: <b>timestamp</b> (si usa <code>SOURCE_DATE_EPOCH</code>) e <b>ordinamenti arbitrari</b> (si ordinano i risultati).</details>
+
+<details><summary>Cos'è SLSA?</summary>
+Un framework OpenSSF (si pronuncia "salsa") con una checklist di controlli contro la manomissione della supply chain: build scriptate, provenance, protezione dei sistemi di build.</details>
+
+<details><summary>Come si firma una release in modo che resti verificabile anche se il server di distribuzione viene compromesso?</summary>
+Con una chiave privata che <b>non sta sul server di distribuzione</b>, idealmente mai collegata a Internet. Chi riceve verifica la firma con la chiave pubblica, distribuita in modo sicuro. Il progetto <b>sigstore</b> semplifica il processo.</details>
+
+<details><summary>Cos'è lo slopsquatting?</summary>
+Gli LLM inventano nomi di pacchetti che non esistono; gli attaccanti registrano pacchetti malevoli con quei nomi, aspettando che qualcuno li installi seguendo il codice generato.</details>
+
+<details><summary>Che differenza c'è tra extraction, membership inference e model inversion?</summary>
+<b>Extraction</b>: ricavare parametri e struttura del modello dalle sue risposte. <b>Membership inference</b>: capire se un certo dato era nel training set. <b>Model inversion</b>: ricostruire i dati di training.</details>
+
+<details><summary>Quali sono i tre livelli dei metodi formali?</summary>
+<b>0</b>: specifica formale, poi sviluppo informale. <b>1</b>: in più si dimostrano alcune proprietà. <b>2</b>: dimostrazione completa verificata meccanicamente, la più forte e la più costosa.</details>
+
+<details><summary>Perché una vulnerabilità come il buffer overflow è nella CWE Top 25 ma non nella OWASP Top 10?</summary>
+Perché la OWASP Top 10 riguarda solo le web app, di solito scritte in linguaggi memory safe. La CWE Top 25 copre tutti i tipi di software, compreso quello in C e C++.</details>
 
 ## Collegamenti
 - CVE, CWE, NIST CSF → [03](03-security-basics.md)

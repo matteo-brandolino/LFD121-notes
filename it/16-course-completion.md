@@ -18,7 +18,7 @@
 - Diffida degli **assoluti**: "sempre", "tutti", "elimina", "garantisce", "basta". Nel corso sono quasi sempre falsi:
   - *"lo SCA trova tutte le vulnerabilità"*, *"i metodi formali eliminano le assunzioni"*;
   - *"delegare l'autenticazione elimina ogni problema"*, *"fai sempre threat modeling"*.
-- Rileggi le colonne **Quiz del corso** e le sezioni **Da ricordare** di ogni capitolo.
+- Ripassa le schede Anki e rileggi le sezioni **Da ricordare** di ogni capitolo.
 
 ---
 

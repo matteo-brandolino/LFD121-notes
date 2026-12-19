@@ -196,18 +196,29 @@ x[i] = y; // e se i è fuori dall'intervallo?
 ---
 
 ## Quiz del corso (dal testo)
-| # | Domanda | Risposta | Perché |
-|---|---|---|---|
-| 2.1 | Reset password: inviare all'email appena fornita se corrisponde (case-insensitive) a una nel DB? | **Falso** | usa l'indirizzo già verificato nel DB (il dato più fidato) |
-| 2.2 | Chiavi segrete nel sorgente così non si leggono facilmente? | **Falso** | il sorgente viene condiviso ed è nel version control; tenerle separate permette anche di cambiarle |
-| 2.3 | Cosa preoccupa in un cast? | **Vero:** perdita di informazioni · **Vero:** valore inatteso · **Vero:** rimozione di `const` · **Falso:** il cambio di tipo in sé | cambiare tipo è lo scopo del cast |
-| 2.4 | In C/C++ non va mai permesso un out-of-bounds; `snprintf` aiuta? | **Vero** | meglio ancora un linguaggio memory safe |
-| 2.5 | In C/C++ usare memoria liberata va bene se è nella stessa funzione? | **Falso** | non è mai sicuro |
-| 2.6 | Dereferenziare NULL in C/C++ non è grave (al massimo un crash)? | **Falso** | è UB: può succedere qualsiasi cosa |
-| 2.7 | Si possono ignorare gli integer overflow con dati non fidati? | **Falso** | gli attaccanti possono sfruttarli |
 
-## Knowledge Check (piattaforma)
-<!-- domande del quiz LF, risposta corretta e perché -->
+Prova a rispondere prima di aprire la soluzione.
+
+<details><summary><b>2.1</b> Reset password: inviare all'email appena fornita se corrisponde (case-insensitive) a una nel DB?</summary>
+<b>Falso</b> — <i>Perché:</i> usa l'indirizzo già verificato nel DB (il dato più fidato)</details>
+
+<details><summary><b>2.2</b> Chiavi segrete nel sorgente così non si leggono facilmente?</summary>
+<b>Falso</b> — <i>Perché:</i> il sorgente viene condiviso ed è nel version control; tenerle separate permette anche di cambiarle</details>
+
+<details><summary><b>2.3</b> Cosa preoccupa in un cast? — (a) perdita di informazioni · (b) valore inatteso · (c) rimozione di <code>const</code> · (d) il cambio di tipo in sé</summary>
+<b>(a) Vero, (b) Vero, (c) Vero, (d) Falso</b> — <i>Perché:</i> cambiare tipo è lo scopo del cast</details>
+
+<details><summary><b>2.4</b> In C/C++ non va mai permesso un out-of-bounds; <code>snprintf</code> aiuta?</summary>
+<b>Vero</b> — <i>Perché:</i> meglio ancora un linguaggio memory safe</details>
+
+<details><summary><b>2.5</b> In C/C++ usare memoria liberata va bene se è nella stessa funzione?</summary>
+<b>Falso</b> — <i>Perché:</i> non è mai sicuro</details>
+
+<details><summary><b>2.6</b> Dereferenziare NULL in C/C++ non è grave (al massimo un crash)?</summary>
+<b>Falso</b> — <i>Perché:</i> è UB: può succedere qualsiasi cosa</details>
+
+<details><summary><b>2.7</b> Si possono ignorare gli integer overflow con dati non fidati?</summary>
+<b>Falso</b> — <i>Perché:</i> gli attaccanti possono sfruttarli</details>
 
 ---
 
@@ -237,6 +248,39 @@ ASLR/PIE, memoria non eseguibile, stack canary, _FORTIFY_SOURCE. Non bastano: re
 
 <details><summary>Perché l'overflow di un int con segno in C è più grave di quello di un unsigned?</summary>
 Quello con segno è undefined behavior (può succedere di tutto, e il compilatore può ottimizzare in modo sorprendente). Quello unsigned è un wraparound definito, comunque pericoloso se non è gestito.</details>
+
+<details><summary>Che differenza c'è tra credenziali inbound e outbound, e dove si salvano?</summary>
+<b>Inbound</b>: il software le riceve e le verifica (login utenti) → iterated salted hash (Argon2id). <b>Outbound</b>: il software le usa per autenticarsi altrove (password del DB) → fuori dal codice, in un file o archivio con permessi minimi o cifrato; le variabili d'ambiente sono più deboli ma meglio dell'hardcoding.</details>
+
+<details><summary>Codice: <code>DB_PASSWORD = base64.b64decode("c2VncmV0bw==")</code>. È accettabile?</summary>
+No: è una credenziale <b>hardcoded</b> (CWE-798). Base64 è reversibile, il sorgente è nel version control e la password non si può cambiare facilmente.</details>
+
+<details><summary>Come eviti una password di default in un dispositivo?</summary>
+Con una modalità <b>"primo login"</b>: se non c'è ancora una credenziale, l'utente deve crearne una unica. In alternativa la si chiede ogni volta senza salvarla.</details>
+
+<details><summary>Cos'è la type confusion? Fai un esempio.</summary>
+Accedere a una risorsa con un tipo incompatibile con quello originale. Es. una <code>union</code> in C letta con il tipo sbagliato, o in PHP un array passato dove ci si aspetta uno scalare. CWE-843.</details>
+
+<details><summary>Quali linguaggi non sono memory safe e quali lo sono ma permettono di disattivarlo?</summary>
+Non memory safe: <b>C, C++</b>, assembly. Memory safe con eccezioni: <b>Rust</b> (<code>unsafe</code>), <b>C#</b> (<code>unsafe</code>), <b>Ada</b> (<code>pragma Suppress</code>).</details>
+
+<details><summary>Codice C: <code>strcpy(buf, input);</code> con <code>buf</code> di 64 byte. Cosa c'è che non va e cosa usi al suo posto?</summary>
+Nessun controllo della lunghezza: un input più lungo causa un buffer overflow. Usa <code>snprintf()</code> (o <code>memccpy()</code>) controllando il valore di ritorno, e rifiuta gli input troppo lunghi invece di troncarli.</details>
+
+<details><summary>Come riduci il rischio di double free e use-after-free in C?</summary>
+Codice semplice con <b>un solo punto chiaro</b> in cui la memoria viene liberata, e il puntatore impostato a <code>NULL</code> subito dopo il <code>free</code>. Meglio ancora: un linguaggio con gestione automatica della memoria.</details>
+
+<details><summary>Perché dereferenziare un puntatore NULL in C non porta per forza a un crash?</summary>
+Perché è <b>undefined behavior</b>: lo standard non garantisce nulla, e il compilatore può ottimizzare presumendo che non succeda (es. eliminando controlli successivi). Può succedere qualsiasi cosa. CWE-476.</details>
+
+<details><summary>Che differenza c'è tra unspecified behavior e undefined behavior?</summary>
+<b>Unspecified</b>: la specifica ammette più opzioni (es. ordine di valutazione degli argomenti); il codice deve funzionare con tutte. <b>Undefined</b>: la specifica non garantisce nulla, quindi qualsiasi cosa può succedere e ogni UB è una potenziale vulnerabilità.</details>
+
+<details><summary>Cosa succede in caso di overflow intero in C con segno, C unsigned, JavaScript e Python?</summary>
+C con segno: <b>undefined behavior</b>. C unsigned: <b>wraparound</b> (MAX + 1 = 0). JavaScript: gli interi sono float esatti solo fino a 2⁵³. Python: passa ai big integer (il problema torna quando il valore va a codice a larghezza fissa).</details>
+
+<details><summary>Codice: <code>buf = malloc(len + 0x11);</code> dove <code>len</code> arriva dal client. Che vulnerabilità c'è e quale caso reale la ricorda?</summary>
+Con <code>len</code> vicino al massimo la somma va in <b>wraparound</b> e l'allocazione è minuscola, poi la copia causa un buffer overflow (CWE-190 → esecuzione di codice remoto). È il caso <b>NetUSB</b> (CVE-2021-45608). Valida min e max di <code>len</code> prima del calcolo.</details>
 
 ## Collegamenti
 - Tenere segreti i segreti, hardening → [04](04-secure-design-principles.md)

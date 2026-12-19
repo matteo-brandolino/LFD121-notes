@@ -210,18 +210,29 @@ Altri nomi: dependency analysis, origin analysis.
 ---
 
 ## Quiz del corso (dal testo)
-| # | Domanda | Risposta | Perché |
-|---|---|---|---|
-| 1.1 | I tool rischiano falsi negativi (vulnerabilità presenti ma non segnalate)? | **Vero** | – |
-| 1.2 | Un SAST può non segnalare nulla su software vulnerabile? | **Vero** | usali, ma non bastano |
-| 1.3 | Affermazioni vere sulle dipendenze | **Vero:** i tool individuano le dipendenze con vulnerabilità note · **Vero:** servono report automatici + aggiornamento facile + test automatici + deploy rapido · **Falso:** "lo SCA trova *tutte* le dipendenze vulnerabili" · **Falso:** "aggiorna nei tempi della policy aziendale" (decide l'attaccante) · **Falso:** "i test automatici sono un optional" | – |
-| 1.4 | Affermazioni vere sull'analisi dinamica | **Vero:** gli unit test perdono i problemi di sistema · **Vero:** indaga sulle istruzioni non coperte · **Vero:** la coverage non rileva il codice mancante · **Falso:** testare tutti gli input · **Falso:** "la statement coverage misura i rami" · **Falso:** "i test di sicurezza verificano solo le azioni autorizzate" (servono test **negativi**) | – |
-| 1.5 | Affermazioni vere sul fuzzing | **Vero:** coverage-guided = usa la copertura per scegliere gli input · **Vero:** ASan con C/C++ · **Vero:** serve lavoro extra con i checksum · **Falso:** "il fuzzer verifica che l'output sia corretto" · **Falso:** "trova vulnerabilità a ritmo costante" (rendimento decrescente) | – |
-| 1.6 | Il WAS gira a runtime e invia dati per provocare problemi? | **Vero** | – |
-| 1.7 | Affermazioni vere | **Vero:** il pen test simula un attacco · **Vero:** l'audit è una revisione metodica · **Vero:** l'OpenSSF badge è un insieme di criteri per l'OSS | – |
 
-## Knowledge Check (piattaforma)
-<!-- domande del quiz LF, risposta corretta e perché -->
+Prova a rispondere prima di aprire la soluzione.
+
+<details><summary><b>1.1</b> I tool rischiano falsi negativi (vulnerabilità presenti ma non segnalate)?</summary>
+<b>Vero</b></details>
+
+<details><summary><b>1.2</b> Un SAST può non segnalare nulla su software vulnerabile?</summary>
+<b>Vero</b> — <i>Perché:</i> usali, ma non bastano</details>
+
+<details><summary><b>1.3</b> Affermazioni vere sulle dipendenze — (a) i tool individuano le dipendenze con vulnerabilità note · (b) servono report automatici + aggiornamento facile + test automatici + deploy rapido · (c) "lo SCA trova <i>tutte</i> le dipendenze vulnerabili" · (d) "aggiorna nei tempi della policy aziendale" (decide l'attaccante) · (e) "i test automatici sono un optional"</summary>
+<b>(a) Vero, (b) Vero, (c) Falso, (d) Falso, (e) Falso</b></details>
+
+<details><summary><b>1.4</b> Affermazioni vere sull'analisi dinamica — (a) gli unit test perdono i problemi di sistema · (b) indaga sulle istruzioni non coperte · (c) la coverage non rileva il codice mancante · (d) testare tutti gli input · (e) "la statement coverage misura i rami" · (f) "i test di sicurezza verificano solo le azioni autorizzate" (servono test <b>negativi</b>)</summary>
+<b>(a) Vero, (b) Vero, (c) Vero, (d) Falso, (e) Falso, (f) Falso</b></details>
+
+<details><summary><b>1.5</b> Affermazioni vere sul fuzzing — (a) coverage-guided = usa la copertura per scegliere gli input · (b) ASan con C/C++ · (c) serve lavoro extra con i checksum · (d) "il fuzzer verifica che l'output sia corretto" · (e) "trova vulnerabilità a ritmo costante" (rendimento decrescente)</summary>
+<b>(a) Vero, (b) Vero, (c) Vero, (d) Falso, (e) Falso</b></details>
+
+<details><summary><b>1.6</b> Il WAS gira a runtime e invia dati per provocare problemi?</summary>
+<b>Vero</b></details>
+
+<details><summary><b>1.7</b> Affermazioni vere — (a) il pen test simula un attacco · (b) l'audit è una revisione metodica · (c) l'OpenSSF badge è un insieme di criteri per l'OSS</summary>
+<b>(a) Vero, (b) Vero, (c) Vero</b></details>
 
 ---
 
@@ -255,6 +266,30 @@ Attivando gli assert e ASan (trasformano i problemi silenziosi in crash), scegli
 
 <details><summary>Cosa sono i test negativi e perché contano in TDD?</summary>
 Test che verificano che qualcosa NON succeda (es. accesso senza autorizzazione rifiutato). Molti praticanti di TDD li omettono, ma per la sicurezza sono essenziali.</details>
+
+<details><summary>Che differenza c'è tra analisi statica, dinamica e ibrida?</summary>
+<b>Statica</b>: esamina il codice senza eseguirlo (compresa la revisione umana). <b>Dinamica</b>: esegue il programma su input specifici (test, fuzzing, scanner). <b>Ibrida</b>: combina le due.</details>
+
+<details><summary>Su cosa concentri la revisione umana del codice?</summary>
+Sugli <b>entry point</b> (dove entrano i dati non fidati) e sui controlli di <b>autorizzazione</b>, che i tool verificano male. Se l'autorizzazione è difficile da rivedere, il design va cambiato.</details>
+
+<details><summary>Cos'è un secret scanner e quando lo usi?</summary>
+Un SAST specializzato che cerca credenziali, chiavi e token nel codice e nella storia del version control. Va in CI e possibilmente anche nei pre-commit hook, prima che il segreto venga pubblicato.</details>
+
+<details><summary>Cosa fa uno strumento SCA e perché va rieseguito anche senza cambiare il codice?</summary>
+Identifica le dipendenze e le confronta con i CVE noti. Va rieseguito periodicamente perché i database si aggiornano: un componente "pulito" ieri può avere un CVE oggi.</details>
+
+<details><summary>Quali valori di coverage indica il corso come regola pratica, e cosa la coverage non può dirti?</summary>
+Almeno <b>90% delle istruzioni</b> e <b>80% dei branch</b>. Non rileva il <b>codice mancante</b> (es. un controllo che non è mai stato scritto), perché si possono coprire solo le righe che esistono.</details>
+
+<details><summary>Perché un web application scanner non si lancia sulla produzione?</summary>
+Perché prova apposta a causare problemi: invia input malevoli, crea e cancella dati, può bloccare il servizio. Si usa in un ambiente di test, con un account fittizio.</details>
+
+<details><summary>Che differenza c'è tra pen test e security audit?</summary>
+<b>Pen test</b>: simula un attacco reale per vedere cosa riesce a un attaccante (red team contro blue team). <b>Audit</b>: una revisione metodica del sistema o del codice rispetto a criteri definiti.</details>
+
+<details><summary>Cos'è l'OpenSSF Best Practices badge e quali livelli ha?</summary>
+Un insieme di criteri di buone pratiche per i progetti open source, che i progetti dichiarano di soddisfare. Livelli: <b>passing</b>, <b>silver</b>, <b>gold</b>.</details>
 
 ## Collegamenti
 - Tool in CI, defense-in-breadth → [03](03-security-basics.md)

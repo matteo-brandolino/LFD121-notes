@@ -268,19 +268,32 @@ A request reads like a sentence: **SUBJECT – OPERATION – OBJECT** (e.g. "use
 ---
 
 ## Course quizzes (from the text)
-| # | Question | Answer | Why |
-|---|---|---|---|
-| 1.1 | Match the terms | Confidentiality = authorized reads · Integrity = authorized changes · Availability = works under attack · I&A = claim who you are and prove it · Authorization = what you may do · Auditing = record events | – |
-| 1.2 | Can an online service struggle to stay available against a well-funded DDoS? | **True** | a well-resourced attacker can saturate it; you make the attack expensive (scalability, CDN, fast recovery) |
-| 1.3 | True statements about privacy | **True**: the GDPR has more sensitive data with more restrictions; you can request erasure. **False**: "the US has no privacy laws" (it has sector laws); "GDPR doesn't matter if you process data outside the EU"; "consent cannot be withdrawn"; "a pre-ticked checkbox is enough" | – |
-| 1.4 | Is the goal to eliminate *all* risks? | **False** | you reduce likelihood and severity to acceptable levels |
-| 1.5 | All requirements first, then all design, then code? | **False** | that's waterfall: risky, because feedback changes requirements |
-| 1.6 | Is adding security tools to CI enough? | **False** | they're needed, but don't fix bad design and miss vulnerabilities |
-| 1.7 | Do you need only protection, or only response? | **You need protection, detection and response** | unexpected mistakes always happen; without protection you get overwhelmed |
-| 1.8 | Which statement is true? | **Avoiding common vulnerabilities isn't enough, but helps a lot** | not every vulnerability has a CVE; CVEs are assigned by CNAs, not only MITRE |
 
-## Knowledge Check (platform)
-<!-- LF quiz questions, correct answer and why -->
+Try to answer before opening the solution.
+
+<details><summary><b>1.1</b> Match the terms</summary>
+Confidentiality = authorized reads · Integrity = authorized changes · Availability = works under attack · I&A = claim who you are and prove it · Authorization = what you may do · Auditing = record events</details>
+
+<details><summary><b>1.2</b> Can an online service struggle to stay available against a well-funded DDoS?</summary>
+<b>True</b> — <i>Why:</i> a well-resourced attacker can saturate it; you make the attack expensive (scalability, CDN, fast recovery)</details>
+
+<details><summary><b>1.3</b> True statements about privacy</summary>
+<b>True</b>: the GDPR has more sensitive data with more restrictions; you can request erasure. <b>False</b>: "the US has no privacy laws" (it has sector laws); "GDPR doesn't matter if you process data outside the EU"; "consent cannot be withdrawn"; "a pre-ticked checkbox is enough"</details>
+
+<details><summary><b>1.4</b> Is the goal to eliminate <i>all</i> risks?</summary>
+<b>False</b> — <i>Why:</i> you reduce likelihood and severity to acceptable levels</details>
+
+<details><summary><b>1.5</b> All requirements first, then all design, then code?</summary>
+<b>False</b> — <i>Why:</i> that's waterfall: risky, because feedback changes requirements</details>
+
+<details><summary><b>1.6</b> Is adding security tools to CI enough?</summary>
+<b>False</b> — <i>Why:</i> they're needed, but don't fix bad design and miss vulnerabilities</details>
+
+<details><summary><b>1.7</b> Do you need only protection, or only response?</summary>
+<b>You need protection, detection and response</b> — <i>Why:</i> unexpected mistakes always happen; without protection you get overwhelmed</details>
+
+<details><summary><b>1.8</b> Which statement is true?</summary>
+<b>Avoiding common vulnerabilities isn't enough, but helps a lot</b> — <i>Why:</i> not every vulnerability has a CVE; CVEs are assigned by CNAs, not only MITRE</details>
 
 ---
 
@@ -314,6 +327,45 @@ Specific, informed, given by a clear affirmative action (no pre-ticked checkboxe
 
 <details><summary>What does defense-in-breadth mean?</summary>
 Considering security in every process: requirements, design, component selection, code, verification, deployment.</details>
+
+<details><summary>Scenario: a user signs in with a password and then enters a code from a hardware token. Which factors are used, and is it MFA?</summary>
+Something you <b>know</b> (password) + something you <b>have</b> (token). They're different factor types, so it's MFA.</details>
+
+<details><summary>Which security goal does each attack violate? (a) an attacker reads payslips · (b) changes an order's price · (c) floods the server with requests · (d) a user denies making a transfer and there's no way to prove it.</summary>
+(a) <b>Confidentiality</b> · (b) <b>Integrity</b> · (c) <b>Availability</b> · (d) <b>Non-repudiation</b>.</details>
+
+<details><summary>DAC, MAC or RBAC? (a) whoever creates a file decides who can read it · (b) documents carry "Secret" labels and users have a clearance level · (c) anyone with the "accountant" role can approve invoices.</summary>
+(a) <b>DAC</b> · (b) <b>MAC</b> · (c) <b>RBAC</b>.</details>
+
+<details><summary>What is an abuse case (misuse case) and what is it for?</summary>
+The opposite of a use case: it describes how someone might use the system to <b>cause harm</b> and how the system must respond. It helps you think like an attacker while writing requirements.</details>
+
+<details><summary>What's the difference between "trusted" and "trustworthy"?</summary>
+<b>Trusted</b> = someone <i>believes</i> the entity meets expectations (even without reason). <b>Trustworthy</b> = there's <b>sufficient evidence</b> that it does.</details>
+
+<details><summary>A US-based company processes data of tourists who are in Italy. Does the GDPR apply? What's the maximum fine?</summary>
+Yes: the GDPR protects people <b>located in the EU</b>, wherever the processing happens and whatever their citizenship. Fines up to <b>€20 million</b> or <b>4% of worldwide annual turnover</b>, whichever is higher.</details>
+
+<details><summary>You need one dataset for testing and one for analytics. Anonymization or pseudonymization, and why?</summary>
+Testing: <b>anonymization</b> (irreversible, the data is often no longer personal). Analytics: <b>pseudonymization</b> (reversible with the key: you can correlate the same user's actions without knowing who they are).</details>
+
+<details><summary>Risk handling: classify each choice. (a) you use an external login service instead of writing one · (b) you write in a memory-safe language · (c) you train the team on common mistakes · (d) you document a low risk and keep an eye on it.</summary>
+(a) <b>Transfer</b> · (b) <b>Avoidance</b> (that bug class doesn't exist) · (c) <b>Control</b> · (d) <b>Acceptance (& monitoring)</b>.</details>
+
+<details><summary>What are the 5 functions of the NIST Cybersecurity Framework, and how does the course reduce them?</summary>
+Identify, Protect, Detect, Respond, Recover. The course reduces them to <b>Protect</b> (including Identify), <b>Detect</b>, <b>Respond</b> (including Recover).</details>
+
+<details><summary>What's the difference between Continuous Delivery and Continuous Deployment?</summary>
+<b>Continuous Delivery</b>: the software is always production-ready, but releasing may need approval. <b>Continuous Deployment</b>: deployment to production is automatic.</details>
+
+<details><summary>What is timed coordinated disclosure?</summary>
+The finder reports the vulnerability <b>privately</b> to the supplier, who gets an <b>embargo</b> (usually 14–90 days) to fix it. Then it's made public, even if it hasn't been fixed.</details>
+
+<details><summary>Who assigns CVEs, and is the number a yearly counter?</summary>
+<b>CNAs</b> (CVE Numbering Authorities); MITRE is the CNA of last resort. Each CNA has a block of numbers, so the number is <b>not</b> a yearly counter.</details>
+
+<details><summary>What are a backdoor and a logic bomb?</summary>
+<b>Intentional</b> vulnerabilities. Backdoor: a hidden unauthorized access path. Logic bomb: malicious code that triggers when certain conditions are met.</details>
 
 ## Links
 - Design principles (least privilege, complete mediation…) → [04](04-secure-design-principles.md)

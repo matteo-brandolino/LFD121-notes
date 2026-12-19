@@ -260,23 +260,44 @@ cur.execute(f"insert into {table_name}(d, ts) values (?, ?)", (today, now))
 ---
 
 ## Course quizzes (from the text)
-| # | Question | Answer | Why |
-|---|---|---|---|
-| 3.1 | Is choosing secure software to reuse enough? | **False** | you must also **use** it securely |
-| – | Signs of SQL injection? | **True:** concatenation · **True:** attacker data · **True:** execution | – |
-| 3.2 | Do parameterized queries only work if you use placeholders for **every** attacker-controllable value? | **True** | – |
-| – | Advantage of application-side parameterization? | **It's easier to implement** | the other options are DBMS-side advantages |
-| – | Does a good ORM use parameterized queries or equivalent? | **True** | – |
-| 3.3 | Avoid the shell when you just want to run a program? | **True** | more efficient and fewer metacharacters to handle |
-| 3.4 | True statements about files | **True:** names can contain control characters · **True:** a leading `-` is a risk (use `./`) · **True:** path traversal → allowlist · **False:** "Unix filenames are characters" (they're **bytes**) | – |
-| 3.5 | Should a program use the same API as humans? | **False** | human interfaces change and "guess" |
-| 3.6 | True statements about errors | **True:** return codes are easily forgotten · **True:** at the top level: log, then decide whether to stop · **False:** catch all exceptions everywhere | – |
-| 3.7 | True statements about logging | **True:** more details in logs, but no passwords and keys (or encrypted/hashed) · **True:** defend against log forging · **False:** show the log to the user · **False:** "logging isn't needed if the system isn't vulnerable" | – |
-| 3.8 | True statements about debug and asserts | **True:** debug code easy to remove or turned into logging · **True:** asserts help verification (fuzzing) · **False:** asserts to validate input | – |
-| 3.9 | What helps against DoS? | **True:** all: less time per request, CDN, not leaking resources, fast restart | – |
 
-## Knowledge Check (platform)
-<!-- LF quiz questions, correct answer and why -->
+Try to answer before opening the solution.
+
+<details><summary><b>3.1</b> Is choosing secure software to reuse enough?</summary>
+<b>False</b> — <i>Why:</i> you must also <b>use</b> it securely</details>
+
+<details><summary>Signs of SQL injection?</summary>
+<b>True:</b> concatenation · <b>True:</b> attacker data · <b>True:</b> execution</details>
+
+<details><summary><b>3.2</b> Do parameterized queries only work if you use placeholders for <b>every</b> attacker-controllable value?</summary>
+<b>True</b></details>
+
+<details><summary>Advantage of application-side parameterization?</summary>
+<b>It's easier to implement</b> — <i>Why:</i> the other options are DBMS-side advantages</details>
+
+<details><summary>Does a good ORM use parameterized queries or equivalent?</summary>
+<b>True</b></details>
+
+<details><summary><b>3.3</b> Avoid the shell when you just want to run a program?</summary>
+<b>True</b> — <i>Why:</i> more efficient and fewer metacharacters to handle</details>
+
+<details><summary><b>3.4</b> True statements about files — (a) names can contain control characters · (b) a leading <code>-</code> is a risk (use <code>./</code>) · (c) path traversal → allowlist · (d) "Unix filenames are characters" (they're <b>bytes</b>)</summary>
+<b>(a) True, (b) True, (c) True, (d) False</b></details>
+
+<details><summary><b>3.5</b> Should a program use the same API as humans?</summary>
+<b>False</b> — <i>Why:</i> human interfaces change and "guess"</details>
+
+<details><summary><b>3.6</b> True statements about errors — (a) return codes are easily forgotten · (b) at the top level: log, then decide whether to stop · (c) catch all exceptions everywhere</summary>
+<b>(a) True, (b) True, (c) False</b></details>
+
+<details><summary><b>3.7</b> True statements about logging — (a) more details in logs, but no passwords and keys (or encrypted/hashed) · (b) defend against log forging · (c) show the log to the user · (d) "logging isn't needed if the system isn't vulnerable"</summary>
+<b>(a) True, (b) True, (c) False, (d) False</b></details>
+
+<details><summary><b>3.8</b> True statements about debug and asserts — (a) debug code easy to remove or turned into logging · (b) asserts help verification (fuzzing) · (c) asserts to validate input</summary>
+<b>(a) True, (b) True, (c) False</b></details>
+
+<details><summary><b>3.9</b> What helps against DoS?</summary>
+<b>True:</b> all: less time per request, CDN, not leaking resources, fast restart</details>
 
 ---
 
@@ -311,6 +332,30 @@ The attacker inserts data (e.g. newlines) that creates fake or misleading log en
 
 <details><summary>What does Apple's "goto fail" bug teach?</summary>
 A mistake in error handling (a duplicated goto, hidden by indentation) skipped TLS signature verification. Error-handling code must be tested, and an automated test would have caught it.</details>
+
+<details><summary>Which signs show a function is hard to use securely?</summary>
+It executes what you pass it (<code>eval</code>, <code>exec</code>, <code>system</code>), takes strings built by concatenating untrusted data, accepts input described by a grammar (a language), or is an interface designed for humans.</details>
+
+<details><summary>Code: <code>cursor.execute(f"SELECT * FROM users WHERE name = '{name}'")</code>. What's wrong and how do you fix it?</summary>
+<b>SQL injection</b>: the f-string concatenates untrusted data into the query. Use a parameterized query: <code>cursor.execute("SELECT * FROM users WHERE name = %s", (name,))</code>.</details>
+
+<details><summary>Code: <code>os.system("convert " + filename + " out.png")</code>. What's the vulnerability and how do you avoid it?</summary>
+<b>OS command injection</b> (CWE-78): a name like <code>x; rm -rf ~</code> runs commands. Don't go through the shell: <code>subprocess.run(["convert", "--", filename, "out.png"])</code>. Also watch for names starting with <code>-</code>.</details>
+
+<details><summary>A service returns <code>/data/files/</code> + a user-supplied name. What attack is possible and how do you prevent it?</summary>
+<b>Path traversal</b> (CWE-22): <code>../../etc/passwd</code> escapes the directory. Use a character allowlist without <code>.</code>, <code>/</code>, <code>~</code>, <code>\</code>, or normalize the absolute path and check it stays under <code>/data/files/</code>.</details>
+
+<details><summary>Why should a shell script use <code>./*.pdf</code> instead of <code>*.pdf</code>?</summary>
+Because a file named e.g. <code>-rf</code> would be interpreted as an option by the command. With the <code>./</code> prefix, every name starts with <code>./</code> and can't look like an option.</details>
+
+<details><summary>What is a link-following attack, and what are the defenses?</summary>
+The attacker creates a symlink that makes the program act on a different file than intended (CWE-59, VestaCP case). Defenses: <code>O_NOFOLLOW</code>, sticky bit on shared directories, Linux <code>protected_symlinks</code>, not assuming files in a directory belong to the directory's owner.</details>
+
+<details><summary>How should exceptions be handled?</summary>
+Catch only the exceptions you know how to handle, not everything generically. At the top level, catch the rest, log it and show the user a generic message.</details>
+
+<details><summary>What is EL injection and how do you detect it in tests?</summary>
+Untrusted data ending up in an Expression Language expression (e.g. Java EL) that gets evaluated twice, executing code. Test: submit <code>${99999+1}</code> and see if <code>100000</code> appears in the output.</details>
 
 ## Links
 - Separating data and control, TOCTOU, temporary files → [04](04-secure-design-principles.md)

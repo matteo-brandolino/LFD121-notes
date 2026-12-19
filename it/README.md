@@ -31,24 +31,30 @@ English version: [../en/README.md](../en/README.md) · [Home](../README.md)
 - **Parte 3 – Verifica e argomenti specialistici**: capitoli 12–15
 
 ## Come sono organizzati i capitoli
-Ogni capitolo segue lo stesso schema, pensato per ripassare anche a distanza di mesi:
+Ogni capitolo segue lo stesso schema. Il testo serve da **manuale** da consultare; lo studio vero si fa con le **domande**.
 
 | Sezione | A cosa serve |
 |---|---|
 | **Obiettivi** | cosa bisogna saper fare alla fine |
-| **In breve** | il capitolo in 30 secondi: **da leggere per primo** quando si ripassa |
-| Sezioni numerate | il contenuto, con tabelle, avvertenze, punti chiave, riferimenti OWASP e CWE, casi reali |
-| **Quiz del corso** | le domande presenti nel testo del corso, con risposte e motivazioni |
-| **Knowledge Check** | spazio per annotare le domande del quiz sulla piattaforma LF |
-| **Da ricordare** | la lista essenziale da memorizzare |
-| **Domande di ripasso** | domande con la risposta nascosta (cliccare per aprirla): ripasso attivo |
+| **In breve** | il capitolo in 30 secondi |
+| Sezioni numerate | il contenuto completo, con tabelle, riferimenti OWASP e CWE e casi reali |
+| **Quiz del corso** | le domande presenti nel testo del corso; la risposta si apre con un clic |
+| **Da ricordare** | la lista essenziale |
+| **Domande di ripasso** | 14–20 domande per capitolo, molte su scenari e codice; la risposta si apre con un clic |
 | **Collegamenti** | legami con gli altri capitoli |
 
-## Metodo di ripasso suggerito
-1. **Subito dopo la lezione**: leggi il capitolo intero e completa il Knowledge Check.
-2. **Dopo 1–3 giorni**: leggi solo In breve + Da ricordare, poi rispondi alle domande **prima** di aprirle.
-3. **Dopo 1–2 settimane, poi dopo 1–2 mesi**: solo le domande; rileggi le sezioni dove hai sbagliato.
-4. **Prima dell'esame**: il [ripasso generale nel cap. 16](16-course-completion.md) + tutte le tabelle Quiz del corso.
+## Metodo di studio
+1. **Subito dopo la lezione**: leggi il capitolo, poi rispondi a quiz e domande **prima** di aprire le risposte.
+2. **Nei giorni e mesi successivi**: ripassa con **Anki** (vedi sotto), che ripropone ogni domanda quando stai per dimenticarla. Quando sbagli, rileggi la sezione del capitolo.
+3. **Prima dell'esame**: il [ripasso generale nel cap. 16](16-course-completion.md) e tutte le schede Anki in scadenza.
+
+## Ripasso con Anki
+Tutte le domande (quiz del corso e domande di ripasso, circa 260) sono esportate in [`../anki/lfd121-it.txt`](../anki/lfd121-it.txt).
+1. Installa [Anki](https://apps.ankiweb.net/).
+2. **File → Importa** e scegli `anki/lfd121-it.txt`: crea il mazzo "LFD121 (IT)" con un tag per capitolo (es. `lfd121::ch07`).
+3. Studia qualche scheda al giorno: Anki decide gli intervalli.
+
+Se modifichi le domande negli appunti, rigenera il file con `python3 scripts/anki_export.py` e reimportalo con l'opzione "Note esistenti: Aggiorna", così non perdi i progressi.
 
 ## Fonte e licenza
 Il contenuto è un riassunto e una traduzione in italiano del materiale ufficiale del corso

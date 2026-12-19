@@ -180,13 +180,14 @@ Mitigazioni: **M1** limite ai tentativi falliti (blocco o rallentamento) · **M2
 ---
 
 ## Quiz del corso (dal testo)
-| # | Domanda | Risposta | Perché |
-|---|---|---|---|
-| 2.1 | Affermazioni vere | **Vero:** threat modeling = esaminare requisiti e design per capire come l'attaccante potrebbe violare il sistema e prevenirlo · **Vero:** molti sviluppatori trovano più facile partire dal design · **Falso:** "fai **sempre** threat modeling" | non vale la pena per piccoli componenti senza rilevanza per la sicurezza |
-| 2.2 | Affermazioni vere su STRIDE | **Vero:** usa una rappresentazione semplificata del design (di solito un DFD) · **Vero:** elementi simili si accorpano se non attraversano una trust boundary · **Falso:** "serve solo a cercare information disclosure e tampering" | quelle sono solo la I e la T; ci sono anche S, R, D, E |
 
-## Knowledge Check (piattaforma)
-<!-- domande del quiz LF, risposta corretta e perché -->
+Prova a rispondere prima di aprire la soluzione.
+
+<details><summary><b>2.1</b> Affermazioni vere — (a) threat modeling = esaminare requisiti e design per capire come l'attaccante potrebbe violare il sistema e prevenirlo · (b) molti sviluppatori trovano più facile partire dal design · (c) "fai <b>sempre</b> threat modeling"</summary>
+<b>(a) Vero, (b) Vero, (c) Falso</b> — <i>Perché:</i> non vale la pena per piccoli componenti senza rilevanza per la sicurezza</details>
+
+<details><summary><b>2.2</b> Affermazioni vere su STRIDE — (a) usa una rappresentazione semplificata del design (di solito un DFD) · (b) elementi simili si accorpano se non attraversano una trust boundary · (c) "serve solo a cercare information disclosure e tampering"</summary>
+<b>(a) Vero, (b) Vero, (c) Falso</b> — <i>Perché:</i> quelle sono solo la I e la T; ci sono anche S, R, D, E</details>
 
 ---
 
@@ -216,6 +217,33 @@ Perché scomporre un problema è già il loro mestiere, mentre conoscere a fondo
 
 <details><summary>Quando il threat modeling non vale la pena?</summary>
 Quando non c'è un rischio di sicurezza significativo, o per piccoli componenti in un sistema non orientato alla sicurezza (es. una piccola libreria di manipolazione del testo).</details>
+
+<details><summary>Quali sono i 5 passi del threat modeling secondo Microsoft?</summary>
+1. definire i requisiti di sicurezza · 2. creare il diagramma dell'applicazione (DFD) · 3. identificare le minacce · 4. mitigarle · 5. validare che siano mitigate.</details>
+
+<details><summary>Abbina ogni lettera di STRIDE alla proprietà che viola.</summary>
+<b>S</b>poofing → autenticazione · <b>T</b>ampering → integrità · <b>R</b>epudiation → non-repudiation · <b>I</b>nformation disclosure → confidenzialità · <b>D</b>enial of service → disponibilità · <b>E</b>levation of privilege → autorizzazione.</details>
+
+<details><summary>Quali minacce STRIDE si applicano a un data flow? E a un interactor esterno?</summary>
+Data flow: <b>T, I, D</b>. Interactor esterno: <b>S, R</b>. (Processo: tutte e sei. Data store: T, I, D, e R se contiene log di audit.)</details>
+
+<details><summary>Quali sono le tre regole pratiche per disegnare un DFD?</summary>
+Nessun dato dal nulla (ogni data store ha almeno un ingresso e un'uscita); niente psicocinesi (solo i processi leggono e scrivono i data store); semplifica, accorpando gli elementi simili dentro la stessa trust boundary.</details>
+
+<details><summary>Classifica con STRIDE: un utente normale modifica l'URL in <code>/admin/users</code> e vede il pannello di amministrazione.</summary>
+<b>Elevation of privilege</b>: resta se stesso ma ottiene capacità che non dovrebbe avere. (Se fingesse di essere un altro utente sarebbe spoofing.)</details>
+
+<details><summary>Classifica con STRIDE: il backup del database è in chiaro su una cartella di rete leggibile da tutti i dipendenti.</summary>
+<b>Information disclosure</b>: dati letti da chi non dovrebbe.</details>
+
+<details><summary>Che differenza c'è tra PASTA, Trike e OCTAVE?</summary>
+<b>PASTA</b>: 7 fasi, centrato su attaccante e rischio, coinvolge il business. <b>Trike</b>: una matrice attori × asset con permessi CRUD, da cui derivano le minacce. <b>OCTAVE</b>: valutazione strategica dei rischi <b>organizzativi</b>, non tecnologici.</details>
+
+<details><summary>Perché nel threat modeling conviene considerare il "sistema di sistemi"?</summary>
+Perché molte minacce sfruttano i punti di contatto tra sistemi diversi e le loro assunzioni in conflitto. Allargare l'ambito richiede però più informazioni e più tempo, quindi va scelto con criterio.</details>
+
+<details><summary>Quali strumenti esistono per il threat modeling?</summary>
+Bastano un programma di disegno o un foglio di calcolo. Strumenti dedicati: <b>Microsoft Threat Modeling Tool</b> e <b>OWASP Threat Dragon</b>.</details>
 
 ## Collegamenti
 - CIA, non-repudiation, abuse case → [03](03-security-basics.md)

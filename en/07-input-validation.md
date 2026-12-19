@@ -352,21 +352,38 @@ Availability is treated as **risk management**: reduce the likelihood of DoS by 
 ---
 
 ## Course quizzes (from the text)
-| # | Question | Answer | Why |
-|---|---|---|---|
-| 1.1 | How do you validate untrusted inputs? | **A narrow pattern of what's allowed, rejecting the rest** | a denylist never ends: there's always another attack |
-| 1.2 | Good practices for validating a number? | **True:** all: minimum, maximum, unsigned if negatives aren't allowed, integer if an integer is needed | – |
-| 1.3 | Is a Unicode character 16 bits? | **False** | 21 bits are used |
-| 1.4 | Regex (ERE, POSIX locale) for "1 or more lowercase Latin letters"? | **`^[a-z]+$`** | anchors are needed and `+` means "1 or more" |
-| 1.5 | Practical ReDoS mitigations? | **True:** DFA engine · **True:** no nested repetition · **True:** length limit | – |
-| 1.6 | Can deserialization execute attacker code? | **True** | – |
-| 1.7 | For XML and JSON: secure libraries, reject what's syntactically invalid, check the schema? | **True** | – |
-| 1.8 | Is it important that people can directly verify authentication can't be bypassed? | **True** | – |
-| 1.9 | Untrusted environment variables: extract, erase all, reset safe values? | **True** | – |
-| 1.10 | Ship with a known password and document how to change it? | **False** | it would be online immediately; better to require creating the password on first start |
 
-## Knowledge Check (platform)
-<!-- LF quiz questions, correct answer and why -->
+Try to answer before opening the solution.
+
+<details><summary><b>1.1</b> How do you validate untrusted inputs?</summary>
+<b>A narrow pattern of what's allowed, rejecting the rest</b> — <i>Why:</i> a denylist never ends: there's always another attack</details>
+
+<details><summary><b>1.2</b> Good practices for validating a number?</summary>
+<b>True:</b> all: minimum, maximum, unsigned if negatives aren't allowed, integer if an integer is needed</details>
+
+<details><summary><b>1.3</b> Is a Unicode character 16 bits?</summary>
+<b>False</b> — <i>Why:</i> 21 bits are used</details>
+
+<details><summary><b>1.4</b> Regex (ERE, POSIX locale) for "1 or more lowercase Latin letters"?</summary>
+<b><code>^[a-z]+$</code></b> — <i>Why:</i> anchors are needed and <code>+</code> means "1 or more"</details>
+
+<details><summary><b>1.5</b> Practical ReDoS mitigations? — (a) DFA engine · (b) no nested repetition · (c) length limit</summary>
+<b>(a) True, (b) True, (c) True</b></details>
+
+<details><summary><b>1.6</b> Can deserialization execute attacker code?</summary>
+<b>True</b></details>
+
+<details><summary><b>1.7</b> For XML and JSON: secure libraries, reject what's syntactically invalid, check the schema?</summary>
+<b>True</b></details>
+
+<details><summary><b>1.8</b> Is it important that people can directly verify authentication can't be bypassed?</summary>
+<b>True</b></details>
+
+<details><summary><b>1.9</b> Untrusted environment variables: extract, erase all, reset safe values?</summary>
+<b>True</b></details>
+
+<details><summary><b>1.10</b> Ship with a known password and document how to change it?</summary>
+<b>False</b> — <i>Why:</i> it would be online immediately; better to require creating the password on first start</details>
 
 ---
 
@@ -406,6 +423,36 @@ At startup it extracts only the necessary ones, validates their values, erases t
 
 <details><summary>What is "leverage" in a DoS?</summary>
 The ratio between the resources the attacker spends and those the server consumes. The higher it is, the more dangerous the input, and the more it should be eliminated or mitigated (authentication, paging, rate limiting).</details>
+
+<details><summary>Which two checks do you <b>always</b> make on text input, before any specific rules?</summary>
+<b>Valid encoding</b> (usually UTF-8: many vulnerabilities come from invalid bytes) and <b>minimum and maximum length</b>.</details>
+
+<details><summary>In Python, why isn't <code>re.match(r'^[a-z]+$', s)</code> enough to validate the whole string, and what do you use instead?</summary>
+In Python <code>$</code> also matches before a trailing newline, so <code>"abc\n"</code> passes. Use <code>\Z</code> as the end anchor (<code>^[a-z]+\Z</code>) or <code>re.fullmatch</code>.</details>
+
+<details><summary>When is ReDoS a real vulnerability?</summary>
+Only when a vulnerable regex runs <b>on a trusted system</b> against <b>untrusted input</b>. Even then the worst impact is a DoS, not a loss of confidentiality or integrity.</details>
+
+<details><summary>An app stores user state in a cookie using Python <code>pickle</code>. What's the risk and what are the fixes?</summary>
+Deserializing untrusted data with <code>pickle</code> can <b>execute attacker code</b> (CWE-502). Best not to deserialize untrusted data at all; otherwise use primitive-only formats (e.g. JSON) plus validation, or verify a <b>signature, MAC or authenticated encryption before</b> deserializing.</details>
+
+<details><summary>You export user-entered data to a CSV opened in Excel. Which attack must you consider?</summary>
+<b>Formula injection</b>: cells starting with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> are executed as formulas (e.g. <code>=IMPORTXML(...)</code> sends data out). Validate or neutralize those cells.</details>
+
+<details><summary>How do you validate a file upload?</summary>
+An allowlist of allowed types, checked by <b>MIME type and content</b>, not just the extension; an extension allowlist; alphanumeric-only filenames, without <code>/</code> or <code>\</code>. CWE-434.</details>
+
+<details><summary>Why does WebAuthn (and passkeys) resist phishing?</summary>
+The signature is bound to the site's <b>origin</b> and to a unique <b>challenge</b> per request: a fake site can't get a valid signature for the real one. Also the server only stores public keys, so a data breach does less damage.</details>
+
+<details><summary>In OAuth, what is PKCE for?</summary>
+It stops an intercepted authorization code from being exchanged by someone else: whoever exchanges the code must present the <b>verifier</b> matching the <b>challenge</b> sent at the start. Today it's best practice, especially for public clients.</details>
+
+<details><summary>Code: <code>PATH = os.environ.get('PATH', '') + ':/opt/tool/bin'</code>. What's the bug if <code>PATH</code> is empty?</summary>
+It becomes <code>:/opt/tool/bin</code>: the empty leading entry means the <b>current directory</b>, searched first. An attacker can put a malicious executable there. Only add the separator when the variable isn't empty.</details>
+
+<details><summary>What's the difference between a "hardening guide" and a "loosening guide"?</summary>
+Hardening guide (outdated practice): the product is insecure by default and the guide explains how to secure it. Loosening guide: the product is <b>secure by default</b> and the guide explains how to relax protections and what risks that brings.</details>
 
 ## Links
 - Complete mediation and trust boundaries → [04](04-secure-design-principles.md)

@@ -260,23 +260,44 @@ cur.execute(f"insert into {table_name}(d, ts) values (?, ?)", (today, now))
 ---
 
 ## Quiz del corso (dal testo)
-| # | Domanda | Risposta | Perché |
-|---|---|---|---|
-| 3.1 | Basta scegliere software sicuro da riusare? | **Falso** | bisogna anche **usarlo** in modo sicuro |
-| – | Segnali di SQL injection? | **Vero:** concatenazione · **Vero:** dati dell'attaccante · **Vero:** esecuzione | – |
-| 3.2 | Le query parametrizzate funzionano solo se si usano segnaposto per **ogni** dato controllabile dall'attaccante? | **Vero** | – |
-| – | Vantaggio della parametrizzazione lato applicazione? | **È più facile da implementare** | le altre opzioni sono vantaggi del lato DBMS |
-| – | Un buon ORM usa query parametrizzate o equivalenti? | **Vero** | – |
-| 3.3 | Evitare la shell quando vuoi solo eseguire un programma? | **Vero** | più efficiente e meno metacaratteri da gestire |
-| 3.4 | Affermazioni vere sui file | **Vero:** i nomi possono contenere caratteri di controllo · **Vero:** il `-` iniziale è un rischio (usa `./`) · **Vero:** path traversal → allowlist · **Falso:** "i nomi di file Unix sono caratteri" (sono **byte**) | – |
-| 3.5 | Da un programma usare la stessa API degli esseri umani? | **Falso** | le interfacce per esseri umani cambiano e "indovinano" |
-| 3.6 | Affermazioni vere sugli errori | **Vero:** i return code si dimenticano facilmente · **Vero:** al top level: log e poi decidi se fermarti · **Falso:** catturare tutte le eccezioni ovunque | – |
-| 3.7 | Affermazioni vere sul logging | **Vero:** più dettagli nei log, ma niente password e chiavi (o cifrate/hashate) · **Vero:** difendersi dal log forging · **Falso:** mostrare il log all'utente · **Falso:** "il log non serve se il sistema non è vulnerabile" | – |
-| 3.8 | Affermazioni vere su debug e assert | **Vero:** debug facile da rimuovere o trasformato in log · **Vero:** gli assert aiutano la verifica (fuzzing) · **Falso:** assert per validare l'input | – |
-| 3.9 | Cosa aiuta contro i DoS? | **Vero:** tutto: meno tempo per richiesta, CDN, non perdere risorse, riavvio rapido | – |
 
-## Knowledge Check (piattaforma)
-<!-- domande del quiz LF, risposta corretta e perché -->
+Prova a rispondere prima di aprire la soluzione.
+
+<details><summary><b>3.1</b> Basta scegliere software sicuro da riusare?</summary>
+<b>Falso</b> — <i>Perché:</i> bisogna anche <b>usarlo</b> in modo sicuro</details>
+
+<details><summary>Segnali di SQL injection?</summary>
+<b>Vero:</b> concatenazione · <b>Vero:</b> dati dell'attaccante · <b>Vero:</b> esecuzione</details>
+
+<details><summary><b>3.2</b> Le query parametrizzate funzionano solo se si usano segnaposto per <b>ogni</b> dato controllabile dall'attaccante?</summary>
+<b>Vero</b></details>
+
+<details><summary>Vantaggio della parametrizzazione lato applicazione?</summary>
+<b>È più facile da implementare</b> — <i>Perché:</i> le altre opzioni sono vantaggi del lato DBMS</details>
+
+<details><summary>Un buon ORM usa query parametrizzate o equivalenti?</summary>
+<b>Vero</b></details>
+
+<details><summary><b>3.3</b> Evitare la shell quando vuoi solo eseguire un programma?</summary>
+<b>Vero</b> — <i>Perché:</i> più efficiente e meno metacaratteri da gestire</details>
+
+<details><summary><b>3.4</b> Affermazioni vere sui file — (a) i nomi possono contenere caratteri di controllo · (b) il <code>-</code> iniziale è un rischio (usa <code>./</code>) · (c) path traversal → allowlist · (d) "i nomi di file Unix sono caratteri" (sono <b>byte</b>)</summary>
+<b>(a) Vero, (b) Vero, (c) Vero, (d) Falso</b></details>
+
+<details><summary><b>3.5</b> Da un programma usare la stessa API degli esseri umani?</summary>
+<b>Falso</b> — <i>Perché:</i> le interfacce per esseri umani cambiano e "indovinano"</details>
+
+<details><summary><b>3.6</b> Affermazioni vere sugli errori — (a) i return code si dimenticano facilmente · (b) al top level: log e poi decidi se fermarti · (c) catturare tutte le eccezioni ovunque</summary>
+<b>(a) Vero, (b) Vero, (c) Falso</b></details>
+
+<details><summary><b>3.7</b> Affermazioni vere sul logging — (a) più dettagli nei log, ma niente password e chiavi (o cifrate/hashate) · (b) difendersi dal log forging · (c) mostrare il log all'utente · (d) "il log non serve se il sistema non è vulnerabile"</summary>
+<b>(a) Vero, (b) Vero, (c) Falso, (d) Falso</b></details>
+
+<details><summary><b>3.8</b> Affermazioni vere su debug e assert — (a) debug facile da rimuovere o trasformato in log · (b) gli assert aiutano la verifica (fuzzing) · (c) assert per validare l'input</summary>
+<b>(a) Vero, (b) Vero, (c) Falso</b></details>
+
+<details><summary><b>3.9</b> Cosa aiuta contro i DoS?</summary>
+<b>Vero:</b> tutto: meno tempo per richiesta, CDN, non perdere risorse, riavvio rapido</details>
 
 ---
 
@@ -311,6 +332,30 @@ L'attaccante inserisce dati (es. newline) che creano voci di log false o fuorvia
 
 <details><summary>Cosa insegna il bug "goto fail" di Apple?</summary>
 Un errore nella gestione degli errori (un goto duplicato, nascosto dall'indentazione) ha saltato la verifica delle firme TLS. Il codice di gestione degli errori va testato, e un test automatico l'avrebbe scoperto.</details>
+
+<details><summary>Quali segnali indicano che una funzione è difficile da usare in modo sicuro?</summary>
+Esegue ciò che le passi (<code>eval</code>, <code>exec</code>, <code>system</code>), riceve stringhe costruite concatenando dati non fidati, accetta input descritto da una grammatica (un linguaggio), oppure è un'interfaccia pensata per gli esseri umani.</details>
+
+<details><summary>Codice: <code>cursor.execute(f"SELECT * FROM users WHERE name = '{name}'")</code>. Cosa c'è che non va e come lo correggi?</summary>
+<b>SQL injection</b>: l'f-string concatena dati non fidati nella query. Usa una query parametrizzata: <code>cursor.execute("SELECT * FROM users WHERE name = %s", (name,))</code>.</details>
+
+<details><summary>Codice: <code>os.system("convert " + filename + " out.png")</code>. Che vulnerabilità c'è e come la eviti?</summary>
+<b>OS command injection</b> (CWE-78): un nome come <code>x; rm -rf ~</code> esegue comandi. Non passare dalla shell: <code>subprocess.run(["convert", "--", filename, "out.png"])</code>. Attenzione anche ai nomi che iniziano con <code>-</code>.</details>
+
+<details><summary>Un servizio restituisce <code>/data/files/</code> + il nome fornito dall'utente. Che attacco è possibile e come lo previeni?</summary>
+<b>Path traversal</b> (CWE-22): <code>../../etc/passwd</code> esce dalla directory. Usa un'allowlist di caratteri senza <code>.</code>, <code>/</code>, <code>~</code>, <code>\</code>, oppure normalizza il percorso assoluto e verifica che resti sotto <code>/data/files/</code>.</details>
+
+<details><summary>Perché in uno script shell conviene scrivere <code>./*.pdf</code> invece di <code>*.pdf</code>?</summary>
+Perché un file chiamato ad esempio <code>-rf</code> verrebbe interpretato come opzione dal comando. Con <code>./</code> davanti, ogni nome inizia con <code>./</code> e non può sembrare un'opzione.</details>
+
+<details><summary>Cos'è un attacco di link following e quali sono le difese?</summary>
+L'attaccante crea un symlink che fa agire il programma su un file diverso da quello previsto (CWE-59, caso VestaCP). Difese: <code>O_NOFOLLOW</code>, sticky bit sulle directory condivise, <code>protected_symlinks</code> su Linux, non presumere che i file in una directory appartengano al proprietario della directory.</details>
+
+<details><summary>Come si gestiscono bene le eccezioni?</summary>
+Cattura solo le eccezioni che sai gestire, non tutte in modo generico. Al livello più alto cattura il resto, registralo nel log e mostra all'utente un messaggio generico.</details>
+
+<details><summary>Cos'è l'EL injection e come la si scopre nei test?</summary>
+Dati non fidati che finiscono in un'espressione di un Expression Language (es. Java EL) e vengono valutati due volte, eseguendo codice. Test: inserire <code>${99999+1}</code> e vedere se nell'output compare <code>100000</code>.</details>
 
 ## Collegamenti
 - Separare dati e controllo, TOCTOU, file temporanei → [04](04-secure-design-principles.md)

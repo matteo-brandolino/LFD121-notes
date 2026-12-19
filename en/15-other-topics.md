@@ -415,17 +415,26 @@ As you develop:
 ---
 
 ## Course quizzes (from the text)
-| # | Question | Answer | Why |
-|---|---|---|---|
-| 4.1 | What does **TLP:RED** mean? | **Not for disclosure, participants only** | AMBER = participants' organizations; GREEN = community; WHITE = no limit |
-| 4.2 | True statements about assurance cases | **True:** a claim describes an important property you want to be true · **True:** the claim is broken down repeatedly until each part is shown true · **True:** you stop when stakeholders agree it's enough | – |
-| 4.3 | True statements about deployment and operations | **True:** no direct DB access unless necessary *and* verified · **True:** centralized, protected logs · **False:** "fix quickly and move on" | you need **root cause analysis** |
-| 4.4 | True statements about formal methods | **True:** "∀X foo" is true if foo is true for every X · **False:** "they eliminate assumptions" · **True:** a SAT solver looks for boolean values that make all expressions true · **True:** a model checker tries to exhaustively prove the model | – |
-| 4.5 | True statements about the OWASP Top 10 2021 | **True:** Injection · **True:** Security Misconfiguration · **False:** Buffer overflow | buffer overflow is rare in web apps (memory-safe languages) |
-| 4.6 | True statements about the CWE Top 25 2021 | **True:** based on real data + severity · **True:** mixes all kinds of software · **False:** "entries don't overlap" | e.g. CWE-119 ⊃ 125, 787 |
 
-## Knowledge Check (platform)
-<!-- LF quiz questions, correct answer and why -->
+Try to answer before opening the solution.
+
+<details><summary><b>4.1</b> What does <b>TLP:RED</b> mean?</summary>
+<b>Not for disclosure, participants only</b> — <i>Why:</i> AMBER = participants' organizations; GREEN = community; WHITE = no limit</details>
+
+<details><summary><b>4.2</b> True statements about assurance cases — (a) a claim describes an important property you want to be true · (b) the claim is broken down repeatedly until each part is shown true · (c) you stop when stakeholders agree it's enough</summary>
+<b>(a) True, (b) True, (c) True</b></details>
+
+<details><summary><b>4.3</b> True statements about deployment and operations — (a) no direct DB access unless necessary <i>and</i> verified · (b) centralized, protected logs · (c) "fix quickly and move on"</summary>
+<b>(a) True, (b) True, (c) False</b> — <i>Why:</i> you need <b>root cause analysis</b></details>
+
+<details><summary><b>4.4</b> True statements about formal methods — (a) "∀X foo" is true if foo is true for every X · (b) "they eliminate assumptions" · (c) a SAT solver looks for boolean values that make all expressions true · (d) a model checker tries to exhaustively prove the model</summary>
+<b>(a) True, (b) False, (c) True, (d) True</b></details>
+
+<details><summary><b>4.5</b> True statements about the OWASP Top 10 2021 — (a) Injection · (b) Security Misconfiguration · (c) Buffer overflow</summary>
+<b>(a) True, (b) True, (c) False</b> — <i>Why:</i> buffer overflow is rare in web apps (memory-safe languages)</details>
+
+<details><summary><b>4.6</b> True statements about the CWE Top 25 2021 — (a) based on real data + severity · (b) mixes all kinds of software · (c) "entries don't overlap"</summary>
+<b>(a) True, (b) True, (c) False</b> — <i>Why:</i> e.g. CWE-119 ⊃ 125, 787</details>
 
 ---
 
@@ -467,6 +476,42 @@ Evasion acts during inference, with slightly modified inputs that get misclassif
 
 <details><summary>When is "x → y" true?</summary>
 When x is false or y is true. It's false only in the T→F case.</details>
+
+<details><summary>What's the difference between a PSIRT and a CSIRT, and when do you create a PSIRT?</summary>
+<b>PSIRT</b>: handles vulnerabilities in the organization's <b>products</b>. <b>CSIRT</b>: handles the security of the organization's <b>infrastructure</b>. Create the PSIRT while requirements are being defined, and in any case before the first release.</details>
+
+<details><summary>When does a bug bounty make sense?</summary>
+After eliminating the easy bugs with tools and reviews, and with clear rules: scope, amounts, budget, who's ineligible. Otherwise you pay a lot for trivial bugs (one company paid $29,000 an hour).</details>
+
+<details><summary>What do the TLP labels mean?</summary>
+<b>RED</b>: participants only, no disclosure. <b>AMBER</b>: the participants' organizations. <b>GREEN</b>: the community. <b>WHITE</b> (CLEAR in TLP 2.0): no limit.</details>
+
+<details><summary>Which disclosure models exist, and which does the course recommend?</summary>
+Private, full, <b>coordinated</b> (formerly "responsible") and selling to attackers. The course recommends coordinated disclosure, with a <b>time limit</b>.</details>
+
+<details><summary>How long are the embargoes for linux-distros, CERT/CC and Google Project Zero?</summary>
+linux-distros: preferably under 7 days, at most 14. CERT/CC: 45 days. Project Zero: 90 days.</details>
+
+<details><summary>What is a verified reproducible build, and what are the two typical obstacles?</summary>
+The same source, environment and instructions produce <b>bit-for-bit identical</b> binaries, and the build is independently redone on other machines. Typical obstacles: <b>timestamps</b> (use <code>SOURCE_DATE_EPOCH</code>) and <b>arbitrary ordering</b> (sort the results).</details>
+
+<details><summary>What is SLSA?</summary>
+An OpenSSF framework (pronounced "salsa") with a checklist of controls against supply chain tampering: scripted builds, provenance, protecting build systems.</details>
+
+<details><summary>How do you sign a release so it stays verifiable even if the distribution server is compromised?</summary>
+With a private key that <b>isn't on the distribution server</b>, ideally never connected to the Internet. Recipients verify the signature with the public key, distributed securely. The <b>sigstore</b> project simplifies this.</details>
+
+<details><summary>What is slopsquatting?</summary>
+LLMs invent package names that don't exist; attackers register malicious packages under those names, waiting for someone to install them by following generated code.</details>
+
+<details><summary>What's the difference between extraction, membership inference and model inversion?</summary>
+<b>Extraction</b>: deriving the model's parameters and structure from its outputs. <b>Membership inference</b>: determining whether some data was in the training set. <b>Model inversion</b>: reconstructing the training data.</details>
+
+<details><summary>What are the three levels of formal methods?</summary>
+<b>0</b>: formal specification, then informal development. <b>1</b>: also proving some properties. <b>2</b>: full, mechanically checked proof, the strongest and most costly.</details>
+
+<details><summary>Why is a vulnerability like buffer overflow in the CWE Top 25 but not in the OWASP Top 10?</summary>
+Because the OWASP Top 10 covers only web apps, usually written in memory-safe languages. The CWE Top 25 covers all kinds of software, including C and C++.</details>
 
 ## Links
 - CVE, CWE, NIST CSF → [03](03-security-basics.md)

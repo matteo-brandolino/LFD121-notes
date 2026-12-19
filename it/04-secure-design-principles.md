@@ -196,17 +196,26 @@ Si può provare, ma di solito va male. È un tema avanzato:
 ---
 
 ## Quiz del corso (dal testo)
-| # | Domanda | Risposta | Perché |
-|---|---|---|---|
-| 2.1 | Se segui i principi di design, il software è sempre sicuro? | **Falso** | sono una guida; serve comunque pensare |
-| 2.2 | Se tengo segreto come funziona il sistema, è sicuro? | **Falso** | **open design**: deve restare sicuro anche se l'attaccante sa come funziona |
-| 2.3 | Si può usare SQL `GRANT` per applicare il least privilege? | **Vero** | il programma non può modificare certi dati nemmeno se viene compromesso |
-| 2.4 | Il server può fidarsi dei controlli fatti nel codice React che ha inviato al browser? | **No** | il browser lo controlla l'attaccante, che può modificare il codice o le risposte |
-| 2.5 | Quali sono principi accettati? | **Vero:** sicuro di default · **Vero:** 2FA · **Vero:** minimizzare la condivisione tra privilegi diversi · **Vero:** facilità d'uso · **Falso:** codice difficile da capire · **Falso:** design del meccanismo segreto | – |
-| 2.6 | Quali principi aggiuntivi sono validi? | **Vero:** evitare TOCTOU · **Vero:** hardening · **Falso:** password nel codice · **Falso:** mescolare controllo e dati | – |
 
-## Knowledge Check (piattaforma)
-<!-- domande del quiz LF, risposta corretta e perché -->
+Prova a rispondere prima di aprire la soluzione.
+
+<details><summary><b>2.1</b> Se segui i principi di design, il software è sempre sicuro?</summary>
+<b>Falso</b> — <i>Perché:</i> sono una guida; serve comunque pensare</details>
+
+<details><summary><b>2.2</b> Se tengo segreto come funziona il sistema, è sicuro?</summary>
+<b>Falso</b> — <i>Perché:</i> <b>open design</b>: deve restare sicuro anche se l'attaccante sa come funziona</details>
+
+<details><summary><b>2.3</b> Si può usare SQL <code>GRANT</code> per applicare il least privilege?</summary>
+<b>Vero</b> — <i>Perché:</i> il programma non può modificare certi dati nemmeno se viene compromesso</details>
+
+<details><summary><b>2.4</b> Il server può fidarsi dei controlli fatti nel codice React che ha inviato al browser?</summary>
+<b>No</b> — <i>Perché:</i> il browser lo controlla l'attaccante, che può modificare il codice o le risposte</details>
+
+<details><summary><b>2.5</b> Quali sono principi accettati? — (a) sicuro di default · (b) 2FA · (c) minimizzare la condivisione tra privilegi diversi · (d) facilità d'uso · (e) codice difficile da capire · (f) design del meccanismo segreto</summary>
+<b>(a) Vero, (b) Vero, (c) Vero, (d) Vero, (e) Falso, (f) Falso</b></details>
+
+<details><summary><b>2.6</b> Quali principi aggiuntivi sono validi? — (a) evitare TOCTOU · (b) hardening · (c) password nel codice · (d) mescolare controllo e dati</summary>
+<b>(a) Vero, (b) Vero, (c) Falso, (d) Falso</b></details>
 
 ---
 
@@ -235,6 +244,45 @@ La sicurezza non deve dipendere dal fatto che il meccanismo sia segreto, ma solo
 
 <details><summary>Fai tre esempi di fail-safe defaults.</summary>
 Nessuna password di default (imporne una all'installazione); permessi di default restrittivi; negare quando non si è sicuri che un'azione vada consentita.</details>
+
+<details><summary>Quali sono gli 8 principi di Saltzer & Schroeder?</summary>
+Least privilege, complete mediation, economy of mechanism, open design, fail-safe defaults, separation of privilege, least common mechanism, psychological acceptability.</details>
+
+<details><summary>Quale principio viola ciascun caso? (a) il web server gira come root · (b) un endpoint <code>/admin</code> non controlla l'autorizzazione · (c) il prodotto viene installato con password <code>admin/admin</code> · (d) la sicurezza si basa su un algoritmo segreto.</summary>
+(a) <b>Least privilege</b> · (b) <b>Complete mediation</b> · (c) <b>Fail-safe defaults</b> · (d) <b>Open design</b>.</details>
+
+<details><summary>Cos'è una trust boundary? Dov'è in una web app classica?</summary>
+Il confine tra componenti di cui ti fidi e componenti di cui non ti fidi necessariamente. In una web app server-side è tra <b>server e client</b>: ti fidi di server, OS e runtime, non del browser.</details>
+
+<details><summary>Cos'è un "conflitto di assunzioni" tra sistemi? Fai un esempio.</summary>
+Due componenti presumono ciascuno che l'altro faccia un controllo, e così non lo fa nessuno. Es. l'app pensa che il servizio interno abbia già validato i dati, e il servizio pensa che li validi l'app.</details>
+
+<details><summary>Elenca almeno 4 modi concreti di applicare il least privilege.</summary>
+Evitare setuid/setgid · utente DB con <code>GRANT</code> minimi · rinunciare ai privilegi in modo permanente e presto · dividere il programma in moduli (container, seccomp) · ridurre l'attack surface (niente debug in produzione) · sandbox · permessi stretti su file e risorse.</details>
+
+<details><summary>Codice: un programma riduce i privilegi alla fine di una funzione, ma prima può lanciare un'eccezione. Che problema c'è e che CWE è?</summary>
+Se l'eccezione salta il codice di drop, il programma resta con i privilegi alti. È <b>CWE-269</b> <i>Improper Privilege Management</i>. Rinuncia ai privilegi il prima possibile e su tutti i percorsi.</details>
+
+<details><summary>Un'app mobile si collega direttamente al database di produzione con un account che può scrivere. Cosa c'è che non va e come si corregge?</summary>
+Viola least privilege e complete mediation: chiunque estragga le credenziali dall'app accede al DB. Serve un'API server-side che autentica, autorizza e valida. Se l'accesso diretto è inevitabile, privilegi minimi (es. una view in sola lettura).</details>
+
+<details><summary>Minificare o offuscare il JavaScript protegge la logica di sicurezza lato client?</summary>
+No: si de-offusca facilmente, e comunque il codice gira su una macchina che controlla l'attaccante. La minificazione serve solo a ridurre i byte.</details>
+
+<details><summary>Il cloud condiviso viola il least common mechanism? Come si decide?</summary>
+In parte sì: condividi hardware con potenziali avversari. È un <b>compromesso</b>: spesso il provider isola e monitora meglio di te. Se il rischio è troppo alto, single-tenant o private cloud.</details>
+
+<details><summary>Come si crea in modo sicuro un file temporaneo in una directory condivisa come <code>/tmp</code>?</summary>
+Con le funzioni apposite (Python <code>tempfile</code>, shell <code>mktemp</code>): nome casuale, creazione esclusiva (<code>O_EXCL</code>), permessi minimi e nuovi tentativi in caso di collisione. Solo <code>O_EXCL</code> con un nome prevedibile permette un DoS.</details>
+
+<details><summary>Perché non si passano segreti come parametri da riga di comando?</summary>
+Perché gli argomenti dei processi sono visibili agli altri utenti e processi della macchina (es. con <code>ps</code>).</details>
+
+<details><summary>Cosa significa "separare dati e controllo" e quali vulnerabilità ne violano il principio?</summary>
+I dati passivi non devono poter diventare istruzioni eseguite. <b>SQL injection</b> e <b>XSS</b> ne sono violazioni; la prompt injection negli LLM è lo stesso problema. Soluzione: parametri in campi separati e tipizzati (out-of-band), CSP.</details>
+
+<details><summary>Cos'è l'hardening? Fai due esempi.</summary>
+Progettare in modo che un singolo difetto non diventi una compromissione totale. Es. <b>CSP</b> contro l'XSS, <b>ASLR</b> contro gli exploit di memoria.</details>
 
 ## Collegamenti
 - Requisiti, CIA, authn/authz → [03](03-security-basics.md)

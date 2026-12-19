@@ -268,19 +268,32 @@ Una richiesta si legge come una frase: **SUBJECT – OPERATION – OBJECT** (es.
 ---
 
 ## Quiz del corso (dal testo)
-| # | Domanda | Risposta | Perché |
-|---|---|---|---|
-| 1.1 | Abbina i termini | Confidentiality = letture autorizzate · Integrity = modifiche autorizzate · Availability = funziona sotto attacco · I&A = dichiara chi sei e dimostralo · Authorization = cosa puoi fare · Auditing = registra gli eventi | – |
-| 1.2 | Un servizio online può faticare a restare disponibile contro un DDoS molto finanziato? | **Vero** | chi ha molte risorse può saturarlo; tu rendi l'attacco costoso (scalabilità, CDN, recupero rapido) |
-| 1.3 | Affermazioni vere sulla privacy | **Vere**: il GDPR ha dati più sensibili con più restrizioni; si può chiedere la cancellazione. **False**: "negli USA non ci sono leggi sulla privacy" (ce ne sono di settore); "il GDPR non conta se tratti i dati fuori dall'UE"; "il consenso non si può revocare"; "basta una checkbox già spuntata" | – |
-| 1.4 | Lo scopo è eliminare *tutti* i rischi? | **Falso** | si riducono probabilità e gravità a livelli accettabili |
-| 1.5 | Prima tutti i requisiti, poi tutto il design, poi il codice? | **Falso** | è il waterfall: rischioso, perché il feedback cambia i requisiti |
-| 1.6 | Basta aggiungere tool di sicurezza in CI? | **Falso** | servono, ma non correggono un cattivo design e perdono vulnerabilità |
-| 1.7 | Serve solo protezione, o solo risposta? | **Servono protezione, rilevamento e risposta** | gli errori imprevisti capitano sempre; senza protezione si viene sommersi |
-| 1.8 | Quale affermazione è vera? | **Evitare le vulnerabilità comuni non basta, ma aiuta molto** | non tutte le vulnerabilità hanno un CVE; i CVE li assegnano le CNA, non solo MITRE |
 
-## Knowledge Check (piattaforma)
-<!-- domande del quiz LF, risposta corretta e perché -->
+Prova a rispondere prima di aprire la soluzione.
+
+<details><summary><b>1.1</b> Abbina i termini</summary>
+Confidentiality = letture autorizzate · Integrity = modifiche autorizzate · Availability = funziona sotto attacco · I&A = dichiara chi sei e dimostralo · Authorization = cosa puoi fare · Auditing = registra gli eventi</details>
+
+<details><summary><b>1.2</b> Un servizio online può faticare a restare disponibile contro un DDoS molto finanziato?</summary>
+<b>Vero</b> — <i>Perché:</i> chi ha molte risorse può saturarlo; tu rendi l'attacco costoso (scalabilità, CDN, recupero rapido)</details>
+
+<details><summary><b>1.3</b> Affermazioni vere sulla privacy</summary>
+<b>Vere</b>: il GDPR ha dati più sensibili con più restrizioni; si può chiedere la cancellazione. <b>False</b>: "negli USA non ci sono leggi sulla privacy" (ce ne sono di settore); "il GDPR non conta se tratti i dati fuori dall'UE"; "il consenso non si può revocare"; "basta una checkbox già spuntata"</details>
+
+<details><summary><b>1.4</b> Lo scopo è eliminare <i>tutti</i> i rischi?</summary>
+<b>Falso</b> — <i>Perché:</i> si riducono probabilità e gravità a livelli accettabili</details>
+
+<details><summary><b>1.5</b> Prima tutti i requisiti, poi tutto il design, poi il codice?</summary>
+<b>Falso</b> — <i>Perché:</i> è il waterfall: rischioso, perché il feedback cambia i requisiti</details>
+
+<details><summary><b>1.6</b> Basta aggiungere tool di sicurezza in CI?</summary>
+<b>Falso</b> — <i>Perché:</i> servono, ma non correggono un cattivo design e perdono vulnerabilità</details>
+
+<details><summary><b>1.7</b> Serve solo protezione, o solo risposta?</summary>
+<b>Servono protezione, rilevamento e risposta</b> — <i>Perché:</i> gli errori imprevisti capitano sempre; senza protezione si viene sommersi</details>
+
+<details><summary><b>1.8</b> Quale affermazione è vera?</summary>
+<b>Evitare le vulnerabilità comuni non basta, ma aiuta molto</b> — <i>Perché:</i> non tutte le vulnerabilità hanno un CVE; i CVE li assegnano le CNA, non solo MITRE</details>
 
 ---
 
@@ -314,6 +327,45 @@ Specifico, informato, dato con un'azione affermativa chiara (niente checkbox gi�
 
 <details><summary>Cosa significa defense-in-breadth?</summary>
 Considerare la sicurezza in ogni processo: requisiti, design, scelta dei componenti, codice, verifica, deployment.</details>
+
+<details><summary>Scenario: un utente si autentica con password e poi riceve un codice su un token hardware. Quali fattori usa ed è MFA?</summary>
+Something you <b>know</b> (password) + something you <b>have</b> (token). Sono fattori di tipo diverso, quindi è MFA.</details>
+
+<details><summary>Quale obiettivo di sicurezza viola ciascun attacco? (a) un attaccante legge le buste paga · (b) cambia il prezzo di un ordine · (c) satura il server con richieste · (d) un utente nega di aver fatto un bonifico e non c'è modo di dimostrarlo.</summary>
+(a) <b>Confidentiality</b> · (b) <b>Integrity</b> · (c) <b>Availability</b> · (d) <b>Non-repudiation</b>.</details>
+
+<details><summary>DAC, MAC o RBAC? (a) chi crea un file decide chi può leggerlo · (b) i documenti hanno etichette "Secret" e gli utenti un livello di autorizzazione · (c) chi ha il ruolo "contabile" può approvare fatture.</summary>
+(a) <b>DAC</b> · (b) <b>MAC</b> · (c) <b>RBAC</b>.</details>
+
+<details><summary>Cos'è un abuse case (misuse case) e a cosa serve?</summary>
+L'opposto di uno use case: descrive come qualcuno potrebbe usare il sistema per <b>fare danni</b> e come il sistema deve reagire. Aiuta a pensare come un attaccante quando si scrivono i requisiti.</details>
+
+<details><summary>Che differenza c'è tra "trusted" e "trustworthy"?</summary>
+<b>Trusted</b> = qualcuno <i>crede</i> che l'entità soddisfi le aspettative (anche senza motivo). <b>Trustworthy</b> = ci sono <b>prove sufficienti</b> che le soddisfi.</details>
+
+<details><summary>Un'azienda con sede negli USA tratta i dati di turisti che si trovano in Italia. Si applica il GDPR? Qual è la multa massima?</summary>
+Sì: il GDPR protegge le persone <b>che si trovano nell'UE</b>, ovunque avvenga il trattamento e qualunque sia la cittadinanza. Multa fino a <b>20 milioni di €</b> o il <b>4% del fatturato annuo mondiale</b>, il più alto dei due.</details>
+
+<details><summary>Serve un dataset per i test e uno per gli analytics. Anonimizzazione o pseudonimizzazione, e perché?</summary>
+Test: <b>anonimizzazione</b> (irreversibile, i dati spesso non sono più personali). Analytics: <b>pseudonimizzazione</b> (reversibile con la chiave: puoi correlare le azioni dello stesso utente senza sapere chi è).</details>
+
+<details><summary>Gestione del rischio: classifica ciascuna scelta. (a) usi un servizio di login esterno invece di scriverne uno · (b) scrivi in un linguaggio memory-safe · (c) formi il team sugli errori comuni · (d) documenti un rischio basso e lo tieni d'occhio.</summary>
+(a) <b>Transfer</b> · (b) <b>Avoidance</b> (quella classe di bug non esiste) · (c) <b>Control</b> · (d) <b>Acceptance (& monitoring)</b>.</details>
+
+<details><summary>Quali sono le 5 funzioni del NIST Cybersecurity Framework e come le riduce il corso?</summary>
+Identify, Protect, Detect, Respond, Recover. Il corso le riduce a <b>Protect</b> (con Identify), <b>Detect</b>, <b>Respond</b> (con Recover).</details>
+
+<details><summary>Che differenza c'è tra Continuous Delivery e Continuous Deployment?</summary>
+<b>Continuous Delivery</b>: il software è sempre pronto per la produzione, ma il rilascio può richiedere un'approvazione. <b>Continuous Deployment</b>: il deploy in produzione è automatico.</details>
+
+<details><summary>Cos'è la timed coordinated disclosure?</summary>
+Chi trova la vulnerabilità la segnala <b>privatamente</b> al fornitore, che ha un <b>embargo</b> (di solito 14–90 giorni) per correggerla. Poi la vulnerabilità viene resa pubblica, anche se non è stata corretta.</details>
+
+<details><summary>Chi assegna i CVE e il numero è un contatore annuale?</summary>
+Le <b>CNA</b> (CVE Numbering Authority); MITRE è la CNA di ultima istanza. Ogni CNA ha un blocco di numeri, quindi il numero <b>non</b> è un contatore annuale.</details>
+
+<details><summary>Cosa sono una backdoor e una logic bomb?</summary>
+Vulnerabilità <b>intenzionali</b>. Backdoor: un accesso non autorizzato nascosto. Logic bomb: codice malevolo che si attiva al verificarsi di certe condizioni.</details>
 
 ## Collegamenti
 - Principi di design (least privilege, complete mediation…) → [04](04-secure-design-principles.md)

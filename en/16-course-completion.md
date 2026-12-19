@@ -18,7 +18,7 @@
 - Distrust **absolutes**: "always", "all", "eliminates", "guarantees", "is enough". In the course they're almost always false:
   - *"SCA finds all vulnerabilities"*, *"formal methods eliminate assumptions"*;
   - *"delegating authentication eliminates every problem"*, *"always do threat modeling"*.
-- Reread the **Course quizzes** tables and the **Key takeaways** sections of every chapter.
+- Review the Anki cards and reread the **Key takeaways** sections of every chapter.
 
 ---
 
